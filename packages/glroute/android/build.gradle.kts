@@ -6,7 +6,7 @@ version = "0.1.0-beta.1"
 val sdkDirectory = System.getenv("GLMAP_SDK_DIR")?.let(::file)
 val sdkVersion = sdkDirectory?.let {
     (JsonSlurper().parse(it.resolve("sdk.json")) as Map<*, *>)["version"] as String
-} ?: "2.2.0"
+} ?: "2.3.1"
 repositories {
     sdkDirectory?.let { maven { url = uri(it.resolve("maven")) } }
     google(); mavenCentral()

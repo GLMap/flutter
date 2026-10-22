@@ -1,3 +1,7 @@
+## Unreleased
+
+- Pin the released native GLSearch 2.3.1 artifacts on Android and iOS.
+
 ## 0.1.0-beta.1
 
 - Pin the released native GLSearch 2.2.0 artifacts on Android and iOS; rebuild

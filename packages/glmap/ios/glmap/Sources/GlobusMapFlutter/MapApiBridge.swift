@@ -118,8 +118,7 @@ final class MapApiBridge: MapHostApi {
             let map = try activeMap()
             guard let layer = layers[layerId] else { throw error("layer_removed", "Unknown or removed layer") }
             let point = map.makeMapPoint(fromDisplay: CGPoint(x: x, y: y))
-            let delta = map.makeMapPoint(fromDisplayDelta: CGPoint(x: 0, y: tolerance))
-            completion(.success(layer.pick(point: point, tolerance: hypot(delta.x, delta.y))))
+            completion(.success(layer.pick(state: map.state, point: point, tolerance: tolerance)))
         } catch { completion(.failure(error)) }
     }
 

@@ -20,10 +20,10 @@ internal class VectorLayerBridge(drawOrder: Int) {
             try {
                 layer.setVectorObjects(next, style) { result ->
                     callback(when (result) {
-                        GLMapVectorLayer.UpdateResult.Ready -> Result.success(VectorReply.READY)
-                        GLMapVectorLayer.UpdateResult.Superseded -> Result.success(VectorReply.SUPERSEDED)
-                        GLMapVectorLayer.UpdateResult.Cancelled -> Result.success(VectorReply.CANCELLED)
-                        GLMapVectorLayer.UpdateResult.Failed -> Result.success(VectorReply.FAILED)
+                        GLMapDrawObject.UpdateResult.Ready -> Result.success(VectorReply.READY)
+                        GLMapDrawObject.UpdateResult.Superseded -> Result.success(VectorReply.SUPERSEDED)
+                        GLMapDrawObject.UpdateResult.Cancelled -> Result.success(VectorReply.CANCELLED)
+                        GLMapDrawObject.UpdateResult.Failed -> Result.success(VectorReply.FAILED)
                         else -> Result.failure(MapApiError("native_result", "Unknown vector update result"))
                     })
                 }

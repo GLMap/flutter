@@ -1,3 +1,12 @@
+## Native SDK 2.3.1 release update
+
+- Pin the published GLMap 2.3.1 native and SwiftPM revisions for the plugins and
+  demo.
+- Build the demo with NDK 30.
+- Hit-test iOS vector layers through the map state with the tolerance in screen
+  points, as on Android, instead of the per-object test deprecated in 2.3.0.
+- Keep Flutter package versions independent at `0.1.0-beta.1`.
+
 ## Native SDK 2.2.0 release update
 
 - Pin the published GLMap 2.2.0 native and SwiftPM revisions; use public Maven

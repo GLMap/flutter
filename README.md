@@ -19,12 +19,12 @@ examples**.
 - A suitable GLMap API key and network access for online tiles, search, routing
   and downloads. The demo includes data for offline map display and search.
 
-The Flutter plugins and demo pin the released native **GLMap SDK 2.2.0** through
+The Flutter plugins and demo pin the released native **GLMap SDK 2.3.1** through
 the public Maven repository on Android and Swift Package Manager on iOS. The
 Flutter packages have their own version (`0.1.0-beta.1`); it is not the native SDK
 version. Configure the host project as described below.
 
-### Updating to native SDK 2.2.0
+### Updating to native SDK 2.3.1
 
 Run `flutter pub get` and rebuild the native app on both platforms; hot reload
 alone does not update native frameworks. Keep Core, Map, Search and Route on the

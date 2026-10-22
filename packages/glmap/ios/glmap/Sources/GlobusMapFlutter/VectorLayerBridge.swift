@@ -64,13 +64,13 @@ final class VectorLayerBridge {
         }
     }
 
-    func pick(point: GLMapPoint, tolerance: Double) -> String? {
+    func pick(state: GLMapViewState, point: GLMapPoint, tolerance: Double) -> String? {
         guard let objects else { return nil }
         // Match Android's findNearPoint(0, count): first matching input feature wins.
         for index in 0..<objects.count {
             var nearest = point
             let object = objects[index]
-            if object.findNearestPoint(&nearest, to: point, maxDistance: tolerance) { return object.asGeoJSON() }
+            if state.findNearestPoint(&nearest, nearObject: object, maxDistance: tolerance) { return object.asGeoJSON() }
         }
         return nil
     }

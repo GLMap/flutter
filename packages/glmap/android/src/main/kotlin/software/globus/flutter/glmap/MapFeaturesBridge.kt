@@ -137,7 +137,7 @@ internal class MapFeaturesBridge(private val view: GLMapTextureView, private val
         val keep = mutableListOf<GLNativeObject>(data, style)
         if (arrows) {
             val builder = GeometryBuilder(); builder.addLineLonLat(lonLat)
-            val line = builder.build()!!; builder.close()
+            val line = builder.build() as GLMapVectorLine; builder.close()
             val head = Bitmap.createBitmap(40, 40, Bitmap.Config.ARGB_8888)
             val path = Path().apply { moveTo(20f,0f); lineTo(40f,40f); lineTo(20f,30f); lineTo(0f,40f); close() }
             Canvas(head).drawPath(path, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(30, 180, 100) })

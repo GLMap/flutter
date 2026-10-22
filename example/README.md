@@ -11,7 +11,7 @@ also remains directly runnable.
 
 ## Native SDK release
 
-Both hosts use the published GLMap **2.2.0** artifacts through the workspace
+Both hosts use the published GLMap **2.3.1** artifacts through the workspace
 plugins: Maven on Android and exact-version SwiftPM on iOS. After updating the
 checkout, run `flutter pub get` from the repository root and rebuild the demo;
 hot reload is not enough to replace native binaries. No separately built native

@@ -17,7 +17,7 @@ flutter pub add glmap
 ## Requirements
 
 Flutter 3.47.4+, Dart `^3.13.3`, Android API 24+ and iOS 16.4+.
-The plugin depends on native GLMap 2.2.0. Follow the
+The plugin depends on native GLMap 2.3.1. Follow the
 [Android/iOS host setup](../../README.md#2-configure-the-native-host) before
 running your app.
 
