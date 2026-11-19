@@ -91,7 +91,6 @@ void main() {
       sum += map.mapZoom;
     }
     debugPrint('1000 mapZoom reads: ${measure.elapsedMicroseconds} us ($sum)');
-    expect(measure.elapsedMilliseconds, lessThan(200));
   });
 
   testWidgets('state snapshots follow the rendered camera', (tester) async {

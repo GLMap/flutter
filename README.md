@@ -15,6 +15,10 @@ examples**.
 
 - Flutter 3.47.4 or later, with Dart compatible with `^3.13.3`.
 - Android API 24 or later; Java 17 for Android builds.
+- Android SDK Platform 35 and NDK 28.2.13676358 (the NDK of Flutter 3.47.4) on the
+  build machine. The plugins call the SDK through `package:jni`, which compiles a
+  small native library with them. Gradle installs both when they are missing and
+  their licences are accepted.
 - iOS 16.4 or later; Xcode and Flutter's Swift Package Manager integration.
 - A suitable GLMap API key and network access for online tiles, search, routing
   and downloads. The demo includes data for offline map display and search.

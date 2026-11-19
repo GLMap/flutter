@@ -115,10 +115,10 @@ abstract class GLMapDrawable extends GLMapDrawObject {
         : _id.transformMode = i.GLMapTransformMode.fromValue(value.index);
   }
 
-  /// Width in logical pixels.
+  /// Width in logical pixels; 0 until the content is prepared, which happens on a map and takes a few frames.
   double get width => _android ? _ad.width / _s : _id.size.width;
 
-  /// Height in logical pixels.
+  /// Height in logical pixels; 0 until the content is prepared.
   double get height => _android ? _ad.height / _s : _id.size.height;
 }
 

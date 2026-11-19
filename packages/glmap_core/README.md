@@ -15,6 +15,7 @@ flutter pub add glmap_core
 ## Requirements
 
 Flutter 3.47.4+, Dart `^3.13.3`, Android API 24+ and iOS 16.4+.
+Android builds also need SDK Platform 35 and NDK 28.2.13676358 for `package:jni`.
 The plugin depends on native GLMap Core 2.3.1. Follow the
 [Android/iOS host setup](../../README.md#2-configure-the-native-host) before
 running your app.
