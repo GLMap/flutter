@@ -5,15 +5,23 @@ import 'src/route.g.dart';
 
 export 'package:glmap_core/glmap_core.dart';
 
-void _validateCoordinate(double lat, double lon) =>
-    GLMapGeoPoint(latitude: lat, longitude: lon).validate();
-GeoMessage _geo(GLMapGeoPoint p) {
-  p.validate();
-  return GeoMessage(latitude: p.latitude, longitude: p.longitude);
+void _validateCoordinate(double lat, double lon) {
+  if (!lat.isFinite ||
+      lat < -90 ||
+      lat > 90 ||
+      !lon.isFinite ||
+      lon < -180 ||
+      lon > 180) {
+    throw ArgumentError('Expected finite WGS84 latitude/longitude');
+  }
 }
 
-GLMapGeoPoint _point(GeoMessage p) =>
-    GLMapGeoPoint(latitude: p.latitude, longitude: p.longitude);
+GeoMessage _geo(GLMapGeoPoint p) {
+  _validateCoordinate(p.lat, p.lon);
+  return GeoMessage(latitude: p.lat, longitude: p.lon);
+}
+
+GLMapGeoPoint _point(GeoMessage p) => GLMapGeoPoint(p.latitude, p.longitude);
 
 class GLRouteSDK {
   static final _api = RouteHostApi();
@@ -31,7 +39,7 @@ class GLRouteSDK {
         );
       }
       for (final p in step.points) {
-        _validateCoordinate(p.latitude, p.longitude);
+        _validateCoordinate(p.lat, p.lon);
       }
     }
     return GLMapRoute._(
@@ -40,7 +48,7 @@ class GLRouteSDK {
             .map(
               (s) => RouteStepMessage(
                 lonLat: Float64List.fromList([
-                  for (final p in s.points) ...[p.longitude, p.latitude],
+                  for (final p in s.points) ...[p.lon, p.lat],
                 ]),
                 instruction: s.instruction,
                 turn: s.turn.index,

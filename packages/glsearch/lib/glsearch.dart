@@ -5,18 +5,26 @@ import 'src/search.g.dart';
 
 export 'package:glmap_core/glmap_core.dart';
 
+void _validateCoordinate(double lat, double lon) {
+  if (!lat.isFinite ||
+      lat < -90 ||
+      lat > 90 ||
+      !lon.isFinite ||
+      lon < -180 ||
+      lon > 180) {
+    throw ArgumentError('Expected finite WGS84 latitude/longitude');
+  }
+}
+
 GeoMessage _geo(GLMapGeoPoint p) {
-  p.validate();
-  return GeoMessage(latitude: p.latitude, longitude: p.longitude);
+  _validateCoordinate(p.lat, p.lon);
+  return GeoMessage(latitude: p.lat, longitude: p.lon);
 }
 
 GLMapPlace _place(PlaceMessage p) => GLMapPlace(
   name: p.name,
   detail: p.detail,
-  point: GLMapGeoPoint(
-    latitude: p.point.latitude,
-    longitude: p.point.longitude,
-  ),
+  point: GLMapGeoPoint(p.point.latitude, p.point.longitude),
 );
 
 class GLSearch {

@@ -17,9 +17,9 @@ void main() {
         throw TestFailure('Missing demo status: $text');
       }
 
-      await waitFor('Draw: GLMapVectorUpdateResult.ready');
+      await waitFor('Draw: ready');
       await tester.tap(find.text('Restyle'));
-      await waitFor('Restyle: GLMapVectorUpdateResult.ready');
+      await waitFor('Restyle: ready');
       await tester.tap(find.text('Remove'));
       await waitFor('Remove: done');
       final restyle = tester.widget<FilledButton>(
@@ -27,7 +27,7 @@ void main() {
       );
       expect(restyle.onPressed, isNull);
       await tester.tap(find.text('Draw'));
-      await waitFor('Draw: GLMapVectorUpdateResult.ready');
+      await waitFor('Draw: ready');
       await tester.pumpWidget(const SizedBox());
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);

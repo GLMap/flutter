@@ -15,8 +15,10 @@ class RouteBuildingDemo extends StatefulWidget {
 }
 
 class _RouteBuildingDemoState extends MapDemoState<RouteBuildingDemo> {
-  GLMapImageGroup? imageGroup;
-  GLMapTrack? track;
+  GLMapImage? startPin, endPin;
+  late final track = own(GLMapTrack(4));
+  late final style = own(GLMapVectorStyle.createStyle('{width:8pt;}'));
+  GLMapTrackData? data;
 
   GLMapGeoPoint start = sampleLine.first, end = sampleLine.last;
   GLMapRouteMode mode = GLMapRouteMode.car;
@@ -30,24 +32,27 @@ class _RouteBuildingDemoState extends MapDemoState<RouteBuildingDemo> {
   String get api => 'GLRouteRequest · online/offline · travel mode';
   @override
   Future<void> ready(GLMapController controller) async {
-    await (imageGroup ??= controller.createImageGroup()).set([
-      start,
-      end,
-    ], await pinImage());
+    final pin = own(await pinImage());
+    startPin = own(centeredImage(pin))
+      ..position = GLMapPoint.fromGeoPoint(start);
+    endPin = own(centeredImage(pin))..position = GLMapPoint.fromGeoPoint(end);
+    controller
+      ..add(startPin!)
+      ..add(endPin!)
+      ..add(track);
     message('Tap for destination · long press for start');
   }
 
   @override
-  Future<void> tapped(GLMapTap tap) async {
-    if (tap.longPress) {
-      start = tap.point;
-    } else {
-      end = tap.point;
-    }
-    await (imageGroup ??= map!.createImageGroup()).set([
-      start,
-      end,
-    ], await pinImage());
+  Future<void> tapped(GLMapGestureEvent tap) async {
+    end = tap.geoPoint;
+    endPin?.position = GLMapPoint.fromGeoPoint(end);
+  }
+
+  @override
+  Future<void> longPressed(GLMapGestureEvent press) async {
+    start = press.geoPoint;
+    startPin?.position = GLMapPoint.fromGeoPoint(start);
   }
 
   Future<void> calculate() async {
@@ -70,8 +75,14 @@ class _RouteBuildingDemoState extends MapDemoState<RouteBuildingDemo> {
     }
     final old = route;
     route = next;
-    await (track ??= map!.createTrack()).setRoute(next);
-    await map!.fitBounds(next.bounds);
+    final points = GLMapTrackData.fromGeoPoints(
+      latLon(next.lonLat),
+      color: const Color(0xFF14B464),
+    );
+    track.setData(points, style);
+    data?.dispose();
+    data = points;
+    fit(bboxOf(next.bounds));
     await old?.close();
     message(
       '${(next.distance / 1000).toStringAsFixed(2)} km · ${(next.duration / 60).toStringAsFixed(0)} min',
@@ -132,13 +143,15 @@ class TurnByTurnDemo extends StatefulWidget {
 }
 
 class _TurnByTurnDemoState extends MapDemoState<TurnByTurnDemo> {
-  GLMapTrack? track;
+  late final track = own(GLMapTrack(4))..progressColor = Colors.grey;
+  late final style = own(GLMapVectorStyle.createStyle('{width:8pt;}'));
+  GLMapTrackData? data;
   GLMapImage? positionImage;
 
   GLMapRoute? route;
   GLMapRequest<GLMapRoute>? request;
   StreamSubscription<Position>? gps;
-  Uint8List? pin;
+  GLMapBitmap? pin;
   GLMapGeoPoint current = sampleLine.first;
   int replayIndex = 0, generation = 0;
   bool updating = false;
@@ -149,7 +162,8 @@ class _TurnByTurnDemoState extends MapDemoState<TurnByTurnDemo> {
   String get api => 'GLRouteTracker · maneuvers · route progress';
   @override
   Future<void> ready(GLMapController controller) async {
-    pin = await pinImage(Colors.teal);
+    pin = own(await pinImage(Colors.teal));
+    controller.add(track);
     await sampleRoute();
   }
 
@@ -162,8 +176,16 @@ class _TurnByTurnDemoState extends MapDemoState<TurnByTurnDemo> {
     route = next;
     replayIndex = 0;
     navigation = null;
-    await (track ??= map!.createTrack()).setRoute(next);
-    await map!.fitBounds(next.bounds);
+    final points = GLMapTrackData.fromGeoPoints(
+      latLon(next.lonLat),
+      color: const Color(0xFF14B464),
+    );
+    track
+      ..setData(points, style)
+      ..progressIndex = 0;
+    data?.dispose();
+    data = points;
+    fit(bboxOf(next.bounds));
     await old?.close();
   }
 
@@ -189,10 +211,10 @@ class _TurnByTurnDemoState extends MapDemoState<TurnByTurnDemo> {
   }
 
   @override
-  Future<void> tapped(GLMapTap tap) async {
+  Future<void> tapped(GLMapGestureEvent tap) async {
     final token = ++generation;
     await request?.cancel();
-    request = GLRouteSDK.route(start: current, end: tap.point);
+    request = GLRouteSDK.route(start: current, end: tap.geoPoint);
     final next = await request!.result;
     if (!mounted || token != generation) {
       await next.close();
@@ -214,20 +236,23 @@ class _TurnByTurnDemoState extends MapDemoState<TurnByTurnDemo> {
       final state = await target.updateLocation(point, bearing: bearing);
       if (!mounted || target != route) return;
       setState(() => navigation = state);
-      await (positionImage ??= map!.createImage()).set(
+      final position = GLMapPoint.fromGeoPoint(
         state.onRoute ? state.point : point,
-        pin!,
       );
-      await (track ??= map!.createTrack()).setRoute(
-        target,
-        progress: state.progress,
-      );
-      await map!.animateCamera(
-        center: state.onRoute ? state.point : point,
-        zoom: 15,
-        duration: 0.5,
-        fly: false,
-      );
+      var marker = positionImage;
+      if (marker == null) {
+        marker = positionImage = own(centeredImage(pin!, drawOrder: 5))
+          ..position = position;
+        map!.add(marker);
+      }
+      track.progressIndex = state.progress;
+      map!.animate((animation) {
+        animation.duration = 0.5;
+        marker!.position = position;
+        map!
+          ..mapCenter = position
+          ..mapZoom = 15;
+      });
       message(state.onRoute ? 'On route' : 'Off route');
     } finally {
       updating = false;
@@ -237,10 +262,7 @@ class _TurnByTurnDemoState extends MapDemoState<TurnByTurnDemo> {
   Future<void> nextPosition() async {
     final coords = route!.lonLat;
     if (replayIndex >= coords.length) replayIndex = 0;
-    final p = GLMapGeoPoint(
-      latitude: coords[replayIndex + 1],
-      longitude: coords[replayIndex],
-    );
+    final p = GLMapGeoPoint(coords[replayIndex + 1], coords[replayIndex]);
     replayIndex += 2;
     await update(p);
   }
@@ -251,10 +273,8 @@ class _TurnByTurnDemoState extends MapDemoState<TurnByTurnDemo> {
     if (!mounted) return;
     gps = positions.listen(
       (p) => run(
-        () => update(
-          GLMapGeoPoint(latitude: p.latitude, longitude: p.longitude),
-          bearing: p.heading,
-        ),
+        () =>
+            update(GLMapGeoPoint(p.latitude, p.longitude), bearing: p.heading),
       ),
       onError: (Object error) => message(describeError(error)),
     );

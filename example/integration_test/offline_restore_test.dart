@@ -36,13 +36,10 @@ void main() {
     try {
       expect(route.distance, inExclusiveRange(1000, 20000));
       final start = await route.updateLocation(
-        GLMapGeoPoint(latitude: route.lonLat[1], longitude: route.lonLat[0]),
+        GLMapGeoPoint(route.lonLat[1], route.lonLat[0]),
       );
       final end = await route.updateLocation(
-        GLMapGeoPoint(
-          latitude: route.lonLat.last,
-          longitude: route.lonLat[route.lonLat.length - 2],
-        ),
+        GLMapGeoPoint(route.lonLat.last, route.lonLat[route.lonLat.length - 2]),
       );
       expect(start.onRoute, isTrue);
       expect(end.progress, greaterThan(start.progress));
@@ -92,10 +89,7 @@ void main() {
         home: Scaffold(
           appBar: AppBar(title: const Text('Downloaded terrain · offline')),
           body: GLMap(
-            initialCenter: const GLMapGeoPoint(
-              latitude: 42.446,
-              longitude: 19.271,
-            ),
+            initialCenter: const GLMapGeoPoint(42.446, 19.271),
             initialZoom: 15,
             onCreated: (controller) => map = controller,
           ),
@@ -106,24 +100,29 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
     }
     expect(map, isNotNull);
-    await map!.setOnlineTiles(false);
-    await map!.setCamera(
-      latitude: 42.446,
-      longitude: 19.271,
-      zoom: 15,
-      pitch: 45,
-    );
-    await map!.setTerrain(altitudeScale: 0, hillshades: false, contours: false);
+    GLMapSDK.tileDownloadingAllowed = false;
+    map!
+      ..reloadTiles()
+      ..mapGeoCenter = const GLMapGeoPoint(42.446, 19.271)
+      ..mapZoom = 15
+      ..mapPitch = 45
+      ..altitudeScale = 0
+      ..drawHillshades = false
+      ..drawElevationLines = false
+      ..drawSlopes = false;
     for (var i = 0; i < 30; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }
-    await map!.captureState();
+    (await map!.captureState()).dispose();
     if (screenshots) {
       await binding.takeScreenshot(
         '${defaultTargetPlatform.name}-offline-terrain-flat',
       );
     }
-    await map!.setTerrain(altitudeScale: 3);
+    map!
+      ..altitudeScale = 3
+      ..drawHillshades = true
+      ..drawElevationLines = true;
     for (var i = 0; i < 30; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }

@@ -49,10 +49,7 @@ void main() {
         expect(route.distance, inExclusiveRange(1000, 20000));
         expect(route.duration, greaterThan(0));
         expect(route.lonLat.length, greaterThan(10));
-        final start = GLMapGeoPoint(
-          latitude: route.lonLat[1],
-          longitude: route.lonLat[0],
-        );
+        final start = GLMapGeoPoint(route.lonLat[1], route.lonLat[0]);
         final state = await route.updateLocation(start);
         expect(state.onRoute, isTrue);
         debugPrint(

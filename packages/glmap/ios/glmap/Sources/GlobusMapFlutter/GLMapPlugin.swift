@@ -3,106 +3,59 @@ import UIKit
 import GLMap
 import GLMapCore
 import GLMapSwift
+import GLMapFlutterNative
 import glmap_core
 
 public class GLMapPluginImplementation: NSObject, FlutterPlugin {
     public static func register(with registrar: FlutterPluginRegistrar) {
-        let sdk = MapAssets(registrar: registrar)
-        registrar.register(MapFactory(messenger: registrar.messenger(), sdk: sdk), withId: "software.globus.glmap/view")
+        registrar.register(MapFactory(messenger: registrar.messenger()), withId: "software.globus.glmap/view")
     }
 }
 
 private final class MapFactory: NSObject, FlutterPlatformViewFactory {
     let messenger: FlutterBinaryMessenger
-    let sdk: MapAssets
-    init(messenger: FlutterBinaryMessenger, sdk: MapAssets) { self.messenger = messenger; self.sdk = sdk }
+    init(messenger: FlutterBinaryMessenger) { self.messenger = messenger }
     func createArgsCodec() -> FlutterMessageCodec & NSObjectProtocol { FlutterStandardMessageCodec.sharedInstance() }
     func create(withFrame frame: CGRect, viewIdentifier viewId: Int64, arguments args: Any?) -> FlutterPlatformView {
-        MapPlatformView(frame: frame, id: viewId, messenger: messenger, fixture: args as! [String: Any], sdk: sdk)
+        MapPlatformView(frame: frame, id: viewId, messenger: messenger, params: args as? [String: Any] ?? [:])
     }
 }
 
 private final class MapPlatformView: NSObject, FlutterPlatformView {
     private let resources: CoreResources
     private let id: Int64
-    private var api: MapApiBridge!
-    private var features: MapFeaturesBridge!
-    private let map: GLMapView
-    private let track: GLMapVectorLayer
-    private let marker: GLMapImage
-    private var failure: String?
+    private let map: GLMapFlutterView
 
-    init(frame: CGRect, id: Int64, messenger: FlutterBinaryMessenger, fixture: [String: Any], sdk: MapAssets) {
+    init(frame: CGRect, id: Int64, messenger: FlutterBinaryMessenger, params: [String: Any]) {
         self.id = id
         self.resources = CoreResources.forMessenger(messenger)
-        if fixture["trackJson"] != nil { GLMapManager.activate(apiKey: "") }
-        map = GLMapView(frame: frame)
-        track = GLMapVectorLayer(drawOrder: 1)
-        marker = GLMapImage(drawOrder: 2)
+        map = GLMapFlutterView(frame: frame)
         super.init()
         map.isAccessibilityElement = true
         map.accessibilityIdentifier = "GLMap canvas"
         map.accessibilityLabel = "GLMap canvas"
-        do {
-            guard let path = GLMapManager.shared.resourcesBundle.path(forResource: "DefaultStyle", ofType: "bundle") else {
-                throw NSError(domain: "GLMapFlutter", code: 1, userInfo: [NSLocalizedDescriptionKey: "GLMap style resource unavailable"])
-            }
-            let parser = GLMapStyleParser(paths: [path])
-            map.setStyle(try parser.parseFromResources())
-            map.reloadTiles()
-            setCamera(fixture["camera"] as! [String: Any])
-            let objects = try GLMapVectorObject.createVectorObjects(fromGeoJSON: (fixture["trackJson"] as? String ?? "{\"type\":\"FeatureCollection\",\"features\":[]}"))
-            let style = GLMapVectorCascadeStyle.createStyle("line{width:4pt;color:#E74C3C;}")!
-            track.setVectorObjects(objects, with: style, completion: nil)
-            map.add(track)
-            let point = fixture["marker"] as? [String: Any] ?? ["latitude": 0, "longitude": 0]
-            let image = UIGraphicsImageRenderer(size: CGSize(width: 24, height: 24)).image { context in
-                UIColor.white.setFill()
-                context.cgContext.fillEllipse(in: CGRect(x: 0, y: 0, width: 24, height: 24))
-                UIColor(red: 38 / 255, green: 80 / 255, blue: 214 / 255, alpha: 1).setFill()
-                context.cgContext.fillEllipse(in: CGRect(x: 3, y: 3, width: 18, height: 18))
-            }
-            marker.setImage(image, completion: nil)
-            marker.position = GLMapPoint(lat: point.number("latitude"), lon: point.number("longitude"))
-            marker.offset = CGPoint(x: image.size.width / 2, y: image.size.height / 2)
-            if fixture["marker"] != nil { map.add(marker) }
-        } catch { failure = error.localizedDescription }
-        api = MapApiBridge(map: map, messenger: messenger, id: id, failure: failure)
-        features = MapFeaturesBridge(map: map, sdk: sdk, resources: resources, messenger: messenger, id: id)
+        if let path = GLMapManager.shared.resourcesBundle.path(forResource: "DefaultStyle", ofType: "bundle"),
+           let style = try? GLMapStyleParser(paths: [path]).parseFromResources() {
+            map.setStyle(style)
+        }
+        if let center = params["center"] as? [NSNumber], center.count == 2 {
+            map.mapGeoCenter = GLMapGeoPoint(lat: center[0].doubleValue, lon: center[1].doubleValue)
+        }
+        if let zoom = params["zoom"] as? NSNumber { map.mapZoomLevel = zoom.doubleValue }
+        GLMapFlutterNative.setMapView(map, forId: id)
         resources.registerMap(id) { [weak map] reply in
             guard let map, map.window != nil else { reply(.failure(NSError(domain: "map_unavailable", code: 1))); return }
             map.captureState { reply(.success($0)) }
         }
-        map.tapGestureBlock = { [weak self] gesture in
-            guard let self else { return }
-            api.recordTap()
-            features.tap(gesture.location(in: map), longPress: false)
-        }
-        map.longPressGestureBlock = { [weak self] gesture in
-            guard let self, gesture.state == .began else { return }
-            features.tap(gesture.location(in: map), longPress: true)
-        }
-        map.mapDidMoveBlock = { [weak self] _ in self?.api.recordMove() }
     }
 
-    private func setCamera(_ camera: [String: Any]) {
-        map.mapGeoCenter = GLMapGeoPoint(lat: camera.number("latitude"), lon: camera.number("longitude"))
-        map.mapZoomLevel = camera.number("zoom")
-        map.mapAngle = 0
-    }
     func view() -> UIView { map }
-    deinit {
-        resources.unregisterMap(id)
-        features.dispose()
-        api.dispose()
-        map.tapGestureBlock = nil
-        map.longPressGestureBlock = nil
-        map.mapDidMoveBlock = nil
-    }
-}
 
-private extension Dictionary where Key == String, Value == Any {
-    func number(_ key: String) -> Double { (self[key] as! NSNumber).doubleValue }
+    deinit {
+        GLMapFlutterNative.setMapView(nil, forId: id)
+        resources.unregisterMap(id)
+        map.clearBlocks()
+    }
 }
 
 @_cdecl("GlobusFlutterMapRegister")

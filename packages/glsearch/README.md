@@ -30,7 +30,7 @@ import 'package:glsearch/glsearch.dart';
 Future<List<GLMapPlace>> searchPodgorica() async {
   final request = GLSearch.search(
     'Podgorica',
-    center: const GLMapGeoPoint(latitude: 42.4341, longitude: 19.26),
+    center: const GLMapGeoPoint(42.4341, 19.26),
     offline: true,
   );
   return request.result;

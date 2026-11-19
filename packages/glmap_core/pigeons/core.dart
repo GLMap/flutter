@@ -2,7 +2,7 @@ import 'package:pigeon/pigeon.dart';
 
 @ConfigurePigeon(
   PigeonOptions(
-    dartOut: 'lib/src/core.g.dart',
+    dartOut: 'lib/src/sdk.g.dart',
     dartPackageName: 'glmap_core',
     kotlinOut: 'android/src/main/kotlin/software/globus/flutter/core/Core.g.kt',
     kotlinOptions: KotlinOptions(

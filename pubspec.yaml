@@ -10,6 +10,8 @@ workspace:
   - example
 dev_dependencies:
   pigeon: 29.0.1
+  jnigen: 1.0.1
+  ffigen: 23.0.0
   flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter

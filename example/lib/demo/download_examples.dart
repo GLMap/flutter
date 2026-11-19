@@ -218,7 +218,7 @@ class _DownloadBBoxDemoState extends MapDemoState<DownloadBBoxDemo> {
   String get api => 'GLMapManager · map + navigation + elevation for an area';
   @override
   Future<void> ready(GLMapController controller) async {
-    await controller.fitBounds(townBounds);
+    fit(bboxOf(townBounds));
     subscription = GLMapSDK.downloads.listen((event) {
       if (event.area && event.id == request?.id) {
         message(
@@ -232,7 +232,8 @@ class _DownloadBBoxDemoState extends MapDemoState<DownloadBBoxDemo> {
     request = GLMapSDK.downloadArea(townBounds);
     message('Downloading three datasets…');
     await request!.result;
-    await map!.setOnlineTiles(false);
+    GLMapSDK.tileDownloadingAllowed = false;
+    map!.reloadTiles();
     message('Area downloaded and registered with the SDK');
   }
 

@@ -12,6 +12,8 @@ import 'package:integration_test/integration_test.dart';
 import 'package:glmap_example/main.dart' as demo;
 import 'package:glmap_example/demo/common.dart';
 
+import 'support.dart' show rendered;
+
 Future<void> settle(WidgetTester tester) async {
   for (var i = 0; i < 100; i++) {
     await tester.pump(const Duration(milliseconds: 100));
@@ -99,7 +101,7 @@ void main() {
     );
   });
 
-  testWidgets('native vector hit testing and removed-layer error', (
+  testWidgets('native vector hit testing follows the input order', (
     tester,
   ) async {
     await GLMapSDK.initialize(apiKey: '');
@@ -109,12 +111,12 @@ void main() {
         home: Scaffold(body: GLMap(onCreated: (value) => map = value)),
       ),
     );
-    for (var i = 0; i < 100 && map == null; i++) {
-      await tester.pump(const Duration(milliseconds: 100));
-    }
-    expect(map, isNotNull);
-    await tester.pump(const Duration(seconds: 1));
-    final layer = await map!.createVectorLayer();
+    final current = await rendered(tester, () => map);
+    final layer = GLMapVectorLayer();
+    current.add(layer);
+    final style = GLMapVectorCascadeStyle.createStyle(
+      'area{fill-color:#2764E180;}',
+    );
     Map<String, Object> feature(String name) => {
       'type': 'Feature',
       'properties': {'name': name},
@@ -131,30 +133,45 @@ void main() {
         ],
       },
     };
-    final projected = await map!.project([podgorica]);
+    final tap = GLMapPoint.fromGeoPoint(podgorica);
     // Both polygons contain the tap. Input order must choose the same hit on iOS and Android.
     for (final names in [
       ['First block', 'Second block'],
       ['Second block', 'First block'],
     ]) {
-      await layer.replace(
-        GLMapGeometry.geoJson(
-          jsonEncode({
-            'type': 'FeatureCollection',
-            'features': names.map(feature).toList(),
-          }),
-        ),
-        style: 'area{fill-color:#2764E180;}',
+      final objects = GLMapVectorObject.createFromGeoJSON(
+        jsonEncode({
+          'type': 'FeatureCollection',
+          'features': names.map(feature).toList(),
+        }),
       );
-      final hit = await layer.pickFeature(projected.single);
-      expect(hit, isNotNull);
-      expect(jsonDecode(hit!)['properties']['name'], names.first);
+      expect(
+        await layer.setVectorObjects(objects, style),
+        GLMapDrawObjectUpdateResult.ready,
+      );
+      final state = current.state!;
+      String? hit;
+      for (var i = 0; i < objects.length && hit == null; i++) {
+        final object = objects[i];
+        if (state.findNearestPointNearObject(tap, object, 12) != null) {
+          hit = object.valueForKey('name')!.string;
+        }
+        object.dispose();
+      }
+      state.dispose();
+      expect(hit, names.first);
+      objects.dispose();
     }
-    await layer.remove();
-    await expectLater(
-      layer.pickFeature(projected.single),
+    layer.dispose();
+    style.dispose();
+    expect(
+      () => layer.hidden,
       throwsA(
-        isA<PlatformException>().having((e) => e.code, 'code', 'layer_removed'),
+        isA<GLMapException>().having(
+          (e) => e.kind,
+          'kind',
+          GLMapErrorKind.disposed,
+        ),
       ),
     );
     await tester.pumpWidget(const SizedBox());
@@ -162,7 +179,7 @@ void main() {
   });
 
   testWidgets(
-    'drawable handles own updates and reject use after removal or unmount',
+    'draw objects own their updates and reject use after disposal or unmount',
     (tester) async {
       await GLMapSDK.initialize(apiKey: '');
       GLMapController? map;
@@ -171,54 +188,45 @@ void main() {
           home: Scaffold(body: GLMap(onCreated: (value) => map = value)),
         ),
       );
-      for (var i = 0; i < 100 && map == null; i++) {
-        await tester.pump(const Duration(milliseconds: 100));
-      }
-      expect(map, isNotNull);
-      final png = await pinImage();
-      final image = map!.createImage();
-      final second = map!.createImage();
-      final track = map!.createTrack();
-      await image.set(podgorica, png);
-      await second.set(sampleLine.first, png);
-      await track.setGeometry(packed(sampleLine));
-      await image.remove();
-      await image.remove();
-      await expectLater(
-        image.set(podgorica, png),
-        throwsA(
-          isA<PlatformException>().having(
-            (e) => e.code,
-            'code',
-            'object_removed',
-          ),
+      final current = await rendered(tester, () => map);
+      final disposed = throwsA(
+        isA<GLMapException>().having(
+          (e) => e.kind,
+          'kind',
+          GLMapErrorKind.disposed,
         ),
       );
-      // Removing one image must leave another independent handle usable.
-      await second.set(sampleLine.last, png);
-      await track.remove();
-      await expectLater(
-        track.setGeometry(packed(sampleLine)),
-        throwsA(
-          isA<PlatformException>().having(
-            (e) => e.code,
-            'code',
-            'object_removed',
-          ),
-        ),
+      final pin = await pinImage();
+      final image = centeredImage(pin)
+        ..position = GLMapPoint.fromGeoPoint(podgorica);
+      final second = centeredImage(pin)
+        ..position = GLMapPoint.fromGeoPoint(sampleLine.first);
+      final style = GLMapVectorStyle.createStyle('{width:7pt;}');
+      final data = GLMapTrackData.fromGeoPoints(
+        Float64List.fromList([
+          for (final point in sampleLine) ...[point.lat, point.lon],
+        ]),
       );
+      final track = GLMapTrack(4)..setData(data, style);
+      current
+        ..add(image)
+        ..add(second)
+        ..add(track);
+      image.dispose();
+      image.dispose();
+      expect(() => image.setImage(pin), disposed);
+      // Releasing one image must leave another independent object usable.
+      second.position = GLMapPoint.fromGeoPoint(sampleLine.last);
+      track.dispose();
+      expect(() => track.setData(data, style), disposed);
       await tester.pumpWidget(const SizedBox());
       await tester.pumpAndSettle();
-      await expectLater(
-        second.set(podgorica, png),
-        throwsA(
-          isA<PlatformException>().having(
-            (e) => e.code,
-            'code',
-            'map_disposed',
-          ),
-        ),
-      );
+      expect(() => current.add(second), disposed);
+      // The object outlives the removed map.
+      second.position = GLMapPoint.fromGeoPoint(podgorica);
+      for (final GLNativeObject object in [second, data, style, pin]) {
+        object.dispose();
+      }
     },
   );
 

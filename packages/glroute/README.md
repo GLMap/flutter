@@ -28,8 +28,8 @@ geometry and does not perform road routing or require a service request:
 import 'package:glroute/glroute.dart';
 
 Future<GLMapNavigationState> trackCustomRoute() async {
-  const start = GLMapGeoPoint(latitude: 42.43, longitude: 19.25);
-  const end = GLMapGeoPoint(latitude: 42.44, longitude: 19.27);
+  const start = GLMapGeoPoint(42.43, 19.25);
+  const end = GLMapGeoPoint(42.44, 19.27);
   final route = await GLRouteSDK.buildRoute([
     const GLMapRouteStep(
       points: [start, end],
@@ -57,8 +57,8 @@ Future<GLMapNavigationState> trackCustomRoute() async {
   longer needed, including when its UI is removed. Repeated `close()` is safe.
 - `updateLocation()` returns maneuver information, remaining distance/duration,
   progress and whether the position is on the route.
-- Routes implement Core's `GLMapTrackSource`, allowing the optional Map package
-  to draw retained route geometry.
+- `lonLat` holds the route line as packed longitude, latitude pairs; the optional
+  Map package draws it as a `GLMapTrack`.
 
 The package does not provide a background navigation service or voice guidance.
 See the [routing demos](../../example/lib/demo/routing_examples.dart) for road

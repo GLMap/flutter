@@ -1,7 +1,7 @@
 # glmap
 
-Native GLMap views for Flutter on Android and iOS: camera control, gestures,
-vector layers, hit testing and map-owned drawings.
+Native GLMap views for Flutter on Android and iOS: a synchronous camera,
+animations, gestures, images, labels, tracks, vector and marker layers.
 
 Depends on `glmap_core`, not on Search or Route. Importing `glmap` also exports
 Core's shared types and SDK initialization API.
@@ -37,10 +37,16 @@ Future<void> main() async {
   runApp(MaterialApp(
     home: Scaffold(
       body: GLMap(
-        initialCenter: const GLMapGeoPoint(latitude: 42.4341, longitude: 19.26),
+        initialCenter: const GLMapGeoPoint(42.4341, 19.26),
         initialZoom: 12,
-        onCreated: (controller) {
-          // Use the controller for camera, vector and drawing operations.
+        onCreated: (map) {
+          // Camera values are read and written synchronously.
+          map.mapZoom = 13;
+          // The block runs at once; the values it sets are animated.
+          map.animate((animation) {
+            animation.duration = 1;
+            map.mapGeoCenter = const GLMapGeoPoint(42.4247, 18.7712);
+          });
         },
       ),
     ),
@@ -51,25 +57,46 @@ Future<void> main() async {
 Map display requires map data or access to the online service. See the
 [demo app](../../example/README.md) for bundled datasets, keys and complete examples.
 
+## Draw on the map
+
+Objects have the names and members of the native SDK. Create them, set their
+values and add them to a map:
+
+```dart
+final pin = GLMapImage(3)
+  ..setImage(GLMapBitmap.decode(pngBytes, scale: 2))
+  ..position = GLMapPoint.fromGeoPoint(const GLMapGeoPoint(42.4341, 19.26));
+map.add(pin);
+
+final layer = GLMapVectorLayer(1);
+map.add(layer);
+final objects = GLMapVectorObject.createFromGeoJSON(geoJson);
+final style = GLMapVectorCascadeStyle.createStyle('line{width:4pt;color:red;}');
+final result = await layer.setVectorObjects(objects, style);
+```
+
 ## Ownership and behavior
 
-- A `GLMapController` belongs to its widget and becomes invalid when the widget is
-  removed. Pending operations settle with an error instead of remaining open.
-- `captureState()` returns a snapshot. Await a camera command before capture if
-  the order matters; the snapshot does not follow later camera changes.
-- `diagnostics()` uses the same generated, per-view Pigeon API as camera calls.
-  It reports native view counters and target camera values, not a render-aligned
-  snapshot. Pending diagnostics also settle when their map is removed.
-- Vector layers and drawing handles belong to one map. Do not reuse them on
-  another map or after removal.
-- `replace()` and `setStyle()` preserve the SDK's terminal preparation result:
-  `ready`, `superseded`, `cancelled` or `failed`. A paused/detached map may keep an
-  update pending until rendering resumes, it is superseded, or the layer is
-  released. `ready` means batches are installed, not that a frame was displayed.
+- Calls go straight to the native SDK from the main isolate: getters, setters and
+  `animate` are synchronous. Only work that is asynchronous in the SDK returns a
+  `Future`: `captureState()`, `captureFrame()` and vector layer updates.
+- A `GLMapController` belongs to its widget and stops working when the widget is
+  removed: later calls throw a `GLMapException` of kind `disposed`, and pending
+  futures settle with that error.
+- Objects you create own native memory. `dispose()` releases it and removes a
+  drawn object from its map; it is safe to call twice, and any other call after it
+  throws.
+- `state` and `captureState()` return a `GLMapViewState` snapshot for hit tests.
+  It does not follow later camera changes; dispose it after use.
+- `setVectorObjects()` reports the SDK's result: `ready`, `superseded`,
+  `cancelled` or `failed`. `ready` means the data is installed, not that a frame
+  was displayed.
+- Display points, sizes and offsets are in logical pixels on both platforms.
+- Native code reaches the map view of a controller by its `viewId`:
+  `GLMapPlugin.mapView(viewId)` in Kotlin, `[GLMapPlugin mapViewForId:]` in
+  Objective-C and Swift.
 - Search's `pickObject` extension is available by importing `glsearch`; it is not
   an implicit dependency of Map.
-- Route drawing accepts Core's `GLMapTrackSource`, so Map does not need to import
-  the Route SDK.
 
 See `example/lib/demo/map_examples.dart` and `draw_examples.dart` in the repository
 for camera, vector, image, marker, track and location examples. Native SDK and

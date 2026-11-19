@@ -8,7 +8,7 @@ let package = Package(name: "glmap", platforms: [.iOS("16.4")],
     products: [.library(name: "glmap", targets: ["glmap"])],
     dependencies: [.package(name: "FlutterFramework", path: "../FlutterFramework"), native, .package(name: "glmap_core", path: "../glmap_core")],
     targets: [
-        .target(name: "glmap", dependencies: ["GlobusMapFlutter", .product(name: "FlutterFramework", package: "FlutterFramework")], publicHeadersPath: "include"),
-        .target(name: "BulkGeometry", dependencies: [.product(name: "GLMapCore", package: "GLMapSwift")]),
-        .target(name: "GlobusMapFlutter", dependencies: ["BulkGeometry", .product(name: "FlutterFramework", package: "FlutterFramework"), .product(name: "GLMap", package: "GLMapSwift"), .product(name: "glmap-core", package: "glmap_core")], exclude: ["PrivacyInfo.xcprivacy"])
+        .target(name: "glmap", dependencies: ["GlobusMapFlutter", "GLMapFlutterNative", .product(name: "FlutterFramework", package: "FlutterFramework"), .product(name: "GLMap", package: "GLMapSwift")], publicHeadersPath: "include"),
+        .target(name: "GLMapFlutterNative", dependencies: [.product(name: "FlutterFramework", package: "FlutterFramework"), .product(name: "GLMap", package: "GLMapSwift")]),
+        .target(name: "GlobusMapFlutter", dependencies: ["GLMapFlutterNative", .product(name: "FlutterFramework", package: "FlutterFramework"), .product(name: "GLMap", package: "GLMapSwift"), .product(name: "glmap-core", package: "glmap_core")], exclude: ["PrivacyInfo.xcprivacy"])
     ])

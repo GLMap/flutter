@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:glmap/glmap.dart';
@@ -14,16 +13,19 @@ class SearchDemo extends StatefulWidget {
 }
 
 class _SearchDemoState extends State<SearchDemo> {
-  GLMapMarkers? markers;
+  GLMapMarkerLayer? markers;
+  GLMapVectorObjectList? markerObjects;
+  GLMapMarkerStyleCollection? styles;
+  GLMapVectorCascadeStyle? cascade;
   GLMapImage? selectedImage;
 
   final query = TextEditingController();
   GLMapController? map;
   GLMapRequest<List<GLMapPlace>>? request;
-  StreamSubscription<GLMapTap>? taps;
+  StreamSubscription<GLMapGestureEvent>? taps;
   Timer? debounce;
   List<GLMapPlace> places = [];
-  Uint8List? pin, selectedPin;
+  GLMapBitmap? pin, selectedPin;
   bool offline = true, loading = false;
   int generation = 0, selected = -1;
   String status = 'Search places or browse nearby restaurants';
@@ -49,12 +51,20 @@ class _SearchDemoState extends State<SearchDemo> {
         selected = -1;
         status = '${places.length} results · ${offline ? 'offline' : 'online'}';
       });
-      await selectedImage?.remove();
-      selectedImage = null;
-      await (markers ??= map!.createMarkers()).set(
+      selectedImage?.hidden = true;
+      final objects = GLMapVectorObject.createFromGeoJSON(
         pointGeoJson(result.map((p) => p.point).toList()),
-        pin!,
       );
+      final layer = markers;
+      if (layer == null) {
+        map!.add(
+          markers = GLMapMarkerLayer(objects, cascade!, styles!, drawOrder: 3),
+        );
+      } else {
+        layer.replace(objects);
+      }
+      markerObjects?.dispose();
+      markerObjects = objects;
     } catch (error) {
       if (mounted && token == generation) {
         setState(() => status = describeError(error));
@@ -68,15 +78,18 @@ class _SearchDemoState extends State<SearchDemo> {
     if (index < 0 || index >= places.length) return;
     setState(() => selected = index);
     try {
-      await (selectedImage ??= map!.createImage()).set(
-        places[index].point,
-        selectedPin!,
-      );
-      await map!.animateCamera(
-        center: places[index].point,
-        zoom: 16,
-        fly: false,
-      );
+      final image = selectedImage ??= centeredImage(selectedPin!, drawOrder: 4);
+      image
+        ..position = GLMapPoint.fromGeoPoint(places[index].point)
+        ..hidden = false;
+      map!
+        ..add(image)
+        ..animate((animation) {
+          animation.flyToMode = GLFlyToMode.disabled;
+          map!
+            ..mapGeoCenter = places[index].point
+            ..mapZoom = 16;
+        });
     } catch (error) {
       if (mounted) setState(() => status = describeError(error));
     }
@@ -87,17 +100,17 @@ class _SearchDemoState extends State<SearchDemo> {
     pin = await pinImage();
     selectedPin = await pinImage(Colors.red);
     if (!mounted) return;
-    taps = controller.taps.listen((tap) async {
+    styles = GLMapMarkerStyleCollection()..addStyle('pin', pin!);
+    cascade = GLMapVectorCascadeStyle.createStyle(markerStyle);
+    taps = controller.onTap.listen((tap) async {
       try {
-        final snapshot = places;
-        final points = await controller.project(
-          snapshot.map((p) => p.point).toList(),
-        );
-        if (!mounted || !identical(snapshot, places)) return;
         var index = -1;
         var distance = 30.0;
-        for (var i = 0; i < points.length; i++) {
-          final d = (points[i] - tap.screenPoint).distance;
+        for (var i = 0; i < places.length; i++) {
+          final point = controller.makeDisplayPointFromGeoPoint(
+            places[i].point,
+          );
+          final d = (point - tap.point).distance;
           if (d < distance) {
             index = i;
             distance = d;
@@ -118,6 +131,17 @@ class _SearchDemoState extends State<SearchDemo> {
     request?.cancel();
     taps?.cancel();
     query.dispose();
+    for (final GLNativeObject? object in [
+      markers,
+      selectedImage,
+      markerObjects,
+      styles,
+      cascade,
+      pin,
+      selectedPin,
+    ]) {
+      object?.dispose();
+    }
     super.dispose();
   }
 
@@ -208,6 +232,9 @@ class POITapDemo extends StatefulWidget {
 
 class _POITapDemoState extends MapDemoState<POITapDemo> {
   GLMapBalloon? balloon;
+  late final textStyle = own(
+    GLMapVectorStyle.createStyle('{text-color:#172B4D;font-size:15;}'),
+  );
 
   @override
   String get title => 'POI Tap';
@@ -217,23 +244,29 @@ class _POITapDemoState extends MapDemoState<POITapDemo> {
   double get zoom => 16;
   @override
   Future<void> ready(GLMapController controller) async {
+    balloon = own(GLMapBalloon(8))
+      ..setBackgroundImage(own(await balloonImage()), const EdgeInsets.all(20));
     message('Tap a map label');
   }
 
   @override
-  Future<void> tapped(GLMapTap tap) async {
-    final object = await map!.pickObject(tap.screenPoint);
+  Future<void> tapped(GLMapGestureEvent tap) async {
+    final object = await map!.pickObject(tap.point);
     if (object == null) {
       message('No visible POI here');
       return;
     }
-    await (balloon ??= map!.createBalloon()).set(object.point, object.name);
+    final current = balloon!
+      ..setText(
+        object.name,
+        textStyle,
+        const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      )
+      ..position = GLMapPoint.fromGeoPoint(object.point);
+    map!.add(current);
     message('${object.name}\n${object.detail}');
   }
 
   @override
-  Widget controls() => button(
-    'Reset view',
-    () => map!.animateCamera(center: podgorica, zoom: 16),
-  );
+  Widget controls() => button('Reset view', () async => flyTo(podgorica, 16));
 }

@@ -11,6 +11,16 @@ class OnlineMapDemo extends StatefulWidget {
 
 class _OnlineMapDemoState extends MapDemoState<OnlineMapDemo> {
   GLMapBalloon? balloon;
+  GLMapBitmap? background;
+  late final textStyle = own(
+    GLMapVectorStyle.createStyle('{text-color:#172B4D;font-size:15;}'),
+  );
+  late final vector = own(GLMapVectorTileSource());
+  late final osm = own(
+    GLMapRasterTileSource(['https://tile.openstreetmap.org/{z}/{x}/{y}.png'])
+      ..validZoomMask = (1 << 20) - 1
+      ..attributionText = '© OpenStreetMap contributors',
+  );
 
   @override
   String get title => 'Online Map';
@@ -19,13 +29,26 @@ class _OnlineMapDemoState extends MapDemoState<OnlineMapDemo> {
   bool online = true;
   bool raster = false;
   @override
-  Future<void> ready(GLMapController controller) =>
-      controller.setOnlineTiles(online);
+  Future<void> ready(GLMapController controller) async {
+    GLMapSDK.tileDownloadingAllowed = online;
+    controller.reloadTiles();
+    background = own(await balloonImage());
+  }
+
   @override
-  Future<void> tapped(GLMapTap tap) async {
+  Future<void> tapped(GLMapGestureEvent tap) async {
     final text =
-        '${tap.point.latitude.toStringAsFixed(5)}, ${tap.point.longitude.toStringAsFixed(5)}';
-    await (balloon ??= map!.createBalloon()).set(tap.point, text);
+        '${tap.geoPoint.lat.toStringAsFixed(5)}, ${tap.geoPoint.lon.toStringAsFixed(5)}';
+    final current = balloon ??= own(GLMapBalloon(8))
+      ..setBackgroundImage(background!, const EdgeInsets.all(20));
+    current
+      ..setText(
+        text,
+        textStyle,
+        const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      )
+      ..position = GLMapPoint.fromGeoPoint(tap.geoPoint);
+    map!.add(current);
     message(text);
   }
 
@@ -35,10 +58,9 @@ class _OnlineMapDemoState extends MapDemoState<OnlineMapDemo> {
     children: [
       button(raster ? 'GLMap Vector' : 'OSM Raster', () async {
         raster = !raster;
-        await map!.setRasterSource(
-          raster ? 'https://tile.openstreetmap.org/{z}/{x}/{y}.png' : null,
-          attribution: '© OpenStreetMap contributors',
-        );
+        map!
+          ..base = raster ? osm : vector
+          ..reloadTiles();
       }),
       SwitchListTile(
         title: const Text('Download visible tiles'),
@@ -48,7 +70,8 @@ class _OnlineMapDemoState extends MapDemoState<OnlineMapDemo> {
             ? null
             : (value) {
                 setState(() => online = value);
-                run(() => map!.setOnlineTiles(value));
+                GLMapSDK.tileDownloadingAllowed = value;
+                map!.reloadTiles();
               },
       ),
     ],
@@ -67,7 +90,19 @@ class _DarkThemeDemoState extends MapDemoState<DarkThemeDemo> {
   String get title => 'Dark Theme';
   @override
   String get api => 'GLMapStyleParser · Theme option';
-  Future<void> apply() => map!.setStyleOptions(dark ? {'Theme': 'Dark'} : {});
+  Future<void> apply() async {
+    final parser = GLMapStyleParser()
+      ..setOptions(dark ? {'Theme': 'Dark'} : {});
+    final style = parser.parseFromResources();
+    final error = parser.error;
+    parser.dispose();
+    if (style == null) throw error!;
+    map!
+      ..setStyle(style)
+      ..reloadTiles();
+    style.dispose();
+  }
+
   @override
   Future<void> ready(GLMapController controller) => apply();
   @override
@@ -92,20 +127,17 @@ class _TerrainDemoState extends MapDemoState<TerrainDemo> {
   String get title => '3D Terrain';
   @override
   String get api => 'Altitude scale · hillshades · contours · slopes';
-  Future<void> apply() => map!.setTerrain(
-    altitudeScale: altitude,
-    hillshades: hillshades,
-    contours: contours,
-    slopes: slopes,
-  );
+  Future<void> apply() async => map!
+    ..altitudeScale = altitude
+    ..drawHillshades = hillshades
+    ..drawElevationLines = contours
+    ..drawSlopes = slopes;
   @override
   Future<void> ready(GLMapController controller) async {
-    await controller.setCamera(
-      latitude: center.latitude,
-      longitude: center.longitude,
-      zoom: 12,
-      pitch: 45,
-    );
+    controller
+      ..mapGeoCenter = center
+      ..mapZoom = 12
+      ..mapPitch = 45;
     await apply();
     message('Download elevation for the terrain view.');
   }
@@ -163,7 +195,8 @@ class _TerrainDemoState extends MapDemoState<TerrainDemo> {
               dataSets: {GLMapDataSet.elevation},
             );
             await download!.result;
-            await map!.setOnlineTiles(false);
+            GLMapSDK.tileDownloadingAllowed = false;
+            map!.reloadTiles();
             message('Elevation ready');
           }),
         ],
@@ -188,7 +221,7 @@ class _FlyToDemoState extends MapDemoState<FlyToDemo> {
   @override
   String get title => 'Fly To';
   @override
-  String get api => 'Native camera animation · flyToMode';
+  String get api => 'GLMapController.animate · flyToMode';
   @override
   Future<void> ready(GLMapController controller) async {
     message('Fly between Podgorica and the coast.');
@@ -198,11 +231,9 @@ class _FlyToDemoState extends MapDemoState<FlyToDemo> {
   Widget controls() =>
       button(coast ? 'Fly to Podgorica' : 'Fly to Kotor', () async {
         coast = !coast;
-        await map!.animateCamera(
-          center: coast
-              ? const GLMapGeoPoint(latitude: 42.4247, longitude: 18.7712)
-              : podgorica,
-          zoom: coast ? 14 : 12,
+        flyTo(
+          coast ? const GLMapGeoPoint(42.4247, 18.7712) : podgorica,
+          coast ? 14 : 12,
         );
       });
 }
@@ -218,30 +249,32 @@ class _ZoomToBBoxDemoState extends MapDemoState<ZoomToBBoxDemo> {
   @override
   String get title => 'Zoom to BBox';
   @override
-  String get api => 'Native bounding-box fitting';
+  String get api => 'mapZoomForBBox · synchronous camera';
   @override
-  Future<void> ready(GLMapController controller) =>
-      controller.fitBounds(townBounds);
+  Future<void> ready(GLMapController controller) async =>
+      fit(bboxOf(townBounds));
   @override
   Widget controls() => Wrap(
     spacing: 8,
     children: [
-      button('Fit Podgorica', () => map!.fitBounds(townBounds)),
+      button('Fit Podgorica', () async => fit(bboxOf(townBounds))),
       button(
         'Fit Montenegro',
-        () => map!.fitBounds(
-          const GLMapBounds(
-            south: 41.85,
-            west: 18.43,
-            north: 43.57,
-            east: 20.36,
+        () async => fit(
+          bboxOf(
+            const GLMapBounds(
+              south: 41.85,
+              west: 18.43,
+              north: 43.57,
+              east: 20.36,
+            ),
           ),
         ),
       ),
       button('Read camera', () async {
-        final state = await map!.captureState();
+        final center = map!.mapGeoCenter;
         message(
-          '${state.latitude.toStringAsFixed(4)}, ${state.longitude.toStringAsFixed(4)} · zoom ${state.zoom.toStringAsFixed(2)}',
+          '${center.lat.toStringAsFixed(4)}, ${center.lon.toStringAsFixed(4)} · zoom ${map!.mapZoom.toStringAsFixed(2)}',
         );
       }),
     ],

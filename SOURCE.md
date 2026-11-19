@@ -30,10 +30,11 @@ and both services must work without a map widget.
 
 - `GLMapQueryTarget` lets Search query a map without depending on the Map package.
   Importing Search provides the `pickObject` extension.
-- `GLMapTrackSource` allows Map to draw retained route geometry without depending
-  on the Route package or rebuilding it from returned coordinates.
-- `GLMapController` and drawing handles are owned by their map widget. Removal
-  must settle pending operations and reject subsequent use of invalid handles.
+- Map draws a route from its coordinates as `GLMapTrackData`; it does not depend
+  on the Route package.
+- A `GLMapController` is owned by its map widget. Removal must settle pending
+  operations and reject subsequent use. Draw objects and data objects are owned
+  by the code that created them and are released with `dispose()`.
 - `captureState()` returns a snapshot, not an object that follows future camera
   changes. Await a camera command before capturing when ordering matters.
 - Cancellable service calls return a `GLMapRequest<T>` with `result` and
@@ -43,9 +44,10 @@ and both services must work without a map widget.
 Swift implementation targets use distinct names such as `GlobusMapFlutter`.
 Small Objective-C registration targets expose Flutter's module names without
 colliding with native SDK modules on case-insensitive filesystems. Keep these
-registration targets separate when updating iOS bridges. Map diagnostics belong
-to the generated per-view `MapHostApi`; do not add a parallel ad-hoc channel for
-those calls. Dart, Android and iOS use the platform-view identifier
+registration targets separate when updating iOS bridges. Map, drawables and data
+objects have no message channels: Dart calls the native SDK through generated JNI
+and Objective-C bindings and finds the native map view of a platform view in the
+plugin's registry. Dart, Android and iOS use the platform-view identifier
 `software.globus.glmap/view`.
 
 ## Change a channel API

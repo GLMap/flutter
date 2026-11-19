@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:glmap/glmap.dart';
 
-import 'demo/common.dart' show pinImage;
+import 'demo/common.dart' show centeredImage, pinImage;
 
 Future<Map<String, dynamic>> loadLifecycleFixture() async =>
     jsonDecode(await rootBundle.loadString('assets/stage-a.json'))
@@ -42,6 +42,8 @@ class LifecycleScreen extends StatefulWidget {
 
 class LifecycleScreenState extends State<LifecycleScreen> {
   GLMapController? controller;
+  final owned = <GLNativeObject>[];
+  int taps = 0;
   String status = 'Creating native map…';
   int generation = 0;
   bool visible = true;
@@ -52,23 +54,32 @@ class LifecycleScreenState extends State<LifecycleScreen> {
 
   Future<void> prepare(GLMapController current) async {
     try {
-      final layer = await current.createVectorLayer(drawOrder: 1);
-      await layer.replace(
-        GLMapGeometry.geoJson(jsonEncode(widget.fixture['track'])),
-        style: 'line{width:4pt;color:#E74C3C;}',
+      current.onTap.listen((_) => taps++);
+      final objects = GLMapVectorObject.createFromGeoJSON(
+        jsonEncode(widget.fixture['track']),
       );
+      final style = GLMapVectorCascadeStyle.createStyle(
+        'line{width:4pt;color:#E74C3C;}',
+      );
+      final layer = GLMapVectorLayer(1);
+      owned.addAll([layer, objects, style]);
+      current.add(layer);
+      await layer.setVectorObjects(objects, style);
       if (!mounted || controller != current) return;
       final marker = widget.fixture['marker'] as Map<String, dynamic>;
-      final png = await pinImage();
+      final pin = await pinImage();
+      owned.add(pin);
       if (!mounted || controller != current) return;
-      await current.createImage().set(
-        GLMapGeoPoint(
-          latitude: (marker['latitude'] as num).toDouble(),
-          longitude: (marker['longitude'] as num).toDouble(),
-        ),
-        png,
-      );
-      if (mounted && controller == current) await refresh();
+      final image = centeredImage(pin, drawOrder: 2)
+        ..position = GLMapPoint.fromGeoPoint(
+          GLMapGeoPoint(
+            (marker['latitude'] as num).toDouble(),
+            (marker['longitude'] as num).toDouble(),
+          ),
+        );
+      owned.add(image);
+      current.add(image);
+      await refresh();
     } catch (error) {
       if (mounted && controller == current) {
         setState(() => status = 'ERROR: $error');
@@ -81,21 +92,16 @@ class LifecycleScreenState extends State<LifecycleScreen> {
     if (current == null) return;
     try {
       final state = await current.captureState();
-      final diagnostics = await current.diagnostics();
+      final center = state.geoCenter;
+      final text =
+          'GLMap · taps $taps · zoom ${state.zoom.toStringAsFixed(2)}\n'
+          'lat ${center.lat.toStringAsFixed(4)} · lon ${center.lon.toStringAsFixed(4)} · angle ${state.angle.toStringAsFixed(1)}';
+      state.dispose();
       if (!mounted || current != controller) return;
-      setState(
-        () => status =
-            'GLMap · taps ${diagnostics['taps']} · zoom ${state.zoom.toStringAsFixed(2)}\n'
-            'lat ${state.latitude.toStringAsFixed(4)} · lon ${state.longitude.toStringAsFixed(4)} · angle ${state.angle.toStringAsFixed(1)}',
-      );
+      setState(() => status = text);
     } catch (error) {
       if (mounted && current == controller) {
-        setState(
-          () => status =
-              error is PlatformException && error.code == 'map_unavailable'
-              ? 'Creating native map… Tap Read state when visible.'
-              : 'ERROR: $error',
-        );
+        setState(() => status = 'ERROR: $error');
       }
     }
   }
@@ -105,11 +111,14 @@ class LifecycleScreenState extends State<LifecycleScreen> {
     final current = controller;
     if (current == null) return;
     try {
-      await current.setCamera(
-        latitude: (camera['latitude'] as num).toDouble(),
-        longitude: (camera['longitude'] as num).toDouble(),
-        zoom: (camera['zoom'] as num).toDouble(),
-      );
+      current
+        ..mapGeoCenter = GLMapGeoPoint(
+          (camera['latitude'] as num).toDouble(),
+          (camera['longitude'] as num).toDouble(),
+        )
+        ..mapZoom = (camera['zoom'] as num).toDouble()
+        ..mapAngle = 0
+        ..mapPitch = 0;
       if (mounted && current == controller) await refresh();
     } catch (error) {
       if (mounted && current == controller) {
@@ -118,7 +127,22 @@ class LifecycleScreenState extends State<LifecycleScreen> {
     }
   }
 
+  void releaseObjects() {
+    for (final object in owned.reversed) {
+      object.dispose();
+    }
+    owned.clear();
+  }
+
+  @override
+  void dispose() {
+    releaseObjects();
+    super.dispose();
+  }
+
   void toggleMap() => setState(() {
+    releaseObjects();
+    taps = 0;
     visible = !visible;
     controller = null;
     generation++;
@@ -145,8 +169,8 @@ class LifecycleScreenState extends State<LifecycleScreen> {
               ? GLMap(
                   key: ValueKey('map-$generation'),
                   initialCenter: GLMapGeoPoint(
-                    latitude: (camera['latitude'] as num).toDouble(),
-                    longitude: (camera['longitude'] as num).toDouble(),
+                    (camera['latitude'] as num).toDouble(),
+                    (camera['longitude'] as num).toDouble(),
                   ),
                   initialZoom: (camera['zoom'] as num).toDouble(),
                   onCreated: (value) {

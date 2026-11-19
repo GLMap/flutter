@@ -112,13 +112,11 @@ Future<void> main() async {
       home: Scaffold(
         appBar: AppBar(title: const Text('My map')),
         body: GLMap(
-          initialCenter: const GLMapGeoPoint(
-            latitude: 42.4341,
-            longitude: 19.26,
-          ),
+          initialCenter: const GLMapGeoPoint(42.4341, 19.26),
           initialZoom: 13,
-          onCreated: (controller) async {
-            await controller.setOnlineTiles(true);
+          onCreated: (controller) {
+            GLMapSDK.tileDownloadingAllowed = true;
+            controller.reloadTiles();
           },
         ),
         bottomNavigationBar: const SafeArea(
@@ -134,8 +132,10 @@ Future<void> main() async {
 ```
 
 Initialize the SDK before creating the map. `onCreated` provides a
-`GLMapController` for camera movement, tap events and drawing. The widget owns the
-controller and its drawable handles; do not reuse them after removing that map.
+`GLMapController`: the map object with synchronous camera values, animations,
+events and the objects drawn on it. The widget owns the controller; it stops
+working when the widget is removed. Objects you create, such as `GLMapImage`,
+are yours: call `dispose()` when you no longer need them.
 
 ### 4. Supply a key and run
 

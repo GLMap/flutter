@@ -8,5 +8,6 @@ let package = Package(name: "glmap_core", platforms: [.iOS("16.4")],
     products: [.library(name: "glmap-core", targets: ["glmap_core"])],
     dependencies: [.package(name: "FlutterFramework", path: "../FlutterFramework"), native],
     targets: [
-        .target(name: "glmap_core", dependencies: [.product(name: "FlutterFramework", package: "FlutterFramework"), .product(name: "GLMapCore", package: "GLMapSwift")])
+        .target(name: "GLMapCoreNative", dependencies: [.product(name: "FlutterFramework", package: "FlutterFramework"), .product(name: "GLMapCore", package: "GLMapSwift")]),
+        .target(name: "glmap_core", dependencies: ["GLMapCoreNative", .product(name: "FlutterFramework", package: "FlutterFramework"), .product(name: "GLMapCore", package: "GLMapSwift")])
     ])

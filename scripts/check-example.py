@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check shared demo entry points, native identities and generated map wiring."""
+"""Check shared demo entry points, native identities and map wiring."""
 from pathlib import Path
 import plistlib
 import re
@@ -44,7 +44,7 @@ assert 'NSClassFromString("GLMapPlugin")' in read('example/ios/RunnerTests/Runne
 print('PASS app identities, current Swift unit tests and Xcode references')
 
 view_files = [
-    'packages/glmap/lib/glmap.dart',
+    'packages/glmap/lib/src/widget.dart',
     'packages/glmap/android/src/main/kotlin/software/globus/flutter/glmap/GLMapPlugin.kt',
     'packages/glmap/ios/glmap/Sources/GlobusMapFlutter/GLMapPlugin.swift',
 ]
@@ -52,13 +52,16 @@ for name in view_files:
     source = read(name)
     assert 'software.globus.glmap/view' in source
     assert not re.search(r'MethodChannel\([^)]*glmap', source)
-assert 'Map<String, Object?> diagnostics();' in read('packages/glmap/pigeons/map.dart')
-for name in (
-    'packages/glmap/lib/src/map.g.dart',
-    'packages/glmap/android/src/main/kotlin/software/globus/flutter/glmap/Map.g.kt',
-    'packages/glmap/ios/glmap/Sources/GlobusMapFlutter/Map.g.swift',
-):
-    assert 'MapHostApi.diagnostics' in read(name)
+assert not (root / 'packages/glmap/pigeons').exists(), 'the map has no message channels'
+# The Dart map object finds its native view through the plugin registry on both platforms.
+assert 'static GLMapFlutterView? mapView(' in read('packages/glmap/lib/src/android/bindings.g.dart')
+assert 'static GLMapFlutterView? mapViewForId(' in read('packages/glmap/lib/src/ios/bindings.g.dart')
+assert 'fun mapView(viewId: Long)' in read(view_files[1])
+assert '+ (nullable GLMapView *)mapViewForId:(int64_t)viewId;' in read('packages/glmap/ios/glmap/Sources/glmap/include/GLMapPlugin.h')
+for package, helper in (('glmap_core', 'GLMapCoreNative'), ('glmap', 'GLMapNative')):
+    rules = read(f'packages/{package}/android/consumer-rules.pro')
+    assert helper in rules, f'{package}: JNI helper needs a keep rule'
+    assert 'consumerProguardFiles("consumer-rules.pro")' in read(f'packages/{package}/android/build.gradle.kts')
 for name in view_files + ['example/ios/Runner.xcodeproj/project.pbxproj', 'example/ios/RunnerTests/RunnerTests.swift']:
     assert not re.search(r'glmap_lab|GLMapLab|GlmapLab|software\.globus\.lab|StageA', read(name)), name
-print('PASS coordinated platform-view identity and Pigeon diagnostics bindings')
+print('PASS coordinated platform-view identity and native view registry')

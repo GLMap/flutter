@@ -30,6 +30,7 @@ class VectorDemo extends StatefulWidget {
 class _VectorDemoState extends State<VectorDemo> {
   GLMapController? controller;
   GLMapVectorLayer? layer;
+  GLMapVectorObjectList? objects;
   String status = 'Creating map…';
   bool busy = false;
   static const green = 'line{width:8pt;color:#00AA44;}';
@@ -48,13 +49,33 @@ class _VectorDemoState extends State<VectorDemo> {
     }
   }
 
-  Future<GLMapVectorUpdateResult> draw() async {
-    final target = layer ?? await controller!.createVectorLayer(drawOrder: 3);
-    if (mounted) setState(() => layer = target);
-    return target.replace(
-      GLMapGeometry.geoJson(jsonEncode(widget.fixture['track'])),
-      style: green,
+  Future<String> apply(GLMapVectorLayer target, String css) async {
+    final style = GLMapVectorCascadeStyle.createStyle(css);
+    try {
+      return (await target.setVectorObjects(objects!, style)).name;
+    } finally {
+      style.dispose();
+    }
+  }
+
+  Future<String> draw() async {
+    objects ??= GLMapVectorObject.createFromGeoJSON(
+      jsonEncode(widget.fixture['track']),
     );
+    var target = layer;
+    if (target == null) {
+      target = GLMapVectorLayer(3);
+      controller!.add(target);
+      setState(() => layer = target);
+    }
+    return apply(target, green);
+  }
+
+  @override
+  void dispose() {
+    layer?.dispose();
+    objects?.dispose();
+    super.dispose();
   }
 
   @override
@@ -65,10 +86,8 @@ class _VectorDemoState extends State<VectorDemo> {
         Positioned.fill(
           child: GLMap(
             initialCenter: GLMapGeoPoint(
-              latitude: (widget.fixture['camera']['latitude'] as num)
-                  .toDouble(),
-              longitude: (widget.fixture['camera']['longitude'] as num)
-                  .toDouble(),
+              (widget.fixture['camera']['latitude'] as num).toDouble(),
+              (widget.fixture['camera']['longitude'] as num).toDouble(),
             ),
             initialZoom: (widget.fixture['camera']['zoom'] as num).toDouble(),
             onCreated: (value) {
@@ -106,7 +125,7 @@ class _VectorDemoState extends State<VectorDemo> {
                 FilledButton(
                   onPressed: busy || layer == null
                       ? null
-                      : () => action('Restyle', () => layer!.setStyle(blue)),
+                      : () => action('Restyle', () => apply(layer!, blue)),
                   child: const Text('Restyle'),
                 ),
                 FilledButton(
@@ -115,7 +134,7 @@ class _VectorDemoState extends State<VectorDemo> {
                       : () => action('Remove', () async {
                           final current = layer!;
                           setState(() => layer = null);
-                          await current.remove();
+                          current.dispose();
                           return null;
                         }),
                   child: const Text('Remove'),

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check unified vector-completion calls and, when supplied, the selected SDK API."""
+"""Check the unified vector-completion bindings and, when supplied, the selected SDK API."""
 from pathlib import Path
 import json
 import os
@@ -9,20 +9,15 @@ import tempfile
 import zipfile
 
 root = Path(__file__).resolve().parents[1]
-folders = [root / 'packages/glmap', root / 'glmap/src', root / 'example/modules/glmap-test-support']
-callers = []
-for folder in folders:
-    if not folder.exists():
-        continue
-    for path in folder.rglob('*'):
-        if path.suffix not in ('.kt', '.swift') or any(p in ('build', '.gradle', '.build') for p in path.parts):
-            continue
-        text = path.read_text()
-        assert not re.search(r'setVectorObjectsWithResult|updateCompletion\s*[:=]', text), path.relative_to(root)
-        if 'setVectorObjects(' in text:
-            callers.append(path)
-assert callers, 'No native vector call sites checked'
-print(f'PASS unified vector completion call sites: {len(callers)} files')
+android = (root / 'packages/glmap/lib/src/android/bindings.g.dart').read_text()
+apple = (root / 'packages/glmap/lib/src/ios/bindings.g.dart').read_text()
+assert 'setVectorObjectsWithResult' not in android
+assert not re.search(r'setVectorObjectsWithResult|updateCompletion:', apple)
+completion = r'Lglobus/glmap/GLMapDrawObject$UpdateCompletion;)V'
+for method, argument in (('setVectorObjects', 'GLMapVectorObjectList'), ('setVectorObject', 'GLMapVectorObject')):
+    assert f"r'(Lglobus/glmap/{argument};Lglobus/glmap/GLMapVectorCascadeStyle;{completion}'" in android, method
+    assert f'"{method}:withStyle:completion:"' in apple, method
+print('PASS unified vector completion in the generated bindings')
 
 if os.environ.get('GLMAP_SDK_DIR'):
     sdk = Path(os.environ['GLMAP_SDK_DIR'])
