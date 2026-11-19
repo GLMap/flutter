@@ -86,6 +86,7 @@ void main() {
         ByteData.sublistView(creations.single['params'] as Uint8List),
       ) as Map<Object?, Object?>;
       expect(params, {
+        'id': 1,
         'center': [42.4341, 19.26],
         'zoom': 12.0,
       });

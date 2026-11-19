@@ -10493,16 +10493,16 @@ extension type GLMapNative._(jni$_.JObject _$this) implements jni$_.JObject {
             )
           >();
 
-  /// from: `static public software.globus.flutter.glmap.GLMapFlutterView mapView(long viewId)`
+  /// from: `static public software.globus.flutter.glmap.GLMapFlutterView mapView(long nativeId)`
   /// The returned object must be released after use, by calling the [release] method.
   ///
-  /// Returns the native map view of a GLMap widget by its platform view id.
-  static GLMapFlutterView? mapView(core$_.int viewId) {
+  /// Returns the native map view of a GLMap widget by the nativeId of its controller.
+  static GLMapFlutterView? mapView(core$_.int nativeId) {
     final _$$classRef = _class.reference;
     return _mapView(
       _$$classRef.pointer,
       _id_mapView.pointer,
-      viewId,
+      nativeId,
     ).object<GLMapFlutterView?>();
   }
 

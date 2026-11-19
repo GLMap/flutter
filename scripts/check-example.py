@@ -56,8 +56,8 @@ assert not (root / 'packages/glmap/pigeons').exists(), 'the map has no message c
 # The Dart map object finds its native view through the plugin registry on both platforms.
 assert 'static GLMapFlutterView? mapView(' in read('packages/glmap/lib/src/android/bindings.g.dart')
 assert 'static GLMapFlutterView? mapViewForId(' in read('packages/glmap/lib/src/ios/bindings.g.dart')
-assert 'fun mapView(viewId: Long)' in read(view_files[1])
-assert '+ (nullable GLMapView *)mapViewForId:(int64_t)viewId;' in read('packages/glmap/ios/glmap/Sources/glmap/include/GLMapPlugin.h')
+assert 'fun mapView(nativeId: Long)' in read(view_files[1])
+assert '+ (nullable GLMapView *)mapViewForId:(int64_t)nativeId;' in read('packages/glmap/ios/glmap/Sources/glmap/include/GLMapPlugin.h')
 for package, helper in (('glmap_core', 'GLMapCoreNative'), ('glmap', 'GLMapNative')):
     rules = read(f'packages/{package}/android/consumer-rules.pro')
     assert helper in rules, f'{package}: JNI helper needs a keep rule'

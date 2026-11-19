@@ -27,9 +27,9 @@ typedef void (^GLMapFlutterPointBlock)(CGPoint point);
 
 /// Helpers the Dart layer calls through the Objective-C runtime. Main thread only.
 @interface GLMapFlutterNative : NSObject
-/// Returns the native map view of a GLMap widget by its platform view id.
-+ (nullable GLMapFlutterView *)mapViewForId:(int64_t)viewId;
-+ (void)setMapView:(nullable GLMapFlutterView *)mapView forId:(int64_t)viewId;
+/// Returns the native map view of a GLMap widget by the nativeId of its controller.
++ (nullable GLMapFlutterView *)mapViewForId:(int64_t)nativeId;
++ (void)setMapView:(nullable GLMapFlutterView *)mapView forId:(int64_t)nativeId;
 /// Vector objects of a marker layer near a point; distance is in points.
 + (NSArray<GLMapVectorObject *> *)objectsOfLayer:(GLMapMarkerLayer *)layer atMapView:(GLMapView *)mapView nearPoint:(GLMapPoint)point distance:(double)distance;
 /// Replaces the vector objects of a marker layer.

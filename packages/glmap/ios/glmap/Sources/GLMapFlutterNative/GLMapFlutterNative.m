@@ -82,15 +82,15 @@
     return views;
 }
 
-+ (GLMapFlutterView *)mapViewForId:(int64_t)viewId {
-    return [self.views objectForKey:@(viewId)];
++ (GLMapFlutterView *)mapViewForId:(int64_t)nativeId {
+    return [self.views objectForKey:@(nativeId)];
 }
 
-+ (void)setMapView:(GLMapFlutterView *)mapView forId:(int64_t)viewId {
++ (void)setMapView:(GLMapFlutterView *)mapView forId:(int64_t)nativeId {
     if (mapView)
-        [self.views setObject:mapView forKey:@(viewId)];
+        [self.views setObject:mapView forKey:@(nativeId)];
     else
-        [self.views removeObjectForKey:@(viewId)];
+        [self.views removeObjectForKey:@(nativeId)];
 }
 
 + (NSArray<GLMapVectorObject *> *)objectsOfLayer:(GLMapMarkerLayer *)layer atMapView:(GLMapView *)mapView nearPoint:(GLMapPoint)point distance:(double)distance {

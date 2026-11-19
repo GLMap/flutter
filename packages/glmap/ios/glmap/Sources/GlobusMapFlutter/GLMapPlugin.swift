@@ -24,10 +24,12 @@ private final class MapFactory: NSObject, FlutterPlatformViewFactory {
 private final class MapPlatformView: NSObject, FlutterPlatformView {
     private let resources: CoreResources
     private let id: Int64
+    private let nativeId: Int64
     private let map: GLMapFlutterView
 
     init(frame: CGRect, id: Int64, messenger: FlutterBinaryMessenger, params: [String: Any]) {
         self.id = id
+        self.nativeId = (params["id"] as? NSNumber)?.int64Value ?? id
         self.resources = CoreResources.forMessenger(messenger)
         map = GLMapFlutterView(frame: frame)
         super.init()
@@ -42,7 +44,7 @@ private final class MapPlatformView: NSObject, FlutterPlatformView {
             map.mapGeoCenter = GLMapGeoPoint(lat: center[0].doubleValue, lon: center[1].doubleValue)
         }
         if let zoom = params["zoom"] as? NSNumber { map.mapZoomLevel = zoom.doubleValue }
-        GLMapFlutterNative.setMapView(map, forId: id)
+        GLMapFlutterNative.setMapView(map, forId: nativeId)
         resources.registerMap(id) { [weak map] reply in
             guard let map, map.window != nil else { reply(.failure(NSError(domain: "map_unavailable", code: 1))); return }
             map.captureState { reply(.success($0)) }
@@ -52,7 +54,7 @@ private final class MapPlatformView: NSObject, FlutterPlatformView {
     func view() -> UIView { map }
 
     deinit {
-        GLMapFlutterNative.setMapView(nil, forId: id)
+        GLMapFlutterNative.setMapView(nil, forId: nativeId)
         resources.unregisterMap(id)
         map.clearBlocks()
     }

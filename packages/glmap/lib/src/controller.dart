@@ -14,21 +14,24 @@ class GLMapGestureEvent {
 ///
 /// All members must be used from the main isolate.
 class GLMapController implements GLMapQueryTarget {
-  GLMapController._(this.viewId) {
+  GLMapController._(this.viewId, this.nativeId) {
     if (_android) {
-      final view = a.GLMapNative.mapView(viewId);
+      final view = a.GLMapNative.mapView(nativeId);
       _view = view;
       _renderer = view?.renderer;
     } else {
-      _view = i.GLMapFlutterNative.mapViewForId(viewId);
+      _view = i.GLMapFlutterNative.mapViewForId(nativeId);
     }
     if (_view == null) throw _disposedError;
     _attachGestures();
   }
 
-  /// The platform view id; native code finds the native map view by it.
+  /// The platform view id of the widget.
   @override
   final int viewId;
+
+  /// Identifies this map in the whole process; native code finds the native map view by it.
+  final int nativeId;
   Object? _view;
   a.GLMapViewRenderer? _renderer;
   bool _disposed = false;

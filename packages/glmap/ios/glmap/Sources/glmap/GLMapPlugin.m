@@ -5,7 +5,7 @@ extern void GlobusFlutterMapRegister(void *registrar);
 + (void)registerWithRegistrar:(NSObject<FlutterPluginRegistrar> *)registrar {
     GlobusFlutterMapRegister((__bridge void *)registrar);
 }
-+ (GLMapView *)mapViewForId:(int64_t)viewId {
-    return [GLMapFlutterNative mapViewForId:viewId];
++ (GLMapView *)mapViewForId:(int64_t)nativeId {
+    return [GLMapFlutterNative mapViewForId:nativeId];
 }
 @end

@@ -28,12 +28,17 @@ class GLMap extends StatefulWidget {
 
 class _GLMapState extends State<GLMap> {
   static const _viewType = 'software.globus.glmap/view';
+  static int _lastId = 0;
+
+  // Platform view ids repeat between engines of one process; the engine id tells them apart.
+  final int _nativeId =
+      ((PlatformDispatcher.instance.engineId ?? 0) << 32) | ++_lastId;
   GLMapController? _controller;
 
   void _created(int id) {
     if (!mounted) return;
     _controller?._dispose();
-    final controller = _controller = GLMapController._(id);
+    final controller = _controller = GLMapController._(id, _nativeId);
     widget.onCreated(controller);
   }
 
@@ -47,6 +52,7 @@ class _GLMapState extends State<GLMap> {
   Widget build(BuildContext context) {
     final center = widget.initialCenter;
     final params = <String, Object>{
+      'id': _nativeId,
       if (center != null) 'center': [center.lat, center.lon],
       'zoom': ?widget.initialZoom,
     };

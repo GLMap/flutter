@@ -18,8 +18,8 @@ class GLMapPlugin : FlutterPlugin {
     override fun onDetachedFromEngine(binding: FlutterPlugin.FlutterPluginBinding) {}
 
     companion object {
-        /** Returns the native map view of a Dart GLMapController by its viewId, or null once the widget is removed. Main thread only. */
-        @JvmStatic fun mapView(viewId: Long): GLMapFlutterView? = GLMapNative.mapView(viewId)
+        /** Returns the native map view of a Dart GLMapController by its nativeId, or null once the widget is removed. Main thread only. */
+        @JvmStatic fun mapView(nativeId: Long): GLMapFlutterView? = GLMapNative.mapView(nativeId)
     }
 
     private class Factory(private val messenger: BinaryMessenger) : PlatformViewFactory(StandardMessageCodec.INSTANCE) {
@@ -31,6 +31,7 @@ class GLMapPlugin : FlutterPlugin {
 private class MapPlatformView(context: Context, private val id: Int, messenger: BinaryMessenger, params: Map<*, *>?) : PlatformView {
     private val resources = CoreResources.forMessenger(messenger)
     private val map = GLMapFlutterView(context)
+    private val nativeId = (params?.get("id") as? Number)?.toLong() ?: id.toLong()
     private var disposed = false
 
     init {
@@ -47,7 +48,7 @@ private class MapPlatformView(context: Context, private val id: Int, messenger: 
             map.renderer.setMapGeoCenterLatLon((it[0] as Number).toDouble(), (it[1] as Number).toDouble())
         }
         (params?.get("zoom") as? Number)?.let { map.renderer.mapZoom = it.toDouble() }
-        GLMapNative.setMapView(id.toLong(), map)
+        GLMapNative.setMapView(nativeId, map)
         resources.registerMap(id, context.resources.displayMetrics.density.toDouble()) { reply ->
             if (!map.isAvailable || disposed) reply(Result.failure(IllegalStateException("map_unavailable")))
             else map.renderer.captureState { reply(Result.success(it)) }
@@ -59,7 +60,7 @@ private class MapPlatformView(context: Context, private val id: Int, messenger: 
     override fun dispose() {
         if (disposed) return
         disposed = true
-        GLMapNative.setMapView(id.toLong(), null)
+        GLMapNative.setMapView(nativeId, null)
         resources.unregisterMap(id)
         // Callbacks may belong to a Dart isolate that no longer exists.
         map.setListener(null)

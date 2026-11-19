@@ -17,6 +17,7 @@ flutter pub add glmap
 ## Requirements
 
 Flutter 3.47.4+, Dart `^3.13.3`, Android API 24+ and iOS 16.4+.
+Android builds also need SDK Platform 35 and NDK 28.2.13676358 for `package:jni`.
 The plugin depends on native GLMap 2.3.1. Follow the
 [Android/iOS host setup](../../README.md#2-configure-the-native-host) before
 running your app.
@@ -92,8 +93,9 @@ final result = await layer.setVectorObjects(objects, style);
   `cancelled` or `failed`. `ready` means the data is installed, not that a frame
   was displayed.
 - Display points, sizes and offsets are in logical pixels on both platforms.
-- Native code reaches the map view of a controller by its `viewId`:
-  `GLMapPlugin.mapView(viewId)` in Kotlin, `[GLMapPlugin mapViewForId:]` in
+- Native code reaches the map view of a controller by its `nativeId`, which is
+  unique in the process even with several Flutter engines:
+  `GLMapPlugin.mapView(nativeId)` in Kotlin, `[GLMapPlugin mapViewForId:]` in
   Objective-C and Swift.
 - Search's `pickObject` extension is available by importing `glsearch`; it is not
   an implicit dependency of Map.

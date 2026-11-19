@@ -1010,12 +1010,12 @@ extension type GLMapFlutterNative._(objc.ObjCObject object$)
         : UIImage.fromPointer($ret, retain: true, release: true);
   }
 
-  /// Returns the native map view of a GLMap widget by its platform view id.
-  static GLMapFlutterView? mapViewForId(int viewId) {
+  /// Returns the native map view of a GLMap widget by the nativeId of its controller.
+  static GLMapFlutterView? mapViewForId(int nativeId) {
     final $ret = _objc_msgSend_1ya1kjn(
       _class_GLMapFlutterNative,
       _sel_mapViewForId_,
-      viewId,
+      nativeId,
     );
     return $ret.address == 0
         ? null

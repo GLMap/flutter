@@ -29,12 +29,12 @@ public final class GLMapNative {
 
     private GLMapNative() {}
 
-    /** Returns the native map view of a GLMap widget by its platform view id. */
-    public static GLMapFlutterView mapView(long viewId) { return views.get(viewId); }
+    /** Returns the native map view of a GLMap widget by the nativeId of its controller. */
+    public static GLMapFlutterView mapView(long nativeId) { return views.get(nativeId); }
 
-    static void setMapView(long viewId, GLMapFlutterView view) {
-        if (view == null) views.remove(viewId);
-        else views.put(viewId, view);
+    static void setMapView(long nativeId, GLMapFlutterView view) {
+        if (view == null) views.remove(nativeId);
+        else views.put(nativeId, view);
     }
 
     public static void captureState(GLMapViewRenderer renderer, ObjectCallback callback) { renderer.captureState(callback::call); }
