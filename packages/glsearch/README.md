@@ -21,7 +21,7 @@ running your app.
 
 ## Search
 
-Initialize `GLMapSDK` first. For offline search, register or download map data
+Call `GLMapManager.initialize` first. For offline search, register or download map data
 covering the query area; the demo includes a Montenegro dataset.
 
 ```dart

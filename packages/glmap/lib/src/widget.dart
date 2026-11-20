@@ -2,7 +2,7 @@ part of 'map.dart';
 
 /// Shows a native GLMap view and hands out its [GLMapController].
 ///
-/// Call `GLMapSDK.initialize` before the first map is built.
+/// Call `GLMapManager.initialize` before the first map is built.
 class GLMap extends StatefulWidget {
   const GLMap({
     super.key,

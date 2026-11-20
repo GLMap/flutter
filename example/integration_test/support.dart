@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:glmap/glmap.dart';
 
@@ -10,12 +9,10 @@ bool _initialized = false;
 /// Initializes the SDK once per test process and registers the bundled map.
 Future<void> initializeSdk() async {
   if (_initialized) return;
-  await GLMapSDK.initialize(
-    apiKey: const String.fromEnvironment('GLMAP_API_KEY'),
-  );
+  GLMapManager.initialize(const String.fromEnvironment('GLMAP_API_KEY'));
   try {
-    await GLMapSDK.addAssetDataSet('assets/Montenegro.vm', GLMapDataSet.map);
-  } on PlatformException {
+    GLMapManager.addAssetDataSet(GLMapInfoDataSet.map, 'assets/Montenegro.vm');
+  } on GLMapException {
     // The dataset stays registered when a suite runs twice in one process.
   }
   _initialized = true;

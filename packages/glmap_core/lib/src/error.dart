@@ -10,6 +10,7 @@ enum GLMapErrorKind {
   valhalla,
   disposed,
   invalidArgument,
+  notInitialized,
 }
 
 /// The error type of the GLMap wrappers.

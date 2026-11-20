@@ -6,9 +6,7 @@ import 'package:glmap/glmap.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await GLMapSDK.initialize(
-    apiKey: const String.fromEnvironment('GLMAP_API_KEY'),
-  );
+  GLMapManager.initialize(const String.fromEnvironment('GLMAP_API_KEY'));
   final fixture = jsonDecode(
     await rootBundle.loadString('assets/stage-a.json'),
   ) as Map<String, dynamic>;

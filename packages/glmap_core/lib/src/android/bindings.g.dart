@@ -634,12 +634,449 @@ final class $GLMapError$Type$ extends jni$_.JType<GLMapError> {
   String get signature => r'Lglobus/glmap/GLMapError;';
 }
 
+/// from: `globus.glmap.GLMapManager$ProgressCallback`
+///
+/// WARNING: GLMapManager$ProgressCallback is a stub. To generate bindings for this class, include
+/// globus.glmap.GLMapManager$ProgressCallback in your config's classes list.
+///
+extension type GLMapManager$ProgressCallback._(jni$_.JObject _$this)
+    implements jni$_.JObject {
+  static const jni$_.JType<GLMapManager$ProgressCallback> type =
+      $GLMapManager$ProgressCallback$Type$();
+}
+
+final class $GLMapManager$ProgressCallback$Type$
+    extends jni$_.JType<GLMapManager$ProgressCallback> {
+  @jni$_.internal
+  const $GLMapManager$ProgressCallback$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Lglobus/glmap/GLMapManager$ProgressCallback;';
+}
+
 /// from: `globus.glmap.GLMapManager`
 extension type GLMapManager._(jni$_.JObject _$this) implements jni$_.JObject {
   static final _class = jni$_.JClass.forName(r'globus/glmap/GLMapManager');
 
   /// The type which includes information such as the signature of this class.
   static const jni$_.JType<GLMapManager> type = $GLMapManager$Type$();
+  static final _id_DownloadDataSets = _class.staticMethodId(
+    r'DownloadDataSets',
+    r'(Lglobus/glmap/GLMapInfo;I)Ljava/util/List;',
+  );
+
+  static final _DownloadDataSets =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>, jni$_.Int32)>,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+            )
+          >();
+
+  /// from: `static public java.util.List<globus.glmap.GLMapDownloadTask> DownloadDataSets(globus.glmap.GLMapInfo gLMapInfo, int i)`
+  /// The returned object must be released after use, by calling the [release] method.
+  static jni$_.JList<GLMapDownloadTask?> DownloadDataSets(
+    GLMapInfo gLMapInfo,
+    core$_.int i,
+  ) {
+    final _$$classRef = _class.reference;
+    final _$gLMapInfo = gLMapInfo.reference;
+    return _DownloadDataSets(
+      _$$classRef.pointer,
+      _id_DownloadDataSets.pointer,
+      _$gLMapInfo.pointer,
+      i,
+    ).object<jni$_.JList<GLMapDownloadTask?>>();
+  }
+
+  static final _id_DeleteDataSets = _class.staticMethodId(
+    r'DeleteDataSets',
+    r'(Lglobus/glmap/GLMapInfo;I)V',
+  );
+
+  static final _DeleteDataSets =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>, jni$_.Int32)>,
+              )
+            >
+          >('globalEnv_CallStaticVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+            )
+          >();
+
+  /// from: `static public native void DeleteDataSets(globus.glmap.GLMapInfo gLMapInfo, int i)`
+  static void DeleteDataSets(GLMapInfo gLMapInfo, core$_.int i) {
+    final _$$classRef = _class.reference;
+    final _$gLMapInfo = gLMapInfo.reference;
+    _DeleteDataSets(
+      _$$classRef.pointer,
+      _id_DeleteDataSets.pointer,
+      _$gLMapInfo.pointer,
+      i,
+    ).check();
+  }
+
+  static final _id_CancelDownloadTask = _class.staticMethodId(
+    r'CancelDownloadTask',
+    r'(J)V',
+  );
+
+  static final _CancelDownloadTask =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int64,)>,
+              )
+            >
+          >('globalEnv_CallStaticVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `static public native void CancelDownloadTask(long j)`
+  static void CancelDownloadTask(core$_.int j) {
+    final _$$classRef = _class.reference;
+    _CancelDownloadTask(
+      _$$classRef.pointer,
+      _id_CancelDownloadTask.pointer,
+      j,
+    ).check();
+  }
+
+  static final _id_getDownloadTasks = _class.staticMethodId(
+    r'getDownloadTasks',
+    r'(JI)Ljava/util/List;',
+  );
+
+  static final _getDownloadTasks =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int64, jni$_.Int32)>,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+              core$_.int,
+            )
+          >();
+
+  /// from: `static public java.util.List<globus.glmap.GLMapDownloadTask> getDownloadTasks(long j, int i)`
+  /// The returned object must be released after use, by calling the [release] method.
+  static jni$_.JList<GLMapDownloadTask?>? getDownloadTasks(
+    core$_.int j,
+    core$_.int i,
+  ) {
+    final _$$classRef = _class.reference;
+    return _getDownloadTasks(
+      _$$classRef.pointer,
+      _id_getDownloadTasks.pointer,
+      j,
+      i,
+    ).object<jni$_.JList<GLMapDownloadTask?>?>();
+  }
+
+  static final _id_StopDownloadingAll = _class.staticMethodId(
+    r'StopDownloadingAll',
+    r'(J)V',
+  );
+
+  static final _StopDownloadingAll =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int64,)>,
+              )
+            >
+          >('globalEnv_CallStaticVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `static public native void StopDownloadingAll(long j)`
+  static void StopDownloadingAll(core$_.int j) {
+    final _$$classRef = _class.reference;
+    _StopDownloadingAll(
+      _$$classRef.pointer,
+      _id_StopDownloadingAll.pointer,
+      j,
+    ).check();
+  }
+
+  static final _id_GetMaps = _class.staticMethodId(
+    r'GetMaps',
+    r'()[Lglobus/glmap/GLMapInfo;',
+  );
+
+  static final _GetMaps =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `static public native globus.glmap.GLMapInfo[] GetMaps()`
+  /// The returned object must be released after use, by calling the [release] method.
+  static jni$_.JArray<GLMapInfo?> GetMaps() {
+    final _$$classRef = _class.reference;
+    return _GetMaps(
+      _$$classRef.pointer,
+      _id_GetMaps.pointer,
+    ).object<jni$_.JArray<GLMapInfo?>>();
+  }
+
+  static final _id_GetMapWithID = _class.staticMethodId(
+    r'GetMapWithID',
+    r'(J)Lglobus/glmap/GLMapInfo;',
+  );
+
+  static final _GetMapWithID =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int64,)>,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `static public native globus.glmap.GLMapInfo GetMapWithID(long j)`
+  /// The returned object must be released after use, by calling the [release] method.
+  static GLMapInfo? GetMapWithID(core$_.int j) {
+    final _$$classRef = _class.reference;
+    return _GetMapWithID(
+      _$$classRef.pointer,
+      _id_GetMapWithID.pointer,
+      j,
+    ).object<GLMapInfo?>();
+  }
+
+  static final _id_AddDataSet = _class.staticMethodId(
+    r'AddDataSet',
+    r'(ILglobus/glmap/GLMapBBox;Ljava/lang/String;Landroid/content/res/AssetManager;Lglobus/glmap/GLMapManager$ProgressCallback;)Z',
+  );
+
+  static final _AddDataSet =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (
+                    jni$_.Int32,
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Pointer<jni$_.Void>,
+                  )
+                >,
+              )
+            >
+          >('globalEnv_CallStaticBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public native boolean AddDataSet(int i, globus.glmap.GLMapBBox gLMapBBox, java.lang.String string, android.content.res.AssetManager assetManager, globus.glmap.GLMapManager$ProgressCallback progressCallback)`
+  static core$_.bool AddDataSet(
+    core$_.int i,
+    GLMapBBox? gLMapBBox,
+    jni$_.JString string,
+    AssetManager? assetManager,
+    GLMapManager$ProgressCallback? progressCallback,
+  ) {
+    final _$$classRef = _class.reference;
+    final _$gLMapBBox = gLMapBBox?.reference ?? jni$_.jNullReference;
+    final _$string = string.reference;
+    final _$assetManager = assetManager?.reference ?? jni$_.jNullReference;
+    final _$progressCallback =
+        progressCallback?.reference ?? jni$_.jNullReference;
+    return _AddDataSet(
+      _$$classRef.pointer,
+      _id_AddDataSet.pointer,
+      i,
+      _$gLMapBBox.pointer,
+      _$string.pointer,
+      _$assetManager.pointer,
+      _$progressCallback.pointer,
+    ).boolean;
+  }
+
+  static final _id_RemoveDataSet = _class.staticMethodId(
+    r'RemoveDataSet',
+    r'(ILjava/lang/String;)V',
+  );
+
+  static final _RemoveDataSet =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32, jni$_.Pointer<jni$_.Void>)>,
+              )
+            >
+          >('globalEnv_CallStaticVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public native void RemoveDataSet(int i, java.lang.String string)`
+  static void RemoveDataSet(core$_.int i, jni$_.JString string) {
+    final _$$classRef = _class.reference;
+    final _$string = string.reference;
+    _RemoveDataSet(
+      _$$classRef.pointer,
+      _id_RemoveDataSet.pointer,
+      i,
+      _$string.pointer,
+    ).check();
+  }
+
+  static final _id_MapsAtPoint = _class.staticMethodId(
+    r'MapsAtPoint',
+    r'(Lglobus/glmap/MapPoint;)[Lglobus/glmap/GLMapInfo;',
+  );
+
+  static final _MapsAtPoint =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public native globus.glmap.GLMapInfo[] MapsAtPoint(globus.glmap.MapPoint mapPoint)`
+  /// The returned object must be released after use, by calling the [release] method.
+  static jni$_.JArray<GLMapInfo?>? MapsAtPoint(MapPoint mapPoint) {
+    final _$$classRef = _class.reference;
+    final _$mapPoint = mapPoint.reference;
+    return _MapsAtPoint(
+      _$$classRef.pointer,
+      _id_MapsAtPoint.pointer,
+      _$mapPoint.pointer,
+    ).object<jni$_.JArray<GLMapInfo?>?>();
+  }
+
+  static final _id_SortMaps = _class.staticMethodId(
+    r'SortMaps',
+    r'([Lglobus/glmap/GLMapInfo;Lglobus/glmap/MapPoint;)V',
+  );
+
+  static final _SortMaps =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (jni$_.Pointer<jni$_.Void>, jni$_.Pointer<jni$_.Void>)
+                >,
+              )
+            >
+          >('globalEnv_CallStaticVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public native void SortMaps(globus.glmap.GLMapInfo[] gLMapInfos, globus.glmap.MapPoint mapPoint)`
+  static void SortMaps(jni$_.JArray<GLMapInfo?> gLMapInfos, MapPoint mapPoint) {
+    final _$$classRef = _class.reference;
+    final _$gLMapInfos = gLMapInfos.reference;
+    final _$mapPoint = mapPoint.reference;
+    _SortMaps(
+      _$$classRef.pointer,
+      _id_SortMaps.pointer,
+      _$gLMapInfos.pointer,
+      _$mapPoint.pointer,
+    ).check();
+  }
+
   static final _id_SetTileDownloadingAllowed = _class.staticMethodId(
     r'SetTileDownloadingAllowed',
     r'(Z)V',
@@ -702,6 +1139,294 @@ extension type GLMapManager._(jni$_.JObject _$this) implements jni$_.JObject {
       _id_GetTileDownloadingAllowed.pointer,
     ).boolean;
   }
+
+  static final _id_SetTileRefreshInterval = _class.staticMethodId(
+    r'SetTileRefreshInterval',
+    r'(J)V',
+  );
+
+  static final _SetTileRefreshInterval =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int64,)>,
+              )
+            >
+          >('globalEnv_CallStaticVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `static public native void SetTileRefreshInterval(long j)`
+  static void SetTileRefreshInterval(core$_.int j) {
+    final _$$classRef = _class.reference;
+    _SetTileRefreshInterval(
+      _$$classRef.pointer,
+      _id_SetTileRefreshInterval.pointer,
+      j,
+    ).check();
+  }
+
+  static final _id_GetTileRefreshInterval = _class.staticMethodId(
+    r'GetTileRefreshInterval',
+    r'()J',
+  );
+
+  static final _GetTileRefreshInterval =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallStaticLongMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `static public native long GetTileRefreshInterval()`
+  static core$_.int GetTileRefreshInterval() {
+    final _$$classRef = _class.reference;
+    return _GetTileRefreshInterval(
+      _$$classRef.pointer,
+      _id_GetTileRefreshInterval.pointer,
+    ).long;
+  }
+
+  static final _id_GetVectorTileCacheSize = _class.staticMethodId(
+    r'GetVectorTileCacheSize',
+    r'()J',
+  );
+
+  static final _GetVectorTileCacheSize =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallStaticLongMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `static public native long GetVectorTileCacheSize()`
+  static core$_.int GetVectorTileCacheSize() {
+    final _$$classRef = _class.reference;
+    return _GetVectorTileCacheSize(
+      _$$classRef.pointer,
+      _id_GetVectorTileCacheSize.pointer,
+    ).long;
+  }
+
+  static final _id_DropVectorTileCache = _class.staticMethodId(
+    r'DropVectorTileCache',
+    r'()V',
+  );
+
+  static final _DropVectorTileCache =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallStaticVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `static public native void DropVectorTileCache()`
+  static void DropVectorTileCache() {
+    final _$$classRef = _class.reference;
+    _DropVectorTileCache(
+      _$$classRef.pointer,
+      _id_DropVectorTileCache.pointer,
+    ).check();
+  }
+
+  static final _id_GetElevationCacheSize = _class.staticMethodId(
+    r'GetElevationCacheSize',
+    r'()J',
+  );
+
+  static final _GetElevationCacheSize =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallStaticLongMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `static public native long GetElevationCacheSize()`
+  static core$_.int GetElevationCacheSize() {
+    final _$$classRef = _class.reference;
+    return _GetElevationCacheSize(
+      _$$classRef.pointer,
+      _id_GetElevationCacheSize.pointer,
+    ).long;
+  }
+
+  static final _id_DropElevationCache = _class.staticMethodId(
+    r'DropElevationCache',
+    r'()V',
+  );
+
+  static final _DropElevationCache =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallStaticVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `static public native void DropElevationCache()`
+  static void DropElevationCache() {
+    final _$$classRef = _class.reference;
+    _DropElevationCache(
+      _$$classRef.pointer,
+      _id_DropElevationCache.pointer,
+    ).check();
+  }
+
+  static final _id_VectorTilesAtBBox = _class.staticMethodId(
+    r'VectorTilesAtBBox',
+    r'(Lglobus/glmap/GLMapBBox;)[J',
+  );
+
+  static final _VectorTilesAtBBox =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public native long[] VectorTilesAtBBox(globus.glmap.GLMapBBox gLMapBBox)`
+  /// The returned object must be released after use, by calling the [release] method.
+  static jni$_.JLongArray? VectorTilesAtBBox(GLMapBBox gLMapBBox) {
+    final _$$classRef = _class.reference;
+    final _$gLMapBBox = gLMapBBox.reference;
+    return _VectorTilesAtBBox(
+      _$$classRef.pointer,
+      _id_VectorTilesAtBBox.pointer,
+      _$gLMapBBox.pointer,
+    ).object<jni$_.JLongArray?>();
+  }
+
+  static final _id_NotCachedVectorTilesAtBBox = _class.staticMethodId(
+    r'NotCachedVectorTilesAtBBox',
+    r'(Lglobus/glmap/GLMapBBox;)[J',
+  );
+
+  static final _NotCachedVectorTilesAtBBox =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public native long[] NotCachedVectorTilesAtBBox(globus.glmap.GLMapBBox gLMapBBox)`
+  /// The returned object must be released after use, by calling the [release] method.
+  static jni$_.JLongArray? NotCachedVectorTilesAtBBox(GLMapBBox gLMapBBox) {
+    final _$$classRef = _class.reference;
+    final _$gLMapBBox = gLMapBBox.reference;
+    return _NotCachedVectorTilesAtBBox(
+      _$$classRef.pointer,
+      _id_NotCachedVectorTilesAtBBox.pointer,
+      _$gLMapBBox.pointer,
+    ).object<jni$_.JLongArray?>();
+  }
+
+  static final _id_ElevationAtPoint = _class.staticMethodId(
+    r'ElevationAtPoint',
+    r'(DD)F',
+  );
+
+  static final _ElevationAtPoint =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Double, jni$_.Double)>,
+              )
+            >
+          >('globalEnv_CallStaticFloatMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.double,
+              core$_.double,
+            )
+          >();
+
+  /// from: `static public native float ElevationAtPoint(double d, double d1)`
+  static core$_.double ElevationAtPoint(core$_.double d, core$_.double d1) {
+    final _$$classRef = _class.reference;
+    return _ElevationAtPoint(
+      _$$classRef.pointer,
+      _id_ElevationAtPoint.pointer,
+      d,
+      d1,
+    ).float;
+  }
 }
 
 final class $GLMapManager$Type$ extends jni$_.JType<GLMapManager> {
@@ -711,6 +1436,661 @@ final class $GLMapManager$Type$ extends jni$_.JType<GLMapManager> {
   @jni$_.internal
   @core$_.override
   String get signature => r'Lglobus/glmap/GLMapManager;';
+}
+
+/// from: `globus.glmap.GLMapInfo`
+extension type GLMapInfo._(jni$_.JObject _$this) implements GLNativeObject {
+  static final _class = jni$_.JClass.forName(r'globus/glmap/GLMapInfo');
+
+  /// The type which includes information such as the signature of this class.
+  static const jni$_.JType<GLMapInfo> type = $GLMapInfo$Type$();
+}
+
+extension GLMapInfo$$Methods on GLMapInfo {
+  static final _id_get$isCollection = GLMapInfo._class.instanceMethodId(
+    r'isCollection',
+    r'()Z',
+  );
+
+  static final _get$isCollection =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public native boolean isCollection()`
+  core$_.bool get isCollection {
+    final _$$selfRef = reference;
+    return _get$isCollection(
+      _$$selfRef.pointer,
+      _id_get$isCollection.pointer,
+    ).boolean;
+  }
+
+  static final _id_get$maps = GLMapInfo._class.instanceMethodId(
+    r'getMaps',
+    r'()[Lglobus/glmap/GLMapInfo;',
+  );
+
+  static final _get$maps =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public native globus.glmap.GLMapInfo[] getMaps()`
+  /// The returned object must be released after use, by calling the [release] method.
+  jni$_.JArray<GLMapInfo?>? get maps {
+    final _$$selfRef = reference;
+    return _get$maps(
+      _$$selfRef.pointer,
+      _id_get$maps.pointer,
+    ).object<jni$_.JArray<GLMapInfo?>?>();
+  }
+
+  static final _id_get$parent = GLMapInfo._class.instanceMethodId(
+    r'getParent',
+    r'()Lglobus/glmap/GLMapInfo;',
+  );
+
+  static final _get$parent =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public native globus.glmap.GLMapInfo getParent()`
+  /// The returned object must be released after use, by calling the [release] method.
+  GLMapInfo? get parent {
+    final _$$selfRef = reference;
+    return _get$parent(
+      _$$selfRef.pointer,
+      _id_get$parent.pointer,
+    ).object<GLMapInfo?>();
+  }
+
+  static final _id_getLocalizedName = GLMapInfo._class.instanceMethodId(
+    r'getLocalizedName',
+    r'(Lglobus/glmap/GLMapLocaleSettings;)Ljava/lang/String;',
+  );
+
+  static final _getLocalizedName =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public native java.lang.String getLocalizedName(globus.glmap.GLMapLocaleSettings gLMapLocaleSettings)`
+  /// The returned object must be released after use, by calling the [release] method.
+  jni$_.JString getLocalizedName(GLMapLocaleSettings gLMapLocaleSettings) {
+    final _$$selfRef = reference;
+    final _$gLMapLocaleSettings = gLMapLocaleSettings.reference;
+    return _getLocalizedName(
+      _$$selfRef.pointer,
+      _id_getLocalizedName.pointer,
+      _$gLMapLocaleSettings.pointer,
+    ).object<jni$_.JString>();
+  }
+
+  static final _id_get$mapID = GLMapInfo._class.instanceMethodId(
+    r'getMapID',
+    r'()J',
+  );
+
+  static final _get$mapID =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallLongMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public native long getMapID()`
+  core$_.int get mapID {
+    final _$$selfRef = reference;
+    return _get$mapID(_$$selfRef.pointer, _id_get$mapID.pointer).long;
+  }
+
+  static final _id_get$isoCode = GLMapInfo._class.instanceMethodId(
+    r'getIsoCode',
+    r'()Ljava/lang/String;',
+  );
+
+  static final _get$isoCode =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public native java.lang.String getIsoCode()`
+  /// The returned object must be released after use, by calling the [release] method.
+  jni$_.JString? get isoCode {
+    final _$$selfRef = reference;
+    return _get$isoCode(
+      _$$selfRef.pointer,
+      _id_get$isoCode.pointer,
+    ).object<jni$_.JString?>();
+  }
+
+  static final _id_get$lon = GLMapInfo._class.instanceMethodId(
+    r'getLon',
+    r'()D',
+  );
+
+  static final _get$lon =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallDoubleMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public native double getLon()`
+  core$_.double get lon {
+    final _$$selfRef = reference;
+    return _get$lon(_$$selfRef.pointer, _id_get$lon.pointer).doubleFloat;
+  }
+
+  static final _id_get$lat = GLMapInfo._class.instanceMethodId(
+    r'getLat',
+    r'()D',
+  );
+
+  static final _get$lat =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallDoubleMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public native double getLat()`
+  core$_.double get lat {
+    final _$$selfRef = reference;
+    return _get$lat(_$$selfRef.pointer, _id_get$lat.pointer).doubleFloat;
+  }
+
+  static final _id_getState = GLMapInfo._class.instanceMethodId(
+    r'getState',
+    r'(I)I',
+  );
+
+  static final _getState =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public native int getState(int i)`
+  core$_.int getState(core$_.int i) {
+    final _$$selfRef = reference;
+    return _getState(_$$selfRef.pointer, _id_getState.pointer, i).integer;
+  }
+
+  static final _id_hasState = GLMapInfo._class.instanceMethodId(
+    r'hasState',
+    r'(II)Z',
+  );
+
+  static final _hasState =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32, jni$_.Int32)>,
+              )
+            >
+          >('globalEnv_CallBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public native boolean hasState(int i, int i1)`
+  core$_.bool hasState(core$_.int i, core$_.int i1) {
+    final _$$selfRef = reference;
+    return _hasState(_$$selfRef.pointer, _id_hasState.pointer, i, i1).boolean;
+  }
+
+  static final _id_distanceToMapBorders = GLMapInfo._class.instanceMethodId(
+    r'distanceToMapBorders',
+    r'(Lglobus/glmap/MapPoint;)D',
+  );
+
+  static final _distanceToMapBorders =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallDoubleMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public native double distanceToMapBorders(globus.glmap.MapPoint mapPoint)`
+  core$_.double distanceToMapBorders(MapPoint mapPoint) {
+    final _$$selfRef = reference;
+    final _$mapPoint = mapPoint.reference;
+    return _distanceToMapBorders(
+      _$$selfRef.pointer,
+      _id_distanceToMapBorders.pointer,
+      _$mapPoint.pointer,
+    ).doubleFloat;
+  }
+
+  static final _id_dataSetsWithState = GLMapInfo._class.instanceMethodId(
+    r'dataSetsWithState',
+    r'(I)I',
+  );
+
+  static final _dataSetsWithState =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public native int dataSetsWithState(int i)`
+  core$_.int dataSetsWithState(core$_.int i) {
+    final _$$selfRef = reference;
+    return _dataSetsWithState(
+      _$$selfRef.pointer,
+      _id_dataSetsWithState.pointer,
+      i,
+    ).integer;
+  }
+
+  static final _id_getSizeOnServer = GLMapInfo._class.instanceMethodId(
+    r'getSizeOnServer',
+    r'(I)J',
+  );
+
+  static final _getSizeOnServer =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallLongMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public native long getSizeOnServer(int i)`
+  core$_.int getSizeOnServer(core$_.int i) {
+    final _$$selfRef = reference;
+    return _getSizeOnServer(
+      _$$selfRef.pointer,
+      _id_getSizeOnServer.pointer,
+      i,
+    ).long;
+  }
+
+  static final _id_getSizeOnDisk = GLMapInfo._class.instanceMethodId(
+    r'getSizeOnDisk',
+    r'(I)J',
+  );
+
+  static final _getSizeOnDisk =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallLongMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public native long getSizeOnDisk(int i)`
+  core$_.int getSizeOnDisk(core$_.int i) {
+    final _$$selfRef = reference;
+    return _getSizeOnDisk(
+      _$$selfRef.pointer,
+      _id_getSizeOnDisk.pointer,
+      i,
+    ).long;
+  }
+
+  static final _id_getTempSize = GLMapInfo._class.instanceMethodId(
+    r'getTempSize',
+    r'(I)J',
+  );
+
+  static final _getTempSize =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallLongMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public native long getTempSize(int i)`
+  core$_.int getTempSize(core$_.int i) {
+    final _$$selfRef = reference;
+    return _getTempSize(_$$selfRef.pointer, _id_getTempSize.pointer, i).long;
+  }
+
+  static final _id_get$polygons = GLMapInfo._class.instanceMethodId(
+    r'getPolygons',
+    r'()Lglobus/glmap/GLMapVectorPolygon;',
+  );
+
+  static final _get$polygons =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public native globus.glmap.GLMapVectorPolygon getPolygons()`
+  /// The returned object must be released after use, by calling the [release] method.
+  GLMapVectorPolygon? get polygons {
+    final _$$selfRef = reference;
+    return _get$polygons(
+      _$$selfRef.pointer,
+      _id_get$polygons.pointer,
+    ).object<GLMapVectorPolygon?>();
+  }
+}
+
+final class $GLMapInfo$Type$ extends jni$_.JType<GLMapInfo> {
+  @jni$_.internal
+  const $GLMapInfo$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Lglobus/glmap/GLMapInfo;';
+}
+
+/// from: `globus.glmap.GLMapDownloadTask`
+extension type GLMapDownloadTask._(jni$_.JObject _$this)
+    implements jni$_.JObject {
+  static final _class = jni$_.JClass.forName(r'globus/glmap/GLMapDownloadTask');
+
+  /// The type which includes information such as the signature of this class.
+  static const jni$_.JType<GLMapDownloadTask> type = $GLMapDownloadTask$Type$();
+}
+
+extension GLMapDownloadTask$$Methods on GLMapDownloadTask {
+  static final _id_map = GLMapDownloadTask._class.instanceFieldId(
+    r'map',
+    r'Lglobus/glmap/GLMapInfo;',
+  );
+
+  /// from: `public final globus.glmap.GLMapInfo map`
+  /// The returned object must be released after use, by calling the [release] method.
+  GLMapInfo get map => _id_map.get(this, GLMapInfo.type) as GLMapInfo;
+
+  static final _id_dataSet = GLMapDownloadTask._class.instanceFieldId(
+    r'dataSet',
+    r'I',
+  );
+
+  /// from: `public final int dataSet`
+  core$_.int get dataSet =>
+      _id_dataSet.getNullable(this, jni$_.jint.type) as core$_.int;
+
+  static final _id_error = GLMapDownloadTask._class.instanceFieldId(
+    r'error',
+    r'Lglobus/glmap/GLMapError;',
+  );
+
+  /// from: `public globus.glmap.GLMapError error`
+  /// The returned object must be released after use, by calling the [release] method.
+  GLMapError? get error =>
+      _id_error.getNullable(this, GLMapError.type) as GLMapError?;
+
+  /// from: `public globus.glmap.GLMapError error`
+  /// The returned object must be released after use, by calling the [release] method.
+  set error(GLMapError? value) => _id_error.set(this, GLMapError.type, value);
+
+  static final _id_cancelled = GLMapDownloadTask._class.instanceFieldId(
+    r'cancelled',
+    r'Z',
+  );
+
+  /// from: `public boolean cancelled`
+  core$_.bool get cancelled =>
+      _id_cancelled.getNullable(this, jni$_.jboolean.type) as core$_.bool;
+
+  /// from: `public boolean cancelled`
+  set cancelled(core$_.bool value) =>
+      _id_cancelled.set(this, jni$_.jboolean.type, value);
+
+  static final _id_speed = GLMapDownloadTask._class.instanceFieldId(
+    r'speed',
+    r'F',
+  );
+
+  /// from: `public float speed`
+  core$_.double get speed =>
+      _id_speed.getNullable(this, jni$_.jfloat.type) as core$_.double;
+
+  /// from: `public float speed`
+  set speed(core$_.double value) =>
+      _id_speed.set(this, jni$_.jfloat.type, value);
+
+  static final _id_serverID = GLMapDownloadTask._class.instanceFieldId(
+    r'serverID',
+    r'Ljava/lang/String;',
+  );
+
+  /// from: `public java.lang.String serverID`
+  /// The returned object must be released after use, by calling the [release] method.
+  jni$_.JString? get serverID =>
+      _id_serverID.getNullable(this, jni$_.JString.type) as jni$_.JString?;
+
+  /// from: `public java.lang.String serverID`
+  /// The returned object must be released after use, by calling the [release] method.
+  set serverID(jni$_.JString? value) =>
+      _id_serverID.set(this, jni$_.JString.type, value);
+
+  static final _id_total = GLMapDownloadTask._class.instanceFieldId(
+    r'total',
+    r'I',
+  );
+
+  /// from: `public int total`
+  core$_.int get total =>
+      _id_total.getNullable(this, jni$_.jint.type) as core$_.int;
+
+  /// from: `public int total`
+  set total(core$_.int value) => _id_total.set(this, jni$_.jint.type, value);
+
+  static final _id_downloaded = GLMapDownloadTask._class.instanceFieldId(
+    r'downloaded',
+    r'I',
+  );
+
+  /// from: `public int downloaded`
+  core$_.int get downloaded =>
+      _id_downloaded.getNullable(this, jni$_.jint.type) as core$_.int;
+
+  /// from: `public int downloaded`
+  set downloaded(core$_.int value) =>
+      _id_downloaded.set(this, jni$_.jint.type, value);
+
+  static final _id_cancel = GLMapDownloadTask._class.instanceMethodId(
+    r'cancel',
+    r'()V',
+  );
+
+  static final _cancel =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public void cancel()`
+  void cancel() {
+    final _$$selfRef = reference;
+    _cancel(_$$selfRef.pointer, _id_cancel.pointer).check();
+  }
+}
+
+final class $GLMapDownloadTask$Type$ extends jni$_.JType<GLMapDownloadTask> {
+  @jni$_.internal
+  const $GLMapDownloadTask$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Lglobus/glmap/GLMapDownloadTask;';
 }
 
 /// from: `globus.glmap.MapPoint`
@@ -7541,6 +8921,393 @@ extension type GLMapCoreNative._(jni$_.JObject _$this)
     ).check();
   }
 
+  static final _id_initialize = _class.staticMethodId(
+    r'initialize',
+    r'(Ljava/lang/String;)Z',
+  );
+
+  static final _initialize =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallStaticBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public boolean initialize(java.lang.String apiKey)`
+  static core$_.bool initialize(jni$_.JString? apiKey) {
+    final _$$classRef = _class.reference;
+    final _$apiKey = apiKey?.reference ?? jni$_.jNullReference;
+    return _initialize(
+      _$$classRef.pointer,
+      _id_initialize.pointer,
+      _$apiKey.pointer,
+    ).boolean;
+  }
+
+  static final _id_get$isInitialized = _class.staticMethodId(
+    r'isInitialized',
+    r'()Z',
+  );
+
+  static final _get$isInitialized =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallStaticBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `static public boolean isInitialized()`
+  static core$_.bool get isInitialized {
+    final _$$classRef = _class.reference;
+    return _get$isInitialized(
+      _$$classRef.pointer,
+      _id_get$isInitialized.pointer,
+    ).boolean;
+  }
+
+  static final _id_assetFile = _class.staticMethodId(
+    r'assetFile',
+    r'(Ljava/lang/String;Z)Ljava/lang/String;',
+  );
+
+  static final _assetFile =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>, jni$_.Int32)>,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+            )
+          >();
+
+  /// from: `static public java.lang.String assetFile(java.lang.String asset, boolean copy)`
+  /// The returned object must be released after use, by calling the [release] method.
+  ///
+  /// The file a Flutter asset is copied to. Copies it when asked to and the copy is older than the installed application; null when that fails.
+  static jni$_.JString? assetFile(jni$_.JString? asset, core$_.bool copy) {
+    final _$$classRef = _class.reference;
+    final _$asset = asset?.reference ?? jni$_.jNullReference;
+    return _assetFile(
+      _$$classRef.pointer,
+      _id_assetFile.pointer,
+      _$asset.pointer,
+      copy ? 1 : 0,
+    ).object<jni$_.JString?>();
+  }
+
+  static final _id_updateMapList = _class.staticMethodId(
+    r'updateMapList',
+    r'(Lsoftware/globus/flutter/core/GLMapCoreNative$MapListCallback;)V',
+  );
+
+  static final _updateMapList =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallStaticVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public void updateMapList(software.globus.flutter.core.GLMapCoreNative$MapListCallback callback)`
+  static void updateMapList(GLMapCoreNative$MapListCallback? callback) {
+    final _$$classRef = _class.reference;
+    final _$callback = callback?.reference ?? jni$_.jNullReference;
+    _updateMapList(
+      _$$classRef.pointer,
+      _id_updateMapList.pointer,
+      _$callback.pointer,
+    ).check();
+  }
+
+  static final _id_elevationAtPoint = _class.staticMethodId(
+    r'elevationAtPoint',
+    r'(DDLsoftware/globus/flutter/core/GLMapCoreNative$FloatCallback;)V',
+  );
+
+  static final _elevationAtPoint =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (jni$_.Double, jni$_.Double, jni$_.Pointer<jni$_.Void>)
+                >,
+              )
+            >
+          >('globalEnv_CallStaticVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.double,
+              core$_.double,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public void elevationAtPoint(double lat, double lon, software.globus.flutter.core.GLMapCoreNative$FloatCallback callback)`
+  static void elevationAtPoint(
+    core$_.double lat,
+    core$_.double lon,
+    GLMapCoreNative$FloatCallback? callback,
+  ) {
+    final _$$classRef = _class.reference;
+    final _$callback = callback?.reference ?? jni$_.jNullReference;
+    _elevationAtPoint(
+      _$$classRef.pointer,
+      _id_elevationAtPoint.pointer,
+      lat,
+      lon,
+      _$callback.pointer,
+    ).check();
+  }
+
+  static final _id_downloadDataSet = _class.staticMethodId(
+    r'downloadDataSet',
+    r'(ILjava/lang/String;Lglobus/glmap/GLMapBBox;Lsoftware/globus/flutter/core/GLMapCoreNative$DownloadEvents;)J',
+  );
+
+  static final _downloadDataSet =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (
+                    jni$_.Int32,
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Pointer<jni$_.Void>,
+                    jni$_.Pointer<jni$_.Void>,
+                  )
+                >,
+              )
+            >
+          >('globalEnv_CallStaticLongMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public long downloadDataSet(int dataSet, java.lang.String path, globus.glmap.GLMapBBox bbox, software.globus.flutter.core.GLMapCoreNative$DownloadEvents events)`
+  ///
+  /// Downloads a data set of a bounding box into a file; returns the task id for GLMapManager.CancelDownloadTask.
+  static core$_.int downloadDataSet(
+    core$_.int dataSet,
+    jni$_.JString? path,
+    GLMapBBox? bbox,
+    GLMapCoreNative$DownloadEvents? events,
+  ) {
+    final _$$classRef = _class.reference;
+    final _$path = path?.reference ?? jni$_.jNullReference;
+    final _$bbox = bbox?.reference ?? jni$_.jNullReference;
+    final _$events = events?.reference ?? jni$_.jNullReference;
+    return _downloadDataSet(
+      _$$classRef.pointer,
+      _id_downloadDataSet.pointer,
+      dataSet,
+      _$path.pointer,
+      _$bbox.pointer,
+      _$events.pointer,
+    ).long;
+  }
+
+  static final _id_cacheTiles = _class.staticMethodId(
+    r'cacheTiles',
+    r'([JLsoftware/globus/flutter/core/GLMapCoreNative$TileCallback;)Ljava/lang/Object;',
+  );
+
+  static final _cacheTiles =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (jni$_.Pointer<jni$_.Void>, jni$_.Pointer<jni$_.Void>)
+                >,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public java.lang.Object cacheTiles(long[] tiles, software.globus.flutter.core.GLMapCoreNative$TileCallback callback)`
+  /// The returned object must be released after use, by calling the [release] method.
+  ///
+  /// Caches tiles, reporting each one, until the returned flag is passed to cancelTiles.
+  static jni$_.JObject? cacheTiles(
+    jni$_.JLongArray? tiles,
+    GLMapCoreNative$TileCallback? callback,
+  ) {
+    final _$$classRef = _class.reference;
+    final _$tiles = tiles?.reference ?? jni$_.jNullReference;
+    final _$callback = callback?.reference ?? jni$_.jNullReference;
+    return _cacheTiles(
+      _$$classRef.pointer,
+      _id_cacheTiles.pointer,
+      _$tiles.pointer,
+      _$callback.pointer,
+    ).object<jni$_.JObject?>();
+  }
+
+  static final _id_cancelTiles = _class.staticMethodId(
+    r'cancelTiles',
+    r'(Ljava/lang/Object;)V',
+  );
+
+  static final _cancelTiles =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallStaticVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public void cancelTiles(java.lang.Object request)`
+  static void cancelTiles(jni$_.JObject? request) {
+    final _$$classRef = _class.reference;
+    final _$request = request?.reference ?? jni$_.jNullReference;
+    _cancelTiles(
+      _$$classRef.pointer,
+      _id_cancelTiles.pointer,
+      _$request.pointer,
+    ).check();
+  }
+
+  static final _id_addStateListener = _class.staticMethodId(
+    r'addStateListener',
+    r'(Lsoftware/globus/flutter/core/GLMapCoreNative$StateEvents;)Ljava/lang/Object;',
+  );
+
+  static final _addStateListener =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public java.lang.Object addStateListener(software.globus.flutter.core.GLMapCoreNative$StateEvents events)`
+  /// The returned object must be released after use, by calling the [release] method.
+  ///
+  /// Forwards map state and download task events until the returned listener is passed to removeStateListener.
+  static jni$_.JObject? addStateListener(GLMapCoreNative$StateEvents? events) {
+    final _$$classRef = _class.reference;
+    final _$events = events?.reference ?? jni$_.jNullReference;
+    return _addStateListener(
+      _$$classRef.pointer,
+      _id_addStateListener.pointer,
+      _$events.pointer,
+    ).object<jni$_.JObject?>();
+  }
+
+  static final _id_removeStateListener = _class.staticMethodId(
+    r'removeStateListener',
+    r'(Ljava/lang/Object;)V',
+  );
+
+  static final _removeStateListener =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallStaticVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public void removeStateListener(java.lang.Object listener)`
+  static void removeStateListener(jni$_.JObject? listener) {
+    final _$$classRef = _class.reference;
+    final _$listener = listener?.reference ?? jni$_.jNullReference;
+    _removeStateListener(
+      _$$classRef.pointer,
+      _id_removeStateListener.pointer,
+      _$listener.pointer,
+    ).check();
+  }
+
   static final _id_same = _class.staticMethodId(
     r'same',
     r'(Ljava/lang/Object;Ljava/lang/Object;)Z',
@@ -8189,6 +9956,926 @@ final class $GLMapCoreNative$StyleResources$Type$
       r'Lsoftware/globus/flutter/core/GLMapCoreNative$StyleResources;';
 }
 
+/// from: `software.globus.flutter.core.GLMapCoreNative$StateEvents`
+extension type GLMapCoreNative$StateEvents._(jni$_.JObject _$this)
+    implements jni$_.JObject {
+  static final _class = jni$_.JClass.forName(
+    r'software/globus/flutter/core/GLMapCoreNative$StateEvents',
+  );
+
+  /// The type which includes information such as the signature of this class.
+  static const jni$_.JType<GLMapCoreNative$StateEvents> type =
+      $GLMapCoreNative$StateEvents$Type$();
+
+  /// Maps a specific port to the implemented interface.
+  static final core$_.Map<core$_.int, $GLMapCoreNative$StateEvents> _$impls =
+      {};
+  static jni$_.JObjectPtr _$invoke(
+    core$_.int port,
+    jni$_.JObjectPtr descriptor,
+    jni$_.JObjectPtr args,
+  ) {
+    return _$invokeMethod(
+      port,
+      jni$_.MethodInvocation.fromAddresses(0, descriptor.address, args.address),
+    );
+  }
+
+  static final jni$_.Pointer<
+    jni$_.NativeFunction<
+      jni$_.JObjectPtr Function(jni$_.Int64, jni$_.JObjectPtr, jni$_.JObjectPtr)
+    >
+  >
+  _$invokePointer = jni$_.Pointer.fromFunction(_$invoke);
+
+  static jni$_.Pointer<jni$_.Void> _$invokeMethod(
+    core$_.int $p,
+    jni$_.MethodInvocation $i,
+  ) {
+    try {
+      final $d = $i.methodDescriptor.toDartString(releaseOriginal: true);
+      final $a = $i.args;
+      if ($d == r'stateChanged(Lglobus/glmap/GLMapInfo;)V') {
+        _$impls[$p]!.stateChanged(($a![0] as GLMapInfo?));
+        return jni$_.nullptr;
+      }
+      if ($d == r'downloadTask(ILglobus/glmap/GLMapDownloadTask;)V') {
+        _$impls[$p]!.downloadTask(
+          ($a![0] as jni$_.JInteger).toDartInt(releaseOriginal: true),
+          ($a![1] as GLMapDownloadTask?),
+        );
+        return jni$_.nullptr;
+      }
+    } catch (e) {
+      return jni$_.ProtectedJniExtensions.newDartException(e);
+    }
+    return jni$_.nullptr;
+  }
+
+  static void implementIn(
+    jni$_.JImplementer implementer,
+    $GLMapCoreNative$StateEvents $impl,
+  ) {
+    late final jni$_.RawReceivePort $p;
+    $p = jni$_.RawReceivePort(($m) {
+      if ($m == null) {
+        _$impls.remove($p.sendPort.nativePort);
+        $p.close();
+        return;
+      }
+      final $i = jni$_.MethodInvocation.fromMessage($m);
+      final $r = _$invokeMethod($p.sendPort.nativePort, $i);
+      $i.args?.release();
+      jni$_.ProtectedJniExtensions.returnResult($i.result, $r);
+    });
+    implementer.add(
+      r'software.globus.flutter.core.GLMapCoreNative$StateEvents',
+      $p,
+      _$invokePointer,
+      [
+        if ($impl.stateChanged$async)
+          r'stateChanged(Lglobus/glmap/GLMapInfo;)V',
+        if ($impl.downloadTask$async)
+          r'downloadTask(ILglobus/glmap/GLMapDownloadTask;)V',
+      ],
+    );
+    final $a = $p.sendPort.nativePort;
+    _$impls[$a] = $impl;
+  }
+
+  factory GLMapCoreNative$StateEvents.implement(
+    $GLMapCoreNative$StateEvents $impl,
+  ) {
+    final $i = jni$_.JImplementer();
+    implementIn($i, $impl);
+    return $i.implement<GLMapCoreNative$StateEvents>();
+  }
+}
+
+extension GLMapCoreNative$StateEvents$$Methods on GLMapCoreNative$StateEvents {
+  static final _id_stateChanged = GLMapCoreNative$StateEvents._class
+      .instanceMethodId(r'stateChanged', r'(Lglobus/glmap/GLMapInfo;)V');
+
+  static final _stateChanged =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public abstract void stateChanged(globus.glmap.GLMapInfo map)`
+  void stateChanged(GLMapInfo? map) {
+    final _$$selfRef = reference;
+    final _$map = map?.reference ?? jni$_.jNullReference;
+    _stateChanged(
+      _$$selfRef.pointer,
+      _id_stateChanged.pointer,
+      _$map.pointer,
+    ).check();
+  }
+
+  static final _id_downloadTask = GLMapCoreNative$StateEvents._class
+      .instanceMethodId(
+        r'downloadTask',
+        r'(ILglobus/glmap/GLMapDownloadTask;)V',
+      );
+
+  static final _downloadTask =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32, jni$_.Pointer<jni$_.Void>)>,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public abstract void downloadTask(int event, globus.glmap.GLMapDownloadTask task)`
+  ///
+  /// A download task event: 0 started, 1 progress, 2 finished.
+  void downloadTask(core$_.int event, GLMapDownloadTask? task) {
+    final _$$selfRef = reference;
+    final _$task = task?.reference ?? jni$_.jNullReference;
+    _downloadTask(
+      _$$selfRef.pointer,
+      _id_downloadTask.pointer,
+      event,
+      _$task.pointer,
+    ).check();
+  }
+}
+
+abstract base mixin class $GLMapCoreNative$StateEvents {
+  factory $GLMapCoreNative$StateEvents({
+    required void Function(GLMapInfo? map) stateChanged,
+    core$_.bool stateChanged$async,
+    required void Function(core$_.int event, GLMapDownloadTask? task)
+    downloadTask,
+    core$_.bool downloadTask$async,
+  }) = _$GLMapCoreNative$StateEvents;
+
+  void stateChanged(GLMapInfo? map);
+  core$_.bool get stateChanged$async => false;
+  void downloadTask(core$_.int event, GLMapDownloadTask? task);
+  core$_.bool get downloadTask$async => false;
+}
+
+final class _$GLMapCoreNative$StateEvents with $GLMapCoreNative$StateEvents {
+  _$GLMapCoreNative$StateEvents({
+    required void Function(GLMapInfo? map) stateChanged,
+    this.stateChanged$async = false,
+    required void Function(core$_.int event, GLMapDownloadTask? task)
+    downloadTask,
+    this.downloadTask$async = false,
+  }) : _stateChanged = stateChanged,
+       _downloadTask = downloadTask;
+
+  final void Function(GLMapInfo? map) _stateChanged;
+  final core$_.bool stateChanged$async;
+  final void Function(core$_.int event, GLMapDownloadTask? task) _downloadTask;
+  final core$_.bool downloadTask$async;
+
+  void stateChanged(GLMapInfo? map) {
+    return _stateChanged(map);
+  }
+
+  void downloadTask(core$_.int event, GLMapDownloadTask? task) {
+    return _downloadTask(event, task);
+  }
+}
+
+final class $GLMapCoreNative$StateEvents$Type$
+    extends jni$_.JType<GLMapCoreNative$StateEvents> {
+  @jni$_.internal
+  const $GLMapCoreNative$StateEvents$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature =>
+      r'Lsoftware/globus/flutter/core/GLMapCoreNative$StateEvents;';
+}
+
+/// from: `software.globus.flutter.core.GLMapCoreNative$TileCallback`
+extension type GLMapCoreNative$TileCallback._(jni$_.JObject _$this)
+    implements jni$_.JObject {
+  static final _class = jni$_.JClass.forName(
+    r'software/globus/flutter/core/GLMapCoreNative$TileCallback',
+  );
+
+  /// The type which includes information such as the signature of this class.
+  static const jni$_.JType<GLMapCoreNative$TileCallback> type =
+      $GLMapCoreNative$TileCallback$Type$();
+
+  /// Maps a specific port to the implemented interface.
+  static final core$_.Map<core$_.int, $GLMapCoreNative$TileCallback> _$impls =
+      {};
+  static jni$_.JObjectPtr _$invoke(
+    core$_.int port,
+    jni$_.JObjectPtr descriptor,
+    jni$_.JObjectPtr args,
+  ) {
+    return _$invokeMethod(
+      port,
+      jni$_.MethodInvocation.fromAddresses(0, descriptor.address, args.address),
+    );
+  }
+
+  static final jni$_.Pointer<
+    jni$_.NativeFunction<
+      jni$_.JObjectPtr Function(jni$_.Int64, jni$_.JObjectPtr, jni$_.JObjectPtr)
+    >
+  >
+  _$invokePointer = jni$_.Pointer.fromFunction(_$invoke);
+
+  static jni$_.Pointer<jni$_.Void> _$invokeMethod(
+    core$_.int $p,
+    jni$_.MethodInvocation $i,
+  ) {
+    try {
+      final $d = $i.methodDescriptor.toDartString(releaseOriginal: true);
+      final $a = $i.args;
+      if ($d == r'call(JLglobus/glmap/GLMapError;)V') {
+        _$impls[$p]!.call(
+          ($a![0] as jni$_.JLong).toDartInt(releaseOriginal: true),
+          ($a![1] as GLMapError?),
+        );
+        return jni$_.nullptr;
+      }
+    } catch (e) {
+      return jni$_.ProtectedJniExtensions.newDartException(e);
+    }
+    return jni$_.nullptr;
+  }
+
+  static void implementIn(
+    jni$_.JImplementer implementer,
+    $GLMapCoreNative$TileCallback $impl,
+  ) {
+    late final jni$_.RawReceivePort $p;
+    $p = jni$_.RawReceivePort(($m) {
+      if ($m == null) {
+        _$impls.remove($p.sendPort.nativePort);
+        $p.close();
+        return;
+      }
+      final $i = jni$_.MethodInvocation.fromMessage($m);
+      final $r = _$invokeMethod($p.sendPort.nativePort, $i);
+      $i.args?.release();
+      jni$_.ProtectedJniExtensions.returnResult($i.result, $r);
+    });
+    implementer.add(
+      r'software.globus.flutter.core.GLMapCoreNative$TileCallback',
+      $p,
+      _$invokePointer,
+      [if ($impl.call$async) r'call(JLglobus/glmap/GLMapError;)V'],
+    );
+    final $a = $p.sendPort.nativePort;
+    _$impls[$a] = $impl;
+  }
+
+  factory GLMapCoreNative$TileCallback.implement(
+    $GLMapCoreNative$TileCallback $impl,
+  ) {
+    final $i = jni$_.JImplementer();
+    implementIn($i, $impl);
+    return $i.implement<GLMapCoreNative$TileCallback>();
+  }
+}
+
+extension GLMapCoreNative$TileCallback$$Methods
+    on GLMapCoreNative$TileCallback {
+  static final _id_call = GLMapCoreNative$TileCallback._class.instanceMethodId(
+    r'call',
+    r'(JLglobus/glmap/GLMapError;)V',
+  );
+
+  static final _call =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int64, jni$_.Pointer<jni$_.Void>)>,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public abstract void call(long tile, globus.glmap.GLMapError error)`
+  void call(core$_.int tile, GLMapError? error) {
+    final _$$selfRef = reference;
+    final _$error = error?.reference ?? jni$_.jNullReference;
+    _call(_$$selfRef.pointer, _id_call.pointer, tile, _$error.pointer).check();
+  }
+}
+
+abstract base mixin class $GLMapCoreNative$TileCallback {
+  factory $GLMapCoreNative$TileCallback({
+    required void Function(core$_.int tile, GLMapError? error) call,
+    core$_.bool call$async,
+  }) = _$GLMapCoreNative$TileCallback;
+
+  void call(core$_.int tile, GLMapError? error);
+  core$_.bool get call$async => false;
+}
+
+final class _$GLMapCoreNative$TileCallback with $GLMapCoreNative$TileCallback {
+  _$GLMapCoreNative$TileCallback({
+    required void Function(core$_.int tile, GLMapError? error) call,
+    this.call$async = false,
+  }) : _call = call;
+
+  final void Function(core$_.int tile, GLMapError? error) _call;
+  final core$_.bool call$async;
+
+  void call(core$_.int tile, GLMapError? error) {
+    return _call(tile, error);
+  }
+}
+
+final class $GLMapCoreNative$TileCallback$Type$
+    extends jni$_.JType<GLMapCoreNative$TileCallback> {
+  @jni$_.internal
+  const $GLMapCoreNative$TileCallback$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature =>
+      r'Lsoftware/globus/flutter/core/GLMapCoreNative$TileCallback;';
+}
+
+/// from: `software.globus.flutter.core.GLMapCoreNative$DownloadEvents`
+extension type GLMapCoreNative$DownloadEvents._(jni$_.JObject _$this)
+    implements jni$_.JObject {
+  static final _class = jni$_.JClass.forName(
+    r'software/globus/flutter/core/GLMapCoreNative$DownloadEvents',
+  );
+
+  /// The type which includes information such as the signature of this class.
+  static const jni$_.JType<GLMapCoreNative$DownloadEvents> type =
+      $GLMapCoreNative$DownloadEvents$Type$();
+
+  /// Maps a specific port to the implemented interface.
+  static final core$_.Map<core$_.int, $GLMapCoreNative$DownloadEvents> _$impls =
+      {};
+  static jni$_.JObjectPtr _$invoke(
+    core$_.int port,
+    jni$_.JObjectPtr descriptor,
+    jni$_.JObjectPtr args,
+  ) {
+    return _$invokeMethod(
+      port,
+      jni$_.MethodInvocation.fromAddresses(0, descriptor.address, args.address),
+    );
+  }
+
+  static final jni$_.Pointer<
+    jni$_.NativeFunction<
+      jni$_.JObjectPtr Function(jni$_.Int64, jni$_.JObjectPtr, jni$_.JObjectPtr)
+    >
+  >
+  _$invokePointer = jni$_.Pointer.fromFunction(_$invoke);
+
+  static jni$_.Pointer<jni$_.Void> _$invokeMethod(
+    core$_.int $p,
+    jni$_.MethodInvocation $i,
+  ) {
+    try {
+      final $d = $i.methodDescriptor.toDartString(releaseOriginal: true);
+      final $a = $i.args;
+      if ($d == r'progress(JJD)V') {
+        _$impls[$p]!.progress(
+          ($a![0] as jni$_.JLong).toDartInt(releaseOriginal: true),
+          ($a![1] as jni$_.JLong).toDartInt(releaseOriginal: true),
+          ($a![2] as jni$_.JDouble).toDartDouble(releaseOriginal: true),
+        );
+        return jni$_.nullptr;
+      }
+      if ($d == r'finished(Lglobus/glmap/GLMapError;)V') {
+        _$impls[$p]!.finished(($a![0] as GLMapError?));
+        return jni$_.nullptr;
+      }
+    } catch (e) {
+      return jni$_.ProtectedJniExtensions.newDartException(e);
+    }
+    return jni$_.nullptr;
+  }
+
+  static void implementIn(
+    jni$_.JImplementer implementer,
+    $GLMapCoreNative$DownloadEvents $impl,
+  ) {
+    late final jni$_.RawReceivePort $p;
+    $p = jni$_.RawReceivePort(($m) {
+      if ($m == null) {
+        _$impls.remove($p.sendPort.nativePort);
+        $p.close();
+        return;
+      }
+      final $i = jni$_.MethodInvocation.fromMessage($m);
+      final $r = _$invokeMethod($p.sendPort.nativePort, $i);
+      $i.args?.release();
+      jni$_.ProtectedJniExtensions.returnResult($i.result, $r);
+    });
+    implementer.add(
+      r'software.globus.flutter.core.GLMapCoreNative$DownloadEvents',
+      $p,
+      _$invokePointer,
+      [
+        if ($impl.progress$async) r'progress(JJD)V',
+        if ($impl.finished$async) r'finished(Lglobus/glmap/GLMapError;)V',
+      ],
+    );
+    final $a = $p.sendPort.nativePort;
+    _$impls[$a] = $impl;
+  }
+
+  factory GLMapCoreNative$DownloadEvents.implement(
+    $GLMapCoreNative$DownloadEvents $impl,
+  ) {
+    final $i = jni$_.JImplementer();
+    implementIn($i, $impl);
+    return $i.implement<GLMapCoreNative$DownloadEvents>();
+  }
+}
+
+extension GLMapCoreNative$DownloadEvents$$Methods
+    on GLMapCoreNative$DownloadEvents {
+  static final _id_progress = GLMapCoreNative$DownloadEvents._class
+      .instanceMethodId(r'progress', r'(JJD)V');
+
+  static final _progress =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int64, jni$_.Int64, jni$_.Double)>,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+              core$_.int,
+              core$_.double,
+            )
+          >();
+
+  /// from: `public abstract void progress(long total, long downloaded, double speed)`
+  void progress(core$_.int total, core$_.int downloaded, core$_.double speed) {
+    final _$$selfRef = reference;
+    _progress(
+      _$$selfRef.pointer,
+      _id_progress.pointer,
+      total,
+      downloaded,
+      speed,
+    ).check();
+  }
+
+  static final _id_finished = GLMapCoreNative$DownloadEvents._class
+      .instanceMethodId(r'finished', r'(Lglobus/glmap/GLMapError;)V');
+
+  static final _finished =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public abstract void finished(globus.glmap.GLMapError error)`
+  void finished(GLMapError? error) {
+    final _$$selfRef = reference;
+    final _$error = error?.reference ?? jni$_.jNullReference;
+    _finished(
+      _$$selfRef.pointer,
+      _id_finished.pointer,
+      _$error.pointer,
+    ).check();
+  }
+}
+
+abstract base mixin class $GLMapCoreNative$DownloadEvents {
+  factory $GLMapCoreNative$DownloadEvents({
+    required void Function(
+      core$_.int total,
+      core$_.int downloaded,
+      core$_.double speed,
+    )
+    progress,
+    core$_.bool progress$async,
+    required void Function(GLMapError? error) finished,
+    core$_.bool finished$async,
+  }) = _$GLMapCoreNative$DownloadEvents;
+
+  void progress(core$_.int total, core$_.int downloaded, core$_.double speed);
+  core$_.bool get progress$async => false;
+  void finished(GLMapError? error);
+  core$_.bool get finished$async => false;
+}
+
+final class _$GLMapCoreNative$DownloadEvents
+    with $GLMapCoreNative$DownloadEvents {
+  _$GLMapCoreNative$DownloadEvents({
+    required void Function(
+      core$_.int total,
+      core$_.int downloaded,
+      core$_.double speed,
+    )
+    progress,
+    this.progress$async = false,
+    required void Function(GLMapError? error) finished,
+    this.finished$async = false,
+  }) : _progress = progress,
+       _finished = finished;
+
+  final void Function(
+    core$_.int total,
+    core$_.int downloaded,
+    core$_.double speed,
+  )
+  _progress;
+  final core$_.bool progress$async;
+  final void Function(GLMapError? error) _finished;
+  final core$_.bool finished$async;
+
+  void progress(core$_.int total, core$_.int downloaded, core$_.double speed) {
+    return _progress(total, downloaded, speed);
+  }
+
+  void finished(GLMapError? error) {
+    return _finished(error);
+  }
+}
+
+final class $GLMapCoreNative$DownloadEvents$Type$
+    extends jni$_.JType<GLMapCoreNative$DownloadEvents> {
+  @jni$_.internal
+  const $GLMapCoreNative$DownloadEvents$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature =>
+      r'Lsoftware/globus/flutter/core/GLMapCoreNative$DownloadEvents;';
+}
+
+/// from: `software.globus.flutter.core.GLMapCoreNative$FloatCallback`
+extension type GLMapCoreNative$FloatCallback._(jni$_.JObject _$this)
+    implements jni$_.JObject {
+  static final _class = jni$_.JClass.forName(
+    r'software/globus/flutter/core/GLMapCoreNative$FloatCallback',
+  );
+
+  /// The type which includes information such as the signature of this class.
+  static const jni$_.JType<GLMapCoreNative$FloatCallback> type =
+      $GLMapCoreNative$FloatCallback$Type$();
+
+  /// Maps a specific port to the implemented interface.
+  static final core$_.Map<core$_.int, $GLMapCoreNative$FloatCallback> _$impls =
+      {};
+  static jni$_.JObjectPtr _$invoke(
+    core$_.int port,
+    jni$_.JObjectPtr descriptor,
+    jni$_.JObjectPtr args,
+  ) {
+    return _$invokeMethod(
+      port,
+      jni$_.MethodInvocation.fromAddresses(0, descriptor.address, args.address),
+    );
+  }
+
+  static final jni$_.Pointer<
+    jni$_.NativeFunction<
+      jni$_.JObjectPtr Function(jni$_.Int64, jni$_.JObjectPtr, jni$_.JObjectPtr)
+    >
+  >
+  _$invokePointer = jni$_.Pointer.fromFunction(_$invoke);
+
+  static jni$_.Pointer<jni$_.Void> _$invokeMethod(
+    core$_.int $p,
+    jni$_.MethodInvocation $i,
+  ) {
+    try {
+      final $d = $i.methodDescriptor.toDartString(releaseOriginal: true);
+      final $a = $i.args;
+      if ($d == r'call(F)V') {
+        _$impls[$p]!.call(
+          ($a![0] as jni$_.JFloat).toDartDouble(releaseOriginal: true),
+        );
+        return jni$_.nullptr;
+      }
+    } catch (e) {
+      return jni$_.ProtectedJniExtensions.newDartException(e);
+    }
+    return jni$_.nullptr;
+  }
+
+  static void implementIn(
+    jni$_.JImplementer implementer,
+    $GLMapCoreNative$FloatCallback $impl,
+  ) {
+    late final jni$_.RawReceivePort $p;
+    $p = jni$_.RawReceivePort(($m) {
+      if ($m == null) {
+        _$impls.remove($p.sendPort.nativePort);
+        $p.close();
+        return;
+      }
+      final $i = jni$_.MethodInvocation.fromMessage($m);
+      final $r = _$invokeMethod($p.sendPort.nativePort, $i);
+      $i.args?.release();
+      jni$_.ProtectedJniExtensions.returnResult($i.result, $r);
+    });
+    implementer.add(
+      r'software.globus.flutter.core.GLMapCoreNative$FloatCallback',
+      $p,
+      _$invokePointer,
+      [if ($impl.call$async) r'call(F)V'],
+    );
+    final $a = $p.sendPort.nativePort;
+    _$impls[$a] = $impl;
+  }
+
+  factory GLMapCoreNative$FloatCallback.implement(
+    $GLMapCoreNative$FloatCallback $impl,
+  ) {
+    final $i = jni$_.JImplementer();
+    implementIn($i, $impl);
+    return $i.implement<GLMapCoreNative$FloatCallback>();
+  }
+}
+
+extension GLMapCoreNative$FloatCallback$$Methods
+    on GLMapCoreNative$FloatCallback {
+  static final _id_call = GLMapCoreNative$FloatCallback._class.instanceMethodId(
+    r'call',
+    r'(F)V',
+  );
+
+  static final _call =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Double,)>,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.double,
+            )
+          >();
+
+  /// from: `public abstract void call(float value)`
+  void call(core$_.double value) {
+    final _$$selfRef = reference;
+    _call(_$$selfRef.pointer, _id_call.pointer, value).check();
+  }
+}
+
+abstract base mixin class $GLMapCoreNative$FloatCallback {
+  factory $GLMapCoreNative$FloatCallback({
+    required void Function(core$_.double value) call,
+    core$_.bool call$async,
+  }) = _$GLMapCoreNative$FloatCallback;
+
+  void call(core$_.double value);
+  core$_.bool get call$async => false;
+}
+
+final class _$GLMapCoreNative$FloatCallback
+    with $GLMapCoreNative$FloatCallback {
+  _$GLMapCoreNative$FloatCallback({
+    required void Function(core$_.double value) call,
+    this.call$async = false,
+  }) : _call = call;
+
+  final void Function(core$_.double value) _call;
+  final core$_.bool call$async;
+
+  void call(core$_.double value) {
+    return _call(value);
+  }
+}
+
+final class $GLMapCoreNative$FloatCallback$Type$
+    extends jni$_.JType<GLMapCoreNative$FloatCallback> {
+  @jni$_.internal
+  const $GLMapCoreNative$FloatCallback$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature =>
+      r'Lsoftware/globus/flutter/core/GLMapCoreNative$FloatCallback;';
+}
+
+/// from: `software.globus.flutter.core.GLMapCoreNative$MapListCallback`
+///
+/// Callbacks implemented in Dart. The SDK calls Java adapters, never the Dart proxies themselves.
+extension type GLMapCoreNative$MapListCallback._(jni$_.JObject _$this)
+    implements jni$_.JObject {
+  static final _class = jni$_.JClass.forName(
+    r'software/globus/flutter/core/GLMapCoreNative$MapListCallback',
+  );
+
+  /// The type which includes information such as the signature of this class.
+  static const jni$_.JType<GLMapCoreNative$MapListCallback> type =
+      $GLMapCoreNative$MapListCallback$Type$();
+
+  /// Maps a specific port to the implemented interface.
+  static final core$_.Map<core$_.int, $GLMapCoreNative$MapListCallback>
+  _$impls = {};
+  static jni$_.JObjectPtr _$invoke(
+    core$_.int port,
+    jni$_.JObjectPtr descriptor,
+    jni$_.JObjectPtr args,
+  ) {
+    return _$invokeMethod(
+      port,
+      jni$_.MethodInvocation.fromAddresses(0, descriptor.address, args.address),
+    );
+  }
+
+  static final jni$_.Pointer<
+    jni$_.NativeFunction<
+      jni$_.JObjectPtr Function(jni$_.Int64, jni$_.JObjectPtr, jni$_.JObjectPtr)
+    >
+  >
+  _$invokePointer = jni$_.Pointer.fromFunction(_$invoke);
+
+  static jni$_.Pointer<jni$_.Void> _$invokeMethod(
+    core$_.int $p,
+    jni$_.MethodInvocation $i,
+  ) {
+    try {
+      final $d = $i.methodDescriptor.toDartString(releaseOriginal: true);
+      final $a = $i.args;
+      if ($d == r'call(ZLglobus/glmap/GLMapError;)V') {
+        _$impls[$p]!.call(
+          ($a![0] as jni$_.JBoolean).toDartBool(releaseOriginal: true),
+          ($a![1] as GLMapError?),
+        );
+        return jni$_.nullptr;
+      }
+    } catch (e) {
+      return jni$_.ProtectedJniExtensions.newDartException(e);
+    }
+    return jni$_.nullptr;
+  }
+
+  static void implementIn(
+    jni$_.JImplementer implementer,
+    $GLMapCoreNative$MapListCallback $impl,
+  ) {
+    late final jni$_.RawReceivePort $p;
+    $p = jni$_.RawReceivePort(($m) {
+      if ($m == null) {
+        _$impls.remove($p.sendPort.nativePort);
+        $p.close();
+        return;
+      }
+      final $i = jni$_.MethodInvocation.fromMessage($m);
+      final $r = _$invokeMethod($p.sendPort.nativePort, $i);
+      $i.args?.release();
+      jni$_.ProtectedJniExtensions.returnResult($i.result, $r);
+    });
+    implementer.add(
+      r'software.globus.flutter.core.GLMapCoreNative$MapListCallback',
+      $p,
+      _$invokePointer,
+      [if ($impl.call$async) r'call(ZLglobus/glmap/GLMapError;)V'],
+    );
+    final $a = $p.sendPort.nativePort;
+    _$impls[$a] = $impl;
+  }
+
+  factory GLMapCoreNative$MapListCallback.implement(
+    $GLMapCoreNative$MapListCallback $impl,
+  ) {
+    final $i = jni$_.JImplementer();
+    implementIn($i, $impl);
+    return $i.implement<GLMapCoreNative$MapListCallback>();
+  }
+}
+
+extension GLMapCoreNative$MapListCallback$$Methods
+    on GLMapCoreNative$MapListCallback {
+  static final _id_call = GLMapCoreNative$MapListCallback._class
+      .instanceMethodId(r'call', r'(ZLglobus/glmap/GLMapError;)V');
+
+  static final _call =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32, jni$_.Pointer<jni$_.Void>)>,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public abstract void call(boolean listUpdated, globus.glmap.GLMapError error)`
+  void call(core$_.bool listUpdated, GLMapError? error) {
+    final _$$selfRef = reference;
+    final _$error = error?.reference ?? jni$_.jNullReference;
+    _call(
+      _$$selfRef.pointer,
+      _id_call.pointer,
+      listUpdated ? 1 : 0,
+      _$error.pointer,
+    ).check();
+  }
+}
+
+abstract base mixin class $GLMapCoreNative$MapListCallback {
+  factory $GLMapCoreNative$MapListCallback({
+    required void Function(core$_.bool listUpdated, GLMapError? error) call,
+    core$_.bool call$async,
+  }) = _$GLMapCoreNative$MapListCallback;
+
+  void call(core$_.bool listUpdated, GLMapError? error);
+  core$_.bool get call$async => false;
+}
+
+final class _$GLMapCoreNative$MapListCallback
+    with $GLMapCoreNative$MapListCallback {
+  _$GLMapCoreNative$MapListCallback({
+    required void Function(core$_.bool listUpdated, GLMapError? error) call,
+    this.call$async = false,
+  }) : _call = call;
+
+  final void Function(core$_.bool listUpdated, GLMapError? error) _call;
+  final core$_.bool call$async;
+
+  void call(core$_.bool listUpdated, GLMapError? error) {
+    return _call(listUpdated, error);
+  }
+}
+
+final class $GLMapCoreNative$MapListCallback$Type$
+    extends jni$_.JType<GLMapCoreNative$MapListCallback> {
+  @jni$_.internal
+  const $GLMapCoreNative$MapListCallback$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature =>
+      r'Lsoftware/globus/flutter/core/GLMapCoreNative$MapListCallback;';
+}
+
 /// from: `software.globus.flutter.core.GLMapCoreNative$AssetKeys`
 ///
 /// Maps a Flutter asset name to its path inside the APK assets.
@@ -8364,6 +11051,42 @@ final class $AutoCloseable$Type$ extends jni$_.JType<AutoCloseable> {
   String get signature => r'Ljava/lang/AutoCloseable;';
 }
 
+/// from: `android.content.res.AssetManager`
+///
+/// WARNING: AssetManager is a stub. To generate bindings for this class, include
+/// android.content.res.AssetManager in your config's classes list.
+///
+extension type AssetManager._(jni$_.JObject _$this) implements jni$_.JObject {
+  static const jni$_.JType<AssetManager> type = $AssetManager$Type$();
+}
+
+final class $AssetManager$Type$ extends jni$_.JType<AssetManager> {
+  @jni$_.internal
+  const $AssetManager$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Landroid/content/res/AssetManager;';
+}
+
+/// from: `java.lang.annotation.Annotation`
+///
+/// WARNING: Annotation is a stub. To generate bindings for this class, include
+/// java.lang.annotation.Annotation in your config's classes list.
+///
+extension type Annotation._(jni$_.JObject _$this) implements jni$_.JObject {
+  static const jni$_.JType<Annotation> type = $Annotation$Type$();
+}
+
+final class $Annotation$Type$ extends jni$_.JType<Annotation> {
+  @jni$_.internal
+  const $Annotation$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Ljava/lang/annotation/Annotation;';
+}
+
 /// from: `java.io.Serializable`
 ///
 /// WARNING: Serializable is a stub. To generate bindings for this class, include
@@ -8400,42 +11123,6 @@ final class $GLMapTagsContainer$Type$ extends jni$_.JType<GLMapTagsContainer> {
   @jni$_.internal
   @core$_.override
   String get signature => r'Lglobus/glmap/GLMapTagsContainer;';
-}
-
-/// from: `java.lang.annotation.Annotation`
-///
-/// WARNING: Annotation is a stub. To generate bindings for this class, include
-/// java.lang.annotation.Annotation in your config's classes list.
-///
-extension type Annotation._(jni$_.JObject _$this) implements jni$_.JObject {
-  static const jni$_.JType<Annotation> type = $Annotation$Type$();
-}
-
-final class $Annotation$Type$ extends jni$_.JType<Annotation> {
-  @jni$_.internal
-  const $Annotation$Type$();
-
-  @jni$_.internal
-  @core$_.override
-  String get signature => r'Ljava/lang/annotation/Annotation;';
-}
-
-/// from: `android.content.res.AssetManager`
-///
-/// WARNING: AssetManager is a stub. To generate bindings for this class, include
-/// android.content.res.AssetManager in your config's classes list.
-///
-extension type AssetManager._(jni$_.JObject _$this) implements jni$_.JObject {
-  static const jni$_.JType<AssetManager> type = $AssetManager$Type$();
-}
-
-final class $AssetManager$Type$ extends jni$_.JType<AssetManager> {
-  @jni$_.internal
-  const $AssetManager$Type$();
-
-  @jni$_.internal
-  @core$_.override
-  String get signature => r'Landroid/content/res/AssetManager;';
 }
 
 /// from: `android.os.Parcelable`

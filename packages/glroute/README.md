@@ -21,7 +21,7 @@ running your app.
 
 ## Build and track a route
 
-Initialize `GLMapSDK` before calling route APIs. A custom route uses the supplied
+Call `GLMapManager.initialize` before calling route APIs. A custom route uses the supplied
 geometry and does not perform road routing or require a service request:
 
 ```dart

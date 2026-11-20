@@ -167,6 +167,8 @@ GLMapBBox _bboxA(a.GLMapBBox box) {
 a.MapPoint _aPoint(GLMapPoint point) => a.MapPoint.new$1(point.x, point.y);
 a.MapGeoPoint _aGeo(GLMapGeoPoint point) =>
     a.MapGeoPoint.new$1(point.lat, point.lon);
+a.GLMapBBox _aBBox(GLMapBBox box) =>
+    a.GLMapBBox.new$1(box.origin.x, box.origin.y, box.size.x, box.size.y);
 
 GLMapPoint _pointI(i.GLMapPoint point) => GLMapPoint(point.x, point.y);
 GLMapGeoPoint _geoI(i.GLMapGeoPoint point) =>
@@ -183,6 +185,9 @@ i.GLMapGeoPoint _iGeo(GLMapGeoPoint point) =>
     ffi.Struct.create<i.GLMapGeoPoint>()
       ..lat = point.lat
       ..lon = point.lon;
+i.GLMapBBox _iBBox(GLMapBBox box) => ffi.Struct.create<i.GLMapBBox>()
+  ..origin = _iPoint(box.origin)
+  ..size = _iPoint(box.size);
 
 /// ARGB as the 32-bit signed integer Java uses for colours.
 int _aColor(ui.Color color) => color.toARGB32().toSigned(32);

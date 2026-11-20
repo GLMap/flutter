@@ -12,10 +12,10 @@
 | `example/integration_test/` | Native API and lifecycle integration tests |
 | `tests/results/` | Recorded verification summaries and evidence |
 
-Each package exposes its public Dart API from `lib/<package>.dart`. Channel
-schemas live in `pigeons/`, generated Dart channels in `lib/src/`, Android bridge
-implementations in `android/src/main/kotlin/`, and iOS bridge implementations under
-`ios/<package>/Sources/`.
+Each package exposes its public Dart API from `lib/<package>.dart`. Search and
+Route keep channel schemas in `pigeons/`, generated Dart channels in `lib/src/`,
+Android bridge implementations in `android/src/main/kotlin/`, and iOS bridge
+implementations under `ios/<package>/Sources/`. Core and Map have no channels.
 
 The native dependency baseline is recorded in [native-sdk.json](native-sdk.json).
 See the [requirements](README.md#requirements) for supported platforms and the
@@ -44,11 +44,14 @@ and both services must work without a map widget.
 Swift implementation targets use distinct names such as `GlobusMapFlutter`.
 Small Objective-C registration targets expose Flutter's module names without
 colliding with native SDK modules on case-insensitive filesystems. Keep these
-registration targets separate when updating iOS bridges. Map, drawables and data
-objects have no message channels: Dart calls the native SDK through generated JNI
-and Objective-C bindings and finds the native map view of a platform view in the
-plugin's registry. Dart, Android and iOS use the platform-view identifier
-`software.globus.glmap/view`.
+registration targets separate when updating iOS bridges. The manager, map,
+drawables and data objects have no message channels: Dart calls the native SDK
+through generated JNI and Objective-C bindings and finds the native map view of a
+platform view in the plugin's registry. Dart, Android and iOS use the
+platform-view identifier `software.globus.glmap/view`. Native callbacks reach
+Dart through adapters in each package's helper class (`GLMapCoreNative`,
+`GLMapNative`), which also hold what needs the application context or a value
+returned on a background thread.
 
 ## Change a channel API
 
@@ -56,14 +59,12 @@ plugin's registry. Dart, Android and iOS use the platform-view identifier
 2. Regenerate bindings from that package's directory. For example:
 
    ```sh
-   cd packages/glmap
-   dart run pigeon --input pigeons/map.dart
-   dart run pigeon --input pigeons/features.dart
-   dart format lib/src/map.g.dart lib/src/features.g.dart
+   cd packages/glsearch
+   dart run pigeon --input pigeons/search.dart
+   dart format lib/src/search.g.dart
    ```
 
-   The other schemas are `packages/glmap_core/pigeons/core.dart`,
-   `packages/glsearch/pigeons/search.dart` and `packages/glroute/pigeons/route.dart`.
+   The other schema is `packages/glroute/pigeons/route.dart`.
    Run Pigeon from the owning package directory so output paths remain correct.
 3. Update both Android and iOS implementations. Generated channel types are
    implementation details, not the public Dart API.

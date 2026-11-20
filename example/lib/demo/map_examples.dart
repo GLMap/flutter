@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:glmap/glmap.dart';
 
+import 'area_downloads.dart';
 import 'common.dart';
 
 class OnlineMapDemo extends StatefulWidget {
@@ -30,7 +31,7 @@ class _OnlineMapDemoState extends MapDemoState<OnlineMapDemo> {
   bool raster = false;
   @override
   Future<void> ready(GLMapController controller) async {
-    GLMapSDK.tileDownloadingAllowed = online;
+    GLMapManager.tileDownloadingAllowed = online;
     controller.reloadTiles();
     background = own(await balloonImage());
   }
@@ -70,7 +71,7 @@ class _OnlineMapDemoState extends MapDemoState<OnlineMapDemo> {
             ? null
             : (value) {
                 setState(() => online = value);
-                GLMapSDK.tileDownloadingAllowed = value;
+                GLMapManager.tileDownloadingAllowed = value;
                 map!.reloadTiles();
               },
       ),
@@ -122,7 +123,7 @@ class TerrainDemo extends StatefulWidget {
 class _TerrainDemoState extends MapDemoState<TerrainDemo> {
   double altitude = 1;
   bool hillshades = true, contours = true, slopes = false;
-  GLMapRequest<void>? download;
+  AreaDownload? download;
   @override
   String get title => '3D Terrain';
   @override
@@ -190,12 +191,12 @@ class _TerrainDemoState extends MapDemoState<TerrainDemo> {
             },
           ),
           button('Download elevation', () async {
-            download = GLMapSDK.downloadArea(
+            download = AreaDownload(
               townBounds,
-              dataSets: {GLMapDataSet.elevation},
+              dataSets: {GLMapInfoDataSet.elevation},
             );
             await download!.result;
-            GLMapSDK.tileDownloadingAllowed = false;
+            GLMapManager.tileDownloadingAllowed = false;
             map!.reloadTiles();
             message('Elevation ready');
           }),

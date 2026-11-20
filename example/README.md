@@ -29,7 +29,8 @@ example/
 │   │   ├── draw_examples.dart    # Images, markers, vectors, tracks and location
 │   │   ├── search_examples.dart  # Search UI and map-object picking
 │   │   ├── routing_examples.dart # Route building and navigation tracking
-│   │   └── download_examples.dart # Regional and bounding-box downloads
+│   │   ├── download_examples.dart # Regional and bounding-box downloads
+│   │   └── area_downloads.dart   # Files of downloaded areas, kept across runs
 │   ├── main.dart                 # Default entry: starts the catalog
 │   ├── lifecycle_main.dart       # Focused embedding and lifecycle sample
 │   └── vector_main.dart          # Focused vector-layer sample
@@ -49,9 +50,11 @@ those packages, not to the demo's platform host directories.
 
 1. [`main.dart`](lib/main.dart) forwards to the catalog implementation in
    [`demo_main.dart`](lib/demo_main.dart), which initializes Flutter and calls
-   `GLMapSDK.initialize` with `GLMAP_API_KEY` from the build environment.
-2. It registers `assets/Montenegro.vm` with `GLMapSDK.addAssetDataSet` for offline
-   map display and search. An initialization failure is shown in the catalog.
+   `GLMapManager.initialize` with `GLMAP_API_KEY` from the build environment.
+2. It registers `assets/Montenegro.vm` with `GLMapManager.addAssetDataSet` for
+   offline map display and search, then registers the areas downloaded in earlier
+   runs ([`area_downloads.dart`](lib/demo/area_downloads.dart)). An initialization
+   failure is shown in the catalog.
 3. `DemoApp` builds the Material theme. `DemoCatalog` filters the `demos` list of
    `DemoEntry` objects and opens the selected screen with Flutter navigation.
    The key button reapplies SDK initialization with a session-only API key.
@@ -95,10 +98,12 @@ Notable implementation details:
   requests an online road route. This is a tracking example, not a complete
   navigation app: it has no voice guidance, background service or automatic
   rerouting.
-- **Downloads** show Core's regional catalog, progress events, cancellation,
-  deletion and area downloads. The SDK retains completed area files in the app's
-  `glmap-areas` directory and re-registers them during initialization. Repeating
-  the same bounds reuses completed files; partial downloads are not installed.
+- **Downloads** show the map list of `GLMapManager`, download tasks, their
+  events, cancellation, deletion and area downloads. The SDK downloads an area
+  into a file the application names; `area_downloads.dart` keeps completed files
+  in the app's `glmap-areas` directory and registers them again at startup.
+  Repeating the same bounds reuses completed files; partial downloads are not
+  installed.
 - **User Location / GPS Track** share `LocationDemo`; the catalog uses
   `LocationDemo(record: true)` for track recording. GPS permission is requested
   only after the user presses `Use GPS`.
@@ -144,8 +149,9 @@ application identifier is `software.globus.glmap.flutter.demo`.
 
 ## Tests
 
-`integration_test/demo_test.dart` covers the catalog. `api_test.dart` and
-`vector_test.dart` exercise native API and lifecycle behavior. The focused entry
+`integration_test/demo_test.dart` covers the catalog. `api_test.dart`,
+`vector_test.dart` and `manager_test.dart` exercise native API and lifecycle
+behavior. The focused entry
 points have `lifecycle_test.dart` and `vector_demo_test.dart`; authenticated services
 and retained downloads have `online_test.dart` and `offline_restore_test.dart`.
 

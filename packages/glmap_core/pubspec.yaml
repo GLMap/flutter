@@ -15,8 +15,6 @@ dependencies:
   ffi: ^2.2.0
   jni: ^1.1.2
   objective_c: ^9.6.4
-dev_dependencies:
-  pigeon: 29.0.1
 flutter:
   plugin:
     platforms:

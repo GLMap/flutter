@@ -7,16 +7,15 @@ import 'package:integration_test/integration_test.dart';
 import 'package:glmap_core/glmap_core.dart';
 """
 bodies={
-'core':'''await GLMapSDK.initialize(apiKey:'');
-    final regions=await GLMapSDK.regions();
-    expect(regions,isA<List<GLMapRegion>>());''',
-'search':'''await GLMapSDK.initialize(apiKey:'');
-    await GLMapSDK.addAssetDataSet('assets/Montenegro.vm',GLMapDataSet.map);
+'core':'''GLMapManager.initialize('');
+    expect(GLMapManager.maps,isA<List<GLMapInfo>>());''',
+'search':'''GLMapManager.initialize('');
+    GLMapManager.addAssetDataSet(GLMapInfoDataSet.map,'assets/Montenegro.vm');
     final request=GLSearch.search('Podgorica',center:const GLMapGeoPoint(latitude:42.4341,longitude:19.26));
     final found=await request.result.timeout(const Duration(seconds:20));
     expect(found,isNotEmpty);
     await request.cancel();''',
-'route':'''await GLMapSDK.initialize(apiKey:'');
+'route':'''GLMapManager.initialize('');
     final route=await GLRouteSDK.buildRoute([const GLMapRouteStep(points:[GLMapGeoPoint(latitude:42.43,longitude:19.25),GLMapGeoPoint(latitude:42.44,longitude:19.27)],instruction:'Continue',duration:30)]);
     expect(route.distance,greaterThan(0));
     final state=await route.updateLocation(const GLMapGeoPoint(latitude:42.43,longitude:19.25));

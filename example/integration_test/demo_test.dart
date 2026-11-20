@@ -29,10 +29,8 @@ void main() {
   testWidgets('bundled data, offline search, route builder and tracker', (
     tester,
   ) async {
-    await GLMapSDK.initialize(
-      apiKey: const String.fromEnvironment('GLMAP_API_KEY'),
-    );
-    await GLMapSDK.addAssetDataSet('assets/Montenegro.vm', GLMapDataSet.map);
+    GLMapManager.initialize(const String.fromEnvironment('GLMAP_API_KEY'));
+    GLMapManager.addAssetDataSet(GLMapInfoDataSet.map, 'assets/Montenegro.vm');
     final found = await GLSearch.search(
       'Podgorica',
       center: podgorica,
@@ -104,7 +102,7 @@ void main() {
   testWidgets('native vector hit testing follows the input order', (
     tester,
   ) async {
-    await GLMapSDK.initialize(apiKey: '');
+    GLMapManager.initialize('');
     GLMapController? map;
     await tester.pumpWidget(
       MaterialApp(
@@ -181,7 +179,7 @@ void main() {
   testWidgets(
     'draw objects own their updates and reject use after disposal or unmount',
     (tester) async {
-      await GLMapSDK.initialize(apiKey: '');
+      GLMapManager.initialize('');
       GLMapController? map;
       await tester.pumpWidget(
         MaterialApp(

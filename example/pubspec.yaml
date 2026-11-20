@@ -9,6 +9,7 @@ dependencies:
   flutter:
     sdk: flutter
   geolocator: ^14.0.3
+  path_provider: ^2.1.5
   glmap_core: 0.1.0-beta.1
   glmap: 0.1.0-beta.1
   glsearch: 0.1.0-beta.1

@@ -8,6 +8,7 @@ import 'demo/draw_examples.dart';
 import 'demo/search_examples.dart';
 import 'demo/routing_examples.dart';
 import 'demo/download_examples.dart';
+import 'demo/area_downloads.dart';
 import 'demo/common.dart';
 import 'lifecycle_main.dart' as lifecycle;
 
@@ -15,10 +16,9 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   String? failure;
   try {
-    await GLMapSDK.initialize(
-      apiKey: const String.fromEnvironment('GLMAP_API_KEY'),
-    );
-    await GLMapSDK.addAssetDataSet('assets/Montenegro.vm', GLMapDataSet.map);
+    GLMapManager.initialize(const String.fromEnvironment('GLMAP_API_KEY'));
+    GLMapManager.addAssetDataSet(GLMapInfoDataSet.map, 'assets/Montenegro.vm');
+    await restoreAreas();
   } catch (error) {
     failure = describeError(error);
   }
@@ -249,7 +249,7 @@ class _DemoCatalogState extends State<DemoCatalog> {
     );
     if (key == null) return;
     try {
-      await GLMapSDK.initialize(apiKey: key);
+      GLMapManager.initialize(key);
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('SDK key applied for this session')),

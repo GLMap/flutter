@@ -7,6 +7,7 @@ import 'package:glsearch/glsearch.dart';
 import 'package:glroute/glroute.dart';
 import 'package:integration_test/integration_test.dart';
 
+import 'package:glmap_example/demo/area_downloads.dart';
 import 'package:glmap_example/demo/common.dart';
 
 void main() {
@@ -18,7 +19,7 @@ void main() {
         'Provide the ignored config/local.json with --dart-define-from-file',
       );
     }
-    await GLMapSDK.initialize(apiKey: key);
+    GLMapManager.initialize(key);
   });
 
   testWidgets('authenticated online search and road routes', (tester) async {
@@ -63,12 +64,12 @@ void main() {
   }, timeout: const Timeout(Duration(minutes: 4)));
 
   testWidgets('authenticated region catalog', (tester) async {
-    final roots = await GLMapSDK.regions(refresh: true)
-        .timeout(const Duration(seconds: 60));
+    await GLMapManager.updateMapList().timeout(const Duration(seconds: 60));
+    final roots = GLMapManager.maps;
     expect(roots, isNotEmpty);
     debugPrint('ONLINE_CATALOG_PASS roots=${roots.length}');
-    final collection = roots.firstWhere((r) => r.isCollection);
-    expect(await GLMapSDK.regions(parent: collection.id), isNotEmpty);
+    final collection = roots.firstWhere((map) => map.isCollection);
+    expect(collection.subMaps, isNotEmpty);
   }, timeout: const Timeout(Duration(minutes: 2)));
 
   testWidgets('area cancellation settles without accepting an empty file', (
@@ -76,27 +77,24 @@ void main() {
   ) async {
     // Distinct bounds force a fresh network task even after previous runs.
     final delta = DateTime.now().microsecondsSinceEpoch % 1000000 / 1e12;
-    final events = <GLMapDownloadProgress>[];
-    final subscription = GLMapSDK.downloads.listen(events.add);
-    final request = GLMapSDK.downloadArea(
+    final events = <AreaProgress>[];
+    final request = AreaDownload(
       GLMapBounds(south: 42.42, west: 19.24 + delta, north: 42.45, east: 19.28),
-      dataSets: {GLMapDataSet.map},
+      dataSets: {GLMapInfoDataSet.map},
     );
+    final subscription = request.progress.listen(events.add);
     final outcome = request.result.then<Object?>(
       (_) => null,
       onError: (Object e) => e,
     );
     try {
-      await request.cancel();
+      request.cancel();
       final value = await outcome.timeout(const Duration(seconds: 30));
-      expect(value, anyOf(isNull, isA<PlatformException>()));
+      expect(value, anyOf(isNull, isA<GLMapException>()));
       await tester.pump(const Duration(milliseconds: 100));
       if (value == null) {
         expect(
-          events.any(
-            (e) =>
-                e.area && e.id == request.id && e.finished && e.downloaded > 0,
-          ),
+          events.any((e) => e.finished && e.downloaded > 0),
           isTrue,
           reason:
               'Successful completion must not register an empty cancelled file',
@@ -111,41 +109,37 @@ void main() {
   });
 
   testWidgets('area download, offline search and road route', (tester) async {
-    final events = <GLMapDownloadProgress>[];
-    final subscription = GLMapSDK.downloads.listen(events.add);
-    final request = GLMapSDK.downloadArea(townBounds);
+    final events = <AreaProgress>[];
+    final request = AreaDownload(townBounds);
+    final subscription = request.progress.listen(events.add);
     try {
       await request.result.timeout(const Duration(minutes: 3));
       await tester.pump(const Duration(milliseconds: 100));
-      final own = events.where((e) => e.area && e.id == request.id).toList();
-      expect(own.where((e) => e.downloaded > 0), isNotEmpty);
-      for (final kind in GLMapDataSet.values) {
+      expect(events.where((e) => e.downloaded > 0), isNotEmpty);
+      for (final kind in GLMapInfoDataSet.values) {
         expect(
-          own.any(
-            (e) => e.dataSet == kind.index && e.finished && e.error == null,
-          ),
+          events.any((e) => e.dataSet == kind && e.finished && e.error == null),
           isTrue,
           reason: kind.name,
         );
-        final totals = own
-            .where((e) => e.dataSet == kind.index)
+        final totals = events
+            .where((e) => e.dataSet == kind)
             .map((e) => e.total);
         expect(totals.any((bytes) => bytes > 0), isTrue, reason: kind.name);
         // Reuse of an existing file emits only the finished event.
-        final progressEvents = own
-            .where((e) => e.dataSet == kind.index && !e.finished)
+        final progressEvents = events
+            .where((e) => e.dataSet == kind && !e.finished)
             .length;
         debugPrint(
           'AREA_DOWNLOAD_PASS dataset=${kind.name} bytes=${totals.fold<int>(0, (a, b) => a > b ? a : b)} progressEvents=$progressEvents',
         );
       }
     } finally {
-      await request.cancel();
+      request.cancel();
       await subscription.cancel();
     }
     // A second call must reuse all three completed files without EEXIST.
-    await GLMapSDK.downloadArea(townBounds).result
-        .timeout(const Duration(seconds: 10));
+    await AreaDownload(townBounds).result.timeout(const Duration(seconds: 10));
     final found = await GLSearch.search(
       'Podgorica',
       center: podgorica,
@@ -173,50 +167,51 @@ void main() {
   testWidgets('regional map download, progress, state and deletion', (
     tester,
   ) async {
-    final roots = await GLMapSDK.regions();
-    final region = roots.firstWhere((r) => r.name == 'Monaco');
+    const dataSets = {GLMapInfoDataSet.map};
+    final locale = GLMapLocaleSettings(['en', 'native']);
+    final region = GLMapManager.maps.firstWhere(
+      (map) => map.localizedName(locale) == 'Monaco',
+    );
     // Never delete data already present before this test.
-    if (region.downloadedMask & 1 != 0) {
+    if (region.hasState(GLMapInfoState.downloaded, dataSets)) {
       throw TestFailure(
         'Monaco already downloaded; choose a clean test region',
       );
     }
     final done = Completer<void>();
     var progress = 0;
-    final subscription = GLMapSDK.downloads.listen((e) {
-      if (e.area || e.id != region.id || e.dataSet != 0) return;
-      if (e.downloaded > progress) progress = e.downloaded;
-      if (e.finished && !done.isCompleted) {
-        if (e.error != null) {
-          done.completeError(StateError(e.error!));
-        } else {
-          done.complete();
-        }
-      }
-    });
+    bool own(GLMapDownloadTask task) =>
+        task.map == region && task.dataSet == GLMapInfoDataSet.map;
+    final subscriptions = [
+      GLMapManager.downloadProgress.listen((task) {
+        if (own(task) && task.downloaded > progress) progress = task.downloaded;
+      }),
+      GLMapManager.downloadFinished.listen((task) {
+        if (!own(task) || done.isCompleted) return;
+        final error = task.error;
+        error == null ? done.complete() : done.completeError(error);
+      }),
+    ];
     try {
-      await Future.wait([
-        region.download(dataSets: {GLMapDataSet.map}),
-        done.future.timeout(const Duration(minutes: 3)),
-      ]);
-      final downloaded = (await GLMapSDK.regions()).firstWhere(
-        (r) => r.id == region.id,
-      );
-      expect(downloaded.downloadedMask & 1, 1);
-      expect(downloaded.localBytes, greaterThan(0));
+      GLMapManager.downloadDataSets(region, dataSets);
+      await done.future.timeout(const Duration(minutes: 3));
+      expect(region.hasState(GLMapInfoState.downloaded, dataSets), isTrue);
+      final bytes = region.sizeOnDisk(dataSets);
+      expect(bytes, greaterThan(0));
       expect(progress, greaterThan(0));
       debugPrint(
-        'REGION_DOWNLOAD_PASS name=${region.name} bytes=${downloaded.localBytes} progress=$progress',
+        'REGION_DOWNLOAD_PASS name=Monaco bytes=$bytes progress=$progress',
       );
     } finally {
-      await region.cancelDownload();
-      await subscription.cancel();
-      await region.delete(dataSets: {GLMapDataSet.map});
+      for (final task in GLMapManager.downloadTasks(region.mapID, dataSets)) {
+        task.cancel();
+      }
+      for (final subscription in subscriptions) {
+        await subscription.cancel();
+      }
+      GLMapManager.deleteDataSets(region, dataSets);
     }
-    final deleted = (await GLMapSDK.regions()).firstWhere(
-      (r) => r.id == region.id,
-    );
-    expect(deleted.downloadedMask & 1, 0);
-    debugPrint('REGION_DELETE_PASS name=${region.name}');
+    expect(region.hasState(GLMapInfoState.downloaded, dataSets), isFalse);
+    debugPrint('REGION_DELETE_PASS name=Monaco');
   }, timeout: const Timeout(Duration(minutes: 4)));
 }

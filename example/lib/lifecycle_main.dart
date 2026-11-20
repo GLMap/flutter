@@ -12,9 +12,7 @@ Future<Map<String, dynamic>> loadLifecycleFixture() async =>
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await GLMapSDK.initialize(
-    apiKey: const String.fromEnvironment('GLMAP_API_KEY'),
-  );
+  GLMapManager.initialize(const String.fromEnvironment('GLMAP_API_KEY'));
   runApp(LifecycleApp(fixture: await loadLifecycleFixture()));
 }
 

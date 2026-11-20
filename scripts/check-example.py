@@ -19,7 +19,7 @@ assert 'lifecycle.LifecycleScreen(fixture: fixture)' in catalog
 for sample in ('lifecycle_main.dart', 'vector_main.dart'):
     source = read('example/lib/' + sample)
     assert "import 'package:glmap/glmap.dart';" in source
-    assert 'GLMapSDK.initialize(' in source
+    assert 'GLMapManager.initialize(' in source
     creation = re.search(r'\bGLMap\((.*?)onCreated:', source, re.DOTALL)[1]
     assert 'initialCenter:' in creation and 'fixture:' not in creation
 print('PASS shared catalog and public lifecycle/vector entries')
@@ -52,7 +52,8 @@ for name in view_files:
     source = read(name)
     assert 'software.globus.glmap/view' in source
     assert not re.search(r'MethodChannel\([^)]*glmap', source)
-assert not (root / 'packages/glmap/pigeons').exists(), 'the map has no message channels'
+for package in ('glmap', 'glmap_core'):
+    assert not (root / f'packages/{package}/pigeons').exists(), f'{package} has no message channels'
 # The Dart map object finds its native view through the plugin registry on both platforms.
 assert 'static GLMapFlutterView? mapView(' in read('packages/glmap/lib/src/android/bindings.g.dart')
 assert 'static GLMapFlutterView? mapViewForId(' in read('packages/glmap/lib/src/ios/bindings.g.dart')

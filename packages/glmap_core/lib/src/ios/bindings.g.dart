@@ -80,7 +80,127 @@ external GLMapPoint GLMapPointMakeFromGeoCoordinates(double lat, double lon);
     >,
   )
 >(isLeaf: true)
+external ffi.Pointer<objc.ObjCBlockImpl> _x86rn5_wrapBlockingBlock_16zy7dg(
+  int port,
+  ffi.Pointer<objc.DOBJC_Context> context,
+  ffi.Pointer<
+    ffi.NativeFunction<ffi.Void Function(ffi.Pointer<objc.ObjCObjectImpl> args)>
+  >
+  directInvoke,
+);
+
+@ffi.Native<
+  ffi.Pointer<objc.ObjCBlockImpl> Function(
+    ffi.Int64,
+    ffi.Pointer<objc.DOBJC_Context>,
+    ffi.Pointer<
+      ffi.NativeFunction<
+        ffi.Void Function(ffi.Pointer<objc.ObjCObjectImpl> args)
+      >
+    >,
+  )
+>(isLeaf: true)
+external ffi.Pointer<objc.ObjCBlockImpl> _x86rn5_wrapBlockingBlock_1kva9v1(
+  int port,
+  ffi.Pointer<objc.DOBJC_Context> context,
+  ffi.Pointer<
+    ffi.NativeFunction<ffi.Void Function(ffi.Pointer<objc.ObjCObjectImpl> args)>
+  >
+  directInvoke,
+);
+
+@ffi.Native<
+  ffi.Pointer<objc.ObjCBlockImpl> Function(
+    ffi.Int64,
+    ffi.Pointer<objc.DOBJC_Context>,
+    ffi.Pointer<
+      ffi.NativeFunction<
+        ffi.Void Function(ffi.Pointer<objc.ObjCObjectImpl> args)
+      >
+    >,
+  )
+>(isLeaf: true)
 external ffi.Pointer<objc.ObjCBlockImpl> _x86rn5_wrapBlockingBlock_6au3i(
+  int port,
+  ffi.Pointer<objc.DOBJC_Context> context,
+  ffi.Pointer<
+    ffi.NativeFunction<ffi.Void Function(ffi.Pointer<objc.ObjCObjectImpl> args)>
+  >
+  directInvoke,
+);
+
+@ffi.Native<
+  ffi.Pointer<objc.ObjCBlockImpl> Function(
+    ffi.Int64,
+    ffi.Pointer<objc.DOBJC_Context>,
+    ffi.Pointer<
+      ffi.NativeFunction<
+        ffi.Void Function(ffi.Pointer<objc.ObjCObjectImpl> args)
+      >
+    >,
+  )
+>(isLeaf: true)
+external ffi.Pointer<objc.ObjCBlockImpl> _x86rn5_wrapBlockingBlock_8y1p00(
+  int port,
+  ffi.Pointer<objc.DOBJC_Context> context,
+  ffi.Pointer<
+    ffi.NativeFunction<ffi.Void Function(ffi.Pointer<objc.ObjCObjectImpl> args)>
+  >
+  directInvoke,
+);
+
+@ffi.Native<
+  ffi.Pointer<objc.ObjCBlockImpl> Function(
+    ffi.Int64,
+    ffi.Pointer<objc.DOBJC_Context>,
+    ffi.Pointer<
+      ffi.NativeFunction<
+        ffi.Void Function(ffi.Pointer<objc.ObjCObjectImpl> args)
+      >
+    >,
+  )
+>(isLeaf: true)
+external ffi.Pointer<objc.ObjCBlockImpl> _x86rn5_wrapBlockingBlock_rnu2c5(
+  int port,
+  ffi.Pointer<objc.DOBJC_Context> context,
+  ffi.Pointer<
+    ffi.NativeFunction<ffi.Void Function(ffi.Pointer<objc.ObjCObjectImpl> args)>
+  >
+  directInvoke,
+);
+
+@ffi.Native<
+  ffi.Pointer<objc.ObjCBlockImpl> Function(
+    ffi.Int64,
+    ffi.Pointer<objc.DOBJC_Context>,
+    ffi.Pointer<
+      ffi.NativeFunction<
+        ffi.Void Function(ffi.Pointer<objc.ObjCObjectImpl> args)
+      >
+    >,
+  )
+>(isLeaf: true)
+external ffi.Pointer<objc.ObjCBlockImpl> _x86rn5_wrapBlockingBlock_v5hmet(
+  int port,
+  ffi.Pointer<objc.DOBJC_Context> context,
+  ffi.Pointer<
+    ffi.NativeFunction<ffi.Void Function(ffi.Pointer<objc.ObjCObjectImpl> args)>
+  >
+  directInvoke,
+);
+
+@ffi.Native<
+  ffi.Pointer<objc.ObjCBlockImpl> Function(
+    ffi.Int64,
+    ffi.Pointer<objc.DOBJC_Context>,
+    ffi.Pointer<
+      ffi.NativeFunction<
+        ffi.Void Function(ffi.Pointer<objc.ObjCObjectImpl> args)
+      >
+    >,
+  )
+>(isLeaf: true)
+external ffi.Pointer<objc.ObjCBlockImpl> _x86rn5_wrapBlockingBlock_xtuoz7(
   int port,
   ffi.Pointer<objc.DOBJC_Context> context,
   ffi.Pointer<
@@ -95,7 +215,73 @@ external ffi.Pointer<objc.ObjCBlockImpl> _x86rn5_wrapBlockingBlock_6au3i(
     ffi.Pointer<objc.DOBJC_Context>,
   )
 >(isLeaf: true)
+external ffi.Pointer<objc.ObjCBlockImpl> _x86rn5_wrapListenerBlock_16zy7dg(
+  int port,
+  ffi.Pointer<objc.DOBJC_Context> context,
+);
+
+@ffi.Native<
+  ffi.Pointer<objc.ObjCBlockImpl> Function(
+    ffi.Int64,
+    ffi.Pointer<objc.DOBJC_Context>,
+  )
+>(isLeaf: true)
+external ffi.Pointer<objc.ObjCBlockImpl> _x86rn5_wrapListenerBlock_1kva9v1(
+  int port,
+  ffi.Pointer<objc.DOBJC_Context> context,
+);
+
+@ffi.Native<
+  ffi.Pointer<objc.ObjCBlockImpl> Function(
+    ffi.Int64,
+    ffi.Pointer<objc.DOBJC_Context>,
+  )
+>(isLeaf: true)
 external ffi.Pointer<objc.ObjCBlockImpl> _x86rn5_wrapListenerBlock_6au3i(
+  int port,
+  ffi.Pointer<objc.DOBJC_Context> context,
+);
+
+@ffi.Native<
+  ffi.Pointer<objc.ObjCBlockImpl> Function(
+    ffi.Int64,
+    ffi.Pointer<objc.DOBJC_Context>,
+  )
+>(isLeaf: true)
+external ffi.Pointer<objc.ObjCBlockImpl> _x86rn5_wrapListenerBlock_8y1p00(
+  int port,
+  ffi.Pointer<objc.DOBJC_Context> context,
+);
+
+@ffi.Native<
+  ffi.Pointer<objc.ObjCBlockImpl> Function(
+    ffi.Int64,
+    ffi.Pointer<objc.DOBJC_Context>,
+  )
+>(isLeaf: true)
+external ffi.Pointer<objc.ObjCBlockImpl> _x86rn5_wrapListenerBlock_rnu2c5(
+  int port,
+  ffi.Pointer<objc.DOBJC_Context> context,
+);
+
+@ffi.Native<
+  ffi.Pointer<objc.ObjCBlockImpl> Function(
+    ffi.Int64,
+    ffi.Pointer<objc.DOBJC_Context>,
+  )
+>(isLeaf: true)
+external ffi.Pointer<objc.ObjCBlockImpl> _x86rn5_wrapListenerBlock_v5hmet(
+  int port,
+  ffi.Pointer<objc.DOBJC_Context> context,
+);
+
+@ffi.Native<
+  ffi.Pointer<objc.ObjCBlockImpl> Function(
+    ffi.Int64,
+    ffi.Pointer<objc.DOBJC_Context>,
+  )
+>(isLeaf: true)
+external ffi.Pointer<objc.ObjCBlockImpl> _x86rn5_wrapListenerBlock_xtuoz7(
   int port,
   ffi.Pointer<objc.DOBJC_Context> context,
 );
@@ -147,6 +333,35 @@ extension type GLMapCoreNative._(objc.ObjCObject object$)
           _class_GLMapCoreNative,
         );
 
+  /// Activates the SDK with the resources bundled with its Swift package; a repeated call with the same key does nothing.
+  static bool activateWithApiKey(objc.NSString apiKey) {
+    final _$$ref = apiKey.ref;
+    return _objc_msgSend_19nvye5(
+      _class_GLMapCoreNative,
+      _sel_activateWithApiKey_,
+      _$$ref.pointer,
+    );
+  }
+
+  /// Adds a data set file; nil on success.
+  static objc.NSError? addDataSet(
+    GLMapInfoDataSet dataSet, {
+    required objc.NSString path,
+    required GLMapBBox bbox,
+  }) {
+    final _$$ref = path.ref;
+    final $ret = _objc_msgSend_1ou4qe7(
+      _class_GLMapCoreNative,
+      _sel_addDataSet_path_bbox_,
+      dataSet.value,
+      _$$ref.pointer,
+      bbox,
+    );
+    return $ret.address == 0
+        ? null
+        : objc.NSError.fromPointer($ret, retain: true, release: true);
+  }
+
   /// alloc
   static GLMapCoreNative alloc() {
     final $ret = _objc_msgSend_151sglz(_class_GLMapCoreNative, _sel_alloc);
@@ -161,6 +376,33 @@ extension type GLMapCoreNative._(objc.ObjCObject object$)
       zone,
     );
     return GLMapCoreNative.fromPointer($ret, retain: false, release: true);
+  }
+
+  /// Caches tiles, reporting each one, until the returned request is passed to cancelTiles:.
+  static objc.ObjCObject cacheTiles(
+    objc.NSArray tiles, {
+    required objc.ObjCBlock<ffi.Void Function(ffi.Uint64, objc.NSError?)>
+    progress,
+  }) {
+    final _$$ref = tiles.ref;
+    final _$$ref$1 = progress.ref;
+    final $ret = _objc_msgSend_r0bo0s(
+      _class_GLMapCoreNative,
+      _sel_cacheTiles_progress_,
+      _$$ref.pointer,
+      _$$ref$1.pointer,
+    );
+    return objc.ObjCObject($ret, retain: true, release: true);
+  }
+
+  /// cancelTiles:
+  static void cancelTiles(objc.ObjCObject request) {
+    final _$$ref = request.ref;
+    _objc_msgSend_xtuoz7(
+      _class_GLMapCoreNative,
+      _sel_cancelTiles_,
+      _$$ref.pointer,
+    );
   }
 
   /// Directory of the SDK's bundled default style.
@@ -235,10 +477,32 @@ extension type GLMapCoreNative._(objc.ObjCObject object$)
         : UIImage.fromPointer($ret, retain: true, release: true);
   }
 
+  /// Whether the SDK has a shared manager; using it before activation raises an exception.
+  static bool isActivated() {
+    return _objc_msgSend_91o635(_class_GLMapCoreNative, _sel_isActivated);
+  }
+
   /// new
   static GLMapCoreNative new$() {
     final $ret = _objc_msgSend_151sglz(_class_GLMapCoreNative, _sel_new);
     return GLMapCoreNative.fromPointer($ret, retain: false, release: true);
+  }
+
+  /// Forwards map state and download task notifications until the returned observer is passed to removeObserver:.
+  static objc.ObjCObject observeStates(
+    objc.ObjCBlock<ffi.Void Function(GLMapInfo)> states, {
+    required objc.ObjCBlock<ffi.Void Function(ffi.Long, GLMapDownloadTask)>
+    tasks,
+  }) {
+    final _$$ref = states.ref;
+    final _$$ref$1 = tasks.ref;
+    final $ret = _objc_msgSend_18csgkh(
+      _class_GLMapCoreNative,
+      _sel_observeStates_tasks_,
+      _$$ref.pointer,
+      _$$ref$1.pointer,
+    );
+    return objc.ObjCObject($ret, retain: true, release: true);
   }
 
   /// Bundle path of a Flutter asset file or directory.
@@ -267,6 +531,30 @@ extension type GLMapCoreNative._(objc.ObjCObject object$)
         : objc.NSData.fromPointer($ret, retain: true, release: true);
   }
 
+  /// removeObserver:
+  static void removeObserver(objc.ObjCObject observer) {
+    final _$$ref = observer.ref;
+    _objc_msgSend_xtuoz7(
+      _class_GLMapCoreNative,
+      _sel_removeObserver_,
+      _$$ref.pointer,
+    );
+  }
+
+  /// requestElevationAtPoint:completion:
+  static void requestElevationAtPoint(
+    GLMapGeoPoint point, {
+    required objc.ObjCBlock<ffi.Void Function(ffi.Float)> completion,
+  }) {
+    final _$$ref = completion.ref;
+    _objc_msgSend_jc9r4j(
+      _class_GLMapCoreNative,
+      _sel_requestElevationAtPoint_completion_,
+      point,
+      _$$ref.pointer,
+    );
+  }
+
   /// Returns a new instance of GLMapCoreNative constructed with the default `new` method.
   GLMapCoreNative() : this.as(new$().object$);
 }
@@ -288,6 +576,103 @@ extension GLMapCoreNative$Methods on GLMapCoreNative {
   }
 }
 
+/// `GLMapDownloadTask` is a class that downloads offline maps. It allows canceling the map download and checking for download errors.
+/// @see `[GLMapManager downloadMap:withCompletionBlock:]`
+extension type GLMapDownloadTask._(objc.ObjCObject object$)
+    implements objc.ObjCObject, objc.NSObject {
+  /// Constructs a [GLMapDownloadTask] that points to the same underlying object as [other].
+  GLMapDownloadTask.as(objc.ObjCObject other) : object$ = other {
+    assert(isA(object$));
+  }
+
+  /// Constructs a [GLMapDownloadTask] that wraps the given raw object pointer.
+  GLMapDownloadTask.fromPointer(
+    ffi.Pointer<objc.ObjCObjectImpl> other, {
+    bool retain = false,
+    bool release = false,
+  }) : object$ = objc.ObjCObject(other, retain: retain, release: release) {
+    assert(isA(object$));
+  }
+
+  /// Returns whether [obj] is an instance of [GLMapDownloadTask].
+  static bool isA(objc.ObjCObject? obj) => obj == null
+      ? false
+      : _objc_msgSend_19nvye5(
+          obj.ref.pointer,
+          _sel_isKindOfClass_,
+          _class_GLMapDownloadTask,
+        );
+}
+
+extension GLMapDownloadTask$Methods on GLMapDownloadTask {
+  /// Cancels the downloading task at any time.
+  void cancel() {
+    final _$$ref = object$.ref;
+    _objc_msgSend_1pl9qdv(_$$ref.pointer, _sel_cancel);
+  }
+
+  /// The data set being downloaded.
+  GLMapInfoDataSet get dataSet {
+    final _$$ref = object$.ref;
+    final $ret = _objc_msgSend_1om7vr4(_$$ref.pointer, _sel_dataSet);
+    return GLMapInfoDataSet.fromValue($ret);
+  }
+
+  /// The number of bytes downloaded by the task.
+  int get downloaded {
+    final _$$ref = object$.ref;
+    return _objc_msgSend_usggvf(_$$ref.pointer, _sel_downloaded);
+  }
+
+  /// `error` is nil if no error occurs. Otherwise, error contains information from the component that failed. Error domain could be 'CURL', 'HTTP', 'XZ', or
+  /// 'GLMap'. For more information, check `GLMapError`.
+  /// @see `GLMapError`
+  objc.NSError? get error {
+    final _$$ref = object$.ref;
+    final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_error);
+    return $ret.address == 0
+        ? null
+        : objc.NSError.fromPointer($ret, retain: true, release: true);
+  }
+
+  /// `isCancelled` is set to `YES` when the task is canceled.
+  bool get isCancelled {
+    final _$$ref = object$.ref;
+    return _objc_msgSend_91o635(_$$ref.pointer, _sel_isCancelled);
+  }
+
+  /// `GLMapInfo` for the map being downloaded.
+  GLMapInfo get map {
+    final _$$ref = object$.ref;
+    final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_map);
+    return GLMapInfo.fromPointer($ret, retain: true, release: true);
+  }
+
+  /// Server identifier used for the download (if available).
+  objc.NSString? get serverID {
+    final _$$ref = object$.ref;
+    final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_serverID);
+    return $ret.address == 0
+        ? null
+        : objc.NSString.fromPointer($ret, retain: true, release: true);
+  }
+
+  /// The speed of the transfer. NAN if the transfer is not started.
+  /// Units: bytes per second.
+  double get speed {
+    final _$$ref = object$.ref;
+    return objc.useMsgSendVariants
+        ? _objc_msgSend_1ukqyt8Fpret(_$$ref.pointer, _sel_speed)
+        : _objc_msgSend_1ukqyt8(_$$ref.pointer, _sel_speed);
+  }
+
+  /// The total number of bytes to be downloaded by the task.
+  int get total {
+    final _$$ref = object$.ref;
+    return _objc_msgSend_usggvf(_$$ref.pointer, _sel_total);
+  }
+}
+
 /// Geo point with latitude and longitude
 final class GLMapGeoPoint extends ffi.Struct {
   /// Latitude
@@ -305,6 +690,270 @@ final class GLMapGeoPoint extends ffi.Struct {
   }) => $allocator<GLMapGeoPoint>()
     ..ref.lat = lat
     ..ref.lon = lon;
+}
+
+/// `GLMapInfo` is a class with general information about all resources of a vector map and the states of those resources. It works with map data, navigation
+/// data, contour lines, and hillshades. It is returned by `-[GLMapManager cachedMapList]`.
+extension type GLMapInfo._(objc.ObjCObject object$)
+    implements objc.ObjCObject, objc.NSObject {
+  /// Constructs a [GLMapInfo] that points to the same underlying object as [other].
+  GLMapInfo.as(objc.ObjCObject other) : object$ = other {
+    assert(isA(object$));
+  }
+
+  /// Constructs a [GLMapInfo] that wraps the given raw object pointer.
+  GLMapInfo.fromPointer(
+    ffi.Pointer<objc.ObjCObjectImpl> other, {
+    bool retain = false,
+    bool release = false,
+  }) : object$ = objc.ObjCObject(other, retain: retain, release: release) {
+    assert(isA(object$));
+  }
+
+  /// Returns whether [obj] is an instance of [GLMapInfo].
+  static bool isA(objc.ObjCObject? obj) => obj == null
+      ? false
+      : _objc_msgSend_19nvye5(
+          obj.ref.pointer,
+          _sel_isKindOfClass_,
+          _class_GLMapInfo,
+        );
+}
+
+extension GLMapInfo$Methods on GLMapInfo {
+  /// Checks the state of all data sets and returns a mask of those data sets that are in a given state.
+  /// @param state The state to check for.
+  /// @return A mask representing the data sets that are in the given state.
+  int dataSetsWithState(GLMapInfoState state) {
+    final _$$ref = object$.ref;
+    return _objc_msgSend_q2hcao(
+      _$$ref.pointer,
+      _sel_dataSetsWithState_,
+      state.value,
+    );
+  }
+
+  /// Calculates the distance from a given point to the nearest border of the map.
+  /// @param location A GLMapPoint representing the point on the map to measure distance from.
+  /// @return A double representing the distance to the nearest map border measured in internal units. If the point is inside the map border, it returns 0.
+  double distanceFromBorder(GLMapPoint location) {
+    final _$$ref = object$.ref;
+    return objc.useMsgSendVariants
+        ? _objc_msgSend_hxekisFpret(
+            _$$ref.pointer,
+            _sel_distanceFromBorder_,
+            location,
+          )
+        : _objc_msgSend_hxekis(
+            _$$ref.pointer,
+            _sel_distanceFromBorder_,
+            location,
+          );
+  }
+
+  /// Generates the borders of the map as a multi-polygon.
+  /// @return A vector object with polygons.
+  GLMapVectorPolygon? getPolygons() {
+    final _$$ref = object$.ref;
+    final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_getPolygons);
+    return $ret.address == 0
+        ? null
+        : GLMapVectorPolygon.fromPointer($ret, retain: true, release: true);
+  }
+
+  /// Checks the state of all data sets specified by a data set mask and determines if any of them are in a given state.
+  /// @param state The state to check for.
+  /// @param sets A mask representing the data sets to check.
+  /// @return A boolean value indicating whether any of the specified data sets are in the given state.
+  bool hasState(GLMapInfoState state, {required int inDataSets}) {
+    final _$$ref = object$.ref;
+    return _objc_msgSend_ob0vso(
+      _$$ref.pointer,
+      _sel_hasState_inDataSets_,
+      state.value,
+      inDataSets,
+    );
+  }
+
+  /// ISO 3166-1 alpha-2 codes for countries. Could be empty for map regions.
+  objc.NSString? get isoCode {
+    final _$$ref = object$.ref;
+    final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_isoCode);
+    return $ret.address == 0
+        ? null
+        : objc.NSString.fromPointer($ret, retain: true, release: true);
+  }
+
+  /// Retrieves the name of the map according to the provided language priority settings.
+  /// This method iterates through the list of preferred languages in the settings, from highest to lowest priority, until it finds a translated name that is
+  /// available.
+  /// @param settings An instance of GLMapLocaleSettings representing the preferred language order.
+  /// @return A string representing the localized name of the map according to the provided language priority settings or nil if no translated name is available
+  /// in the preferred languages.
+  objc.NSString? localizedName(GLMapLocaleSettings settings) {
+    final _$$ref = object$.ref;
+    final _$$ref$1 = settings.ref;
+    final $ret = _objc_msgSend_1sotr3r(
+      _$$ref.pointer,
+      _sel_localizedName_,
+      _$$ref$1.pointer,
+    );
+    return $ret.address == 0
+        ? null
+        : objc.NSString.fromPointer($ret, retain: true, release: true);
+  }
+
+  /// Geographical point indicating the center of the map.
+  GLMapGeoPoint get location {
+    final _$$ref = object$.ref;
+    return _objc_msgSend_gfrfhi(_$$ref.pointer, _sel_location);
+  }
+
+  /// Unique ID of the offline map.
+  int get mapID {
+    final _$$ref = object$.ref;
+    return _objc_msgSend_pysgoz(_$$ref.pointer, _sel_mapID);
+  }
+
+  /// Parent of the sub-region map or nil if the map is not a sub-region.
+  GLMapInfo? get parent {
+    final _$$ref = object$.ref;
+    final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_parent);
+    return $ret.address == 0
+        ? null
+        : GLMapInfo.fromPointer($ret, retain: true, release: true);
+  }
+
+  /// Calculates the total size of the downloaded and decompressed data sets specified by a data set mask.
+  /// @param dataSets A mask representing the data sets for which to calculate the total size.
+  /// @return The total size, in bytes, of the specified data sets on the disk.
+  int sizeOnDiskForDataSets(int dataSets) {
+    final _$$ref = object$.ref;
+    return _objc_msgSend_r2s25z(
+      _$$ref.pointer,
+      _sel_sizeOnDiskForDataSets_,
+      dataSets,
+    );
+  }
+
+  /// Calculates the total size of the specified map data sets on the server. The data sets are stored in a compressed format on the server.
+  /// @param dataSets A mask representing the data sets for which to calculate the total size on the server.
+  /// @return The total size, in bytes, of the specified data sets on the server.
+  int sizeOnServerForDataSets(int dataSets) {
+    final _$$ref = object$.ref;
+    return _objc_msgSend_r2s25z(
+      _$$ref.pointer,
+      _sel_sizeOnServerForDataSets_,
+      dataSets,
+    );
+  }
+
+  /// Fetches the current state of a specified map data set.
+  /// @param dataSet The data set for which to retrieve the state.
+  /// @return The current state of the specified data set.
+  GLMapInfoState stateForDataSet(GLMapInfoDataSet dataSet) {
+    final _$$ref = object$.ref;
+    final $ret = _objc_msgSend_i4va58(
+      _$$ref.pointer,
+      _sel_stateForDataSet_,
+      dataSet.value,
+    );
+    return GLMapInfoState.fromValue($ret);
+  }
+
+  /// Array containing sub-regions of the current offline map. Usually used for large maps (size > 300 MB).
+  objc.NSArray get subMaps {
+    final _$$ref = object$.ref;
+    final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_subMaps);
+    return objc.NSArray.fromPointer($ret, retain: true, release: true);
+  }
+
+  /// Calculates the total size of temporary files associated with the data sets specified by a data set mask.
+  /// @param dataSets A mask representing the data sets for which to calculate the total size of temporary files.
+  /// @return The total size, in bytes, of the temporary files associated with the specified data sets.
+  int tempSizeOnDiskForDataSets(int dataSets) {
+    final _$$ref = object$.ref;
+    return _objc_msgSend_r2s25z(
+      _$$ref.pointer,
+      _sel_tempSizeOnDiskForDataSets_,
+      dataSets,
+    );
+  }
+}
+
+/// Data sets of vector map.
+enum GLMapInfoDataSet {
+  /// Data set with offline map data.
+  GLMapInfoDataSet_Map(0),
+
+  /// Data set with navigation data required for offline navigation feature.
+  GLMapInfoDataSet_Navigation(1),
+
+  /// Data set with elevation data
+  GLMapInfoDataSet_Elevation(2),
+
+  /// Number of data sets.
+  GLMapInfoDataSet_Count(3);
+
+  final int value;
+  const GLMapInfoDataSet(this.value);
+
+  static GLMapInfoDataSet fromValue(int value) => switch (value) {
+    0 => GLMapInfoDataSet_Map,
+    1 => GLMapInfoDataSet_Navigation,
+    2 => GLMapInfoDataSet_Elevation,
+    3 => GLMapInfoDataSet_Count,
+    _ => throw ArgumentError('Unknown value for GLMapInfoDataSet: $value'),
+  };
+}
+
+/// Data set mask. Used to perform action on multiple data sets at once.
+sealed class GLMapInfoDataSetMask {
+  /// Mask with offline map data.
+  static const GLMapInfoDataSetMask_Map = 1;
+
+  /// Mask with offline navigation data.
+  static const GLMapInfoDataSetMask_Navigation = 2;
+
+  /// Mask with offline elevation data
+  static const GLMapInfoDataSetMask_Elevation = 4;
+
+  /// Mask for all data sets.
+  static const GLMapInfoDataSetMask_All = 7;
+}
+
+/// State of the vector map. `GLMapInfo` tracks state of the vector map.
+enum GLMapInfoState {
+  /// Map is deleted and there is no way to download it again because it was removed from map list.
+  GLMapInfoState_Removed(0),
+
+  /// Map is not downloaded, but available to download.
+  GLMapInfoState_NotDownloaded(1),
+
+  /// Map is downloaded successfully.
+  GLMapInfoState_Downloaded(2),
+
+  /// New version of map is available to download.
+  GLMapInfoState_NeedUpdate(3),
+
+  /// User cancelled map downloading.
+  GLMapInfoState_NeedResume(4),
+
+  /// Map downloading is in progress.
+  GLMapInfoState_InProgress(5);
+
+  final int value;
+  const GLMapInfoState(this.value);
+
+  static GLMapInfoState fromValue(int value) => switch (value) {
+    0 => GLMapInfoState_Removed,
+    1 => GLMapInfoState_NotDownloaded,
+    2 => GLMapInfoState_Downloaded,
+    3 => GLMapInfoState_NeedUpdate,
+    4 => GLMapInfoState_NeedResume,
+    5 => GLMapInfoState_InProgress,
+    _ => throw ArgumentError('Unknown value for GLMapInfoState: $value'),
+  };
 }
 
 /// `GLMapLocaleSettings` is used to set the language order for all `GLMapView` objects.
@@ -528,6 +1177,195 @@ extension type GLMapManager._(objc.ObjCObject object$)
 }
 
 extension GLMapManager$Methods on GLMapManager {
+  /// @return Returns an array of `GLMapInfo` objects downloaded earlier and cached by `GLMapManager`.
+  objc.NSArray? cachedMapList() {
+    final _$$ref = object$.ref;
+    final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_cachedMapList);
+    return $ret.address == 0
+        ? null
+        : objc.NSArray.fromPointer($ret, retain: true, release: true);
+  }
+
+  /// @return Returns a dictionary of all `GLMapInfo` objects (including submaps) downloaded earlier and cached by `GLMapManager`.
+  objc.NSDictionary? cachedMaps() {
+    final _$$ref = object$.ref;
+    final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_cachedMaps);
+    return $ret.address == 0
+        ? null
+        : objc.NSDictionary.fromPointer($ret, retain: true, release: true);
+  }
+
+  /// Cancels all downloads.
+  void cancelAllDownloads() {
+    final _$$ref = object$.ref;
+    _objc_msgSend_1pl9qdv(_$$ref.pointer, _sel_cancelAllDownloads);
+  }
+
+  /// Cancels the download by its task id.
+  /// @param taskID ID of the task to cancel.
+  void cancelDownload(int taskID) {
+    final _$$ref = object$.ref;
+    _objc_msgSend_17gvxvj(_$$ref.pointer, _sel_cancelDownload_, taskID);
+  }
+
+  /// Deletes downloaded map data sets.
+  /// @param dataSets Data sets to delete.
+  /// @param map Map object.
+  void deleteDataSets(int dataSets, {required GLMapInfo forMap}) {
+    final _$$ref = object$.ref;
+    final _$$ref$1 = forMap.ref;
+    _objc_msgSend_1h1mlc8(
+      _$$ref.pointer,
+      _sel_deleteDataSets_forMap_,
+      dataSets,
+      _$$ref$1.pointer,
+    );
+  }
+
+  /// Downloads custom data set.
+  /// @param dataSet Data set to download.
+  /// @param path Full path to the file where to download the data set.
+  /// @param bbox BBox of data to download.
+  /// @param progress Progress callback.
+  /// @param completion Completion callback.
+  /// @return TaskID that can be used to cancel the download.
+  int downloadDataSet(
+    GLMapInfoDataSet dataSet, {
+    required objc.NSString path,
+    required GLMapBBox bbox,
+    required objc.ObjCBlock<
+      ffi.Void Function(ffi.UnsignedLong, ffi.UnsignedLong, ffi.Double)
+    >
+    progress,
+    required objc.ObjCBlock<ffi.Void Function(objc.NSError?)> completion,
+  }) {
+    final _$$ref = object$.ref;
+    final _$$ref$1 = path.ref;
+    final _$$ref$2 = progress.ref;
+    final _$$ref$3 = completion.ref;
+    return _objc_msgSend_1s3y38z(
+      _$$ref.pointer,
+      _sel_downloadDataSet_path_bbox_progress_completion_,
+      dataSet.value,
+      _$$ref$1.pointer,
+      bbox,
+      _$$ref$2.pointer,
+      _$$ref$3.pointer,
+    );
+  }
+
+  /// Starts the download task.
+  /// It's up to you to save the download task or not. The active map download task can be retrieved later from -downloadTaskForMap:.
+  /// @param dataSets Data sets to download.
+  /// @param map Map object.
+  /// @param completionBlock Completion block.
+  /// @return A new download task object.
+  objc.NSArray downloadDataSets(
+    int dataSets, {
+    required GLMapInfo forMap,
+    objc.ObjCBlock<ffi.Void Function(GLMapDownloadTask)>? withCompletionBlock,
+  }) {
+    final _$$ref = object$.ref;
+    final _$$ref$1 = forMap.ref;
+    final _$$ref$2 = withCompletionBlock?.ref;
+    final $ret = _objc_msgSend_1pn15d3(
+      _$$ref.pointer,
+      _sel_downloadDataSets_forMap_withCompletionBlock_,
+      dataSets,
+      _$$ref$1.pointer,
+      _$$ref$2?.pointer ?? ffi.nullptr,
+    );
+    return objc.NSArray.fromPointer($ret, retain: true, release: true);
+  }
+
+  /// Used to check if there is a download task for a given map and data set.
+  /// @param map A map info object.
+  /// @param dataSets Data set to check.
+  /// @return Returns an array of `GLMapDownloadTask` previously created for a map.
+  objc.NSArray? downloadTasksForMap(GLMapInfo map, {required int dataSets}) {
+    final _$$ref = object$.ref;
+    final _$$ref$1 = map.ref;
+    final $ret = _objc_msgSend_1063vvc(
+      _$$ref.pointer,
+      _sel_downloadTasksForMap_dataSets_,
+      _$$ref$1.pointer,
+      dataSets,
+    );
+    return $ret.address == 0
+        ? null
+        : objc.NSArray.fromPointer($ret, retain: true, release: true);
+  }
+
+  /// Drops the online elevation data cache.
+  void dropElevationCache() {
+    final _$$ref = object$.ref;
+    _objc_msgSend_1pl9qdv(_$$ref.pointer, _sel_dropElevationCache);
+  }
+
+  /// Drops the online vector tile cache.
+  void dropVectorTileCache() {
+    final _$$ref = object$.ref;
+    _objc_msgSend_1pl9qdv(_$$ref.pointer, _sel_dropVectorTileCache);
+  }
+
+  /// Returns the elevation at a given point.
+  /// @param point Location of elevation data.
+  /// @return Elevation at the point in meters or NAN if no downloaded data for this point.
+  double elevationAtPoint(GLMapGeoPoint point) {
+    final _$$ref = object$.ref;
+    return objc.useMsgSendVariants
+        ? _objc_msgSend_1uwv162Fpret(
+            _$$ref.pointer,
+            _sel_elevationAtPoint_,
+            point,
+          )
+        : _objc_msgSend_1uwv162(_$$ref.pointer, _sel_elevationAtPoint_, point);
+  }
+
+  /// Returns the size of the online elevation data cache in bytes.
+  int get elevationCacheSize {
+    final _$$ref = object$.ref;
+    return _objc_msgSend_9qbz9w(_$$ref.pointer, _sel_elevationCacheSize);
+  }
+
+  /// Returns the map at a given point.
+  /// @param point Some point in the internal format.
+  /// @return `GLMapInfo` of the map.
+  objc.NSArray? mapsAtPoint(GLMapPoint point) {
+    final _$$ref = object$.ref;
+    final $ret = _objc_msgSend_ss9zer(_$$ref.pointer, _sel_mapsAtPoint_, point);
+    return $ret.address == 0
+        ? null
+        : objc.NSArray.fromPointer($ret, retain: true, release: true);
+  }
+
+  /// Returns not cached vector tiles that bbox contains or intersects.
+  /// @param bbox BBox of the area.
+  /// @return Array of tile hashes (`NSNumber` / `uint64_t`) that are not cached.
+  objc.NSArray notCachedVectorTilesAtBBox(GLMapBBox bbox) {
+    final _$$ref = object$.ref;
+    final $ret = _objc_msgSend_1urq0vq(
+      _$$ref.pointer,
+      _sel_notCachedVectorTilesAtBBox_,
+      bbox,
+    );
+    return objc.NSArray.fromPointer($ret, retain: true, release: true);
+  }
+
+  /// Removes a custom data set from the map manager. When removed, it is safe to delete the data file.
+  /// @param dataSet Data set to remove.
+  /// @param path Path to the data.
+  void removeDataSet(GLMapInfoDataSet dataSet, {required objc.NSString path}) {
+    final _$$ref = object$.ref;
+    final _$$ref$1 = path.ref;
+    _objc_msgSend_1u4qn20(
+      _$$ref.pointer,
+      _sel_removeDataSet_path_,
+      dataSet.value,
+      _$$ref$1.pointer,
+    );
+  }
+
   /// Allows downloading map tiles one by one.
   /// By default, `tileDownloadingAllowed` is set to NO. GLMapView checks the tile in the world offline map first, then in the embedded and downloaded offline
   /// maps, then in the downloaded earlier tiles, and finally, if tile downloading is allowed, it tries to download the map tile.
@@ -540,12 +1378,82 @@ extension GLMapManager$Methods on GLMapManager {
     );
   }
 
+  /// Cached tiles will be refreshed if they remain in the cache beyond the specified time interval. This interval is measured in seconds.
+  /// By default, `tileRefreshTimeInterval` is set to 2,592,000 seconds (30 days). If `tileRefreshTimeInterval` is less than 0, no tile refreshing will be
+  /// triggered. Note: Tiles will continue to operate offline even after the refresh interval has passed, although the framework will attempt to download them
+  /// again.
+  set tileRefreshTimeInterval(int value) {
+    final _$$ref = object$.ref;
+    _objc_msgSend_17gvxvj(
+      _$$ref.pointer,
+      _sel_setTileRefreshTimeInterval_,
+      value,
+    );
+  }
+
+  /// Sorts maps by distance from the border.
+  /// @param maps Maps to sort.
+  /// @param point Point to measure the distance.
+  void sortMaps(objc.NSMutableArray maps, {required GLMapPoint fromPoint}) {
+    final _$$ref = object$.ref;
+    final _$$ref$1 = maps.ref;
+    _objc_msgSend_1jiwaxd(
+      _$$ref.pointer,
+      _sel_sortMaps_fromPoint_,
+      _$$ref$1.pointer,
+      fromPoint,
+    );
+  }
+
   /// Allows downloading map tiles one by one.
   /// By default, `tileDownloadingAllowed` is set to NO. GLMapView checks the tile in the world offline map first, then in the embedded and downloaded offline
   /// maps, then in the downloaded earlier tiles, and finally, if tile downloading is allowed, it tries to download the map tile.
   bool get tileDownloadingAllowed {
     final _$$ref = object$.ref;
     return _objc_msgSend_91o635(_$$ref.pointer, _sel_tileDownloadingAllowed);
+  }
+
+  /// Cached tiles will be refreshed if they remain in the cache beyond the specified time interval. This interval is measured in seconds.
+  /// By default, `tileRefreshTimeInterval` is set to 2,592,000 seconds (30 days). If `tileRefreshTimeInterval` is less than 0, no tile refreshing will be
+  /// triggered. Note: Tiles will continue to operate offline even after the refresh interval has passed, although the framework will attempt to download them
+  /// again.
+  int get tileRefreshTimeInterval {
+    final _$$ref = object$.ref;
+    return _objc_msgSend_pysgoz(_$$ref.pointer, _sel_tileRefreshTimeInterval);
+  }
+
+  /// Updates the map list.
+  /// @param block A block called when the map list is downloaded.
+  void updateMapListWithCompletionBlock(
+    objc.ObjCBlock<ffi.Void Function(objc.NSArray?, ffi.Bool, objc.NSError?)>?
+    block,
+  ) {
+    final _$$ref = object$.ref;
+    final _$$ref$1 = block?.ref;
+    _objc_msgSend_f167m6(
+      _$$ref.pointer,
+      _sel_updateMapListWithCompletionBlock_,
+      _$$ref$1?.pointer ?? ffi.nullptr,
+    );
+  }
+
+  /// Returns the size of the online vector tile cache in bytes.
+  int get vectorTileCacheSize {
+    final _$$ref = object$.ref;
+    return _objc_msgSend_9qbz9w(_$$ref.pointer, _sel_vectorTileCacheSize);
+  }
+
+  /// Returns vector tiles that the bbox contains or intersects.
+  /// @param bbox BBox of the area.
+  /// @return Array of tile hashes (`NSNumber` / `uint64_t`) contained in or intersecting the bbox.
+  objc.NSArray vectorTilesAtBBox(GLMapBBox bbox) {
+    final _$$ref = object$.ref;
+    final $ret = _objc_msgSend_1urq0vq(
+      _$$ref.pointer,
+      _sel_vectorTilesAtBBox_,
+      bbox,
+    );
+    return objc.NSArray.fromPointer($ret, retain: true, release: true);
   }
 }
 
@@ -3761,6 +4669,951 @@ extension ObjCBlock_bool_NSUInteger_GLTrackPoint$CallExtension
   }
 }
 
+/// Construction methods for `objc.ObjCBlock<ffi.Void Function(GLMapDownloadTask)>`.
+abstract final class ObjCBlock_ffiVoid_GLMapDownloadTask {
+  /// Returns a block that wraps the given raw block pointer.
+  static objc.ObjCBlock<ffi.Void Function(GLMapDownloadTask)> fromPointer(
+    ffi.Pointer<objc.ObjCBlockImpl> pointer, {
+    bool retain = false,
+    bool release = false,
+  }) => objc.ObjCBlock<ffi.Void Function(GLMapDownloadTask)>(
+    pointer,
+    retain: retain,
+    release: release,
+  );
+
+  /// Creates a block from a C function pointer.
+  ///
+  /// This block must be invoked by native code running on the same thread as
+  /// the isolate that registered it. Invoking the block on the wrong thread
+  /// will result in a crash.
+  static objc.ObjCBlock<ffi.Void Function(GLMapDownloadTask)>
+  fromFunctionPointer(
+    ffi.Pointer<
+      ffi.NativeFunction<
+        ffi.Void Function(ffi.Pointer<objc.ObjCObjectImpl> arg0)
+      >
+    >
+    ptr,
+  ) => objc.ObjCBlock<ffi.Void Function(GLMapDownloadTask)>(
+    objc.newPointerBlock(_fnPtrCallable, ptr.cast()),
+    retain: false,
+    release: true,
+  );
+
+  /// Creates a block from a Dart function.
+  ///
+  /// This block must be invoked by native code running on the same thread as
+  /// the isolate that registered it. Invoking the block on the wrong thread
+  /// will result in a crash.
+  ///
+  /// If `keepIsolateAlive` is true, this block will keep this isolate alive
+  /// until it is garbage collected by both Dart and ObjC.
+  static objc.ObjCBlock<ffi.Void Function(GLMapDownloadTask)> fromFunction(
+    void Function(GLMapDownloadTask) fn, {
+    bool keepIsolateAlive = true,
+  }) => objc.ObjCBlock<ffi.Void Function(GLMapDownloadTask)>(
+    objc.newClosureBlock(_closureCallable, (
+      ffi.Pointer<objc.ObjCObjectImpl> arg0,
+    ) {
+      return fn(
+        GLMapDownloadTask.fromPointer(arg0, retain: true, release: true),
+      );
+    }, keepIsolateAlive),
+    retain: false,
+    release: true,
+  );
+
+  /// Creates a listener block from a Dart function.
+  ///
+  /// This block can be invoked from any thread, but only supports void
+  /// functions, and is not run synchronously. Async functions (ie returning
+  /// Future<void>) are not supported.
+  ///
+  /// If `keepIsolateAlive` is true, this block will keep this isolate alive
+  /// until it is garbage collected by both Dart and ObjC.
+  static objc.ObjCBlock<ffi.Void Function(GLMapDownloadTask)> listener(
+    void Function(GLMapDownloadTask) fn, {
+    bool keepIsolateAlive = true,
+  }) {
+    return objc.ObjCBlock<ffi.Void Function(GLMapDownloadTask)>(
+      objc.newBlockPort(_x86rn5_wrapListenerBlock_xtuoz7, (
+        ffi.Pointer<objc.ObjCObjectImpl> rawArgs,
+      ) {
+        final args = _BlockArgs_toks0m.fromPointer(
+          rawArgs,
+          retain: false,
+          release: false,
+        );
+
+        fn(args.arg0);
+      }, keepIsolateAlive),
+      retain: false,
+      release: true,
+    );
+  }
+
+  /// Creates a blocking block from a Dart function.
+  ///
+  /// This callback can be invoked from any native thread, and will block the
+  /// caller until the callback is handled by the Dart isolate that created
+  /// the block. Async functions (ie returning Future<void>) are not supported.
+  ///
+  /// If `keepIsolateAlive` is true, this block will keep this isolate alive
+  /// until it is garbage collected by both Dart and ObjC. If the owner isolate
+  /// has shut down, and the block is invoked by native code, it may block
+  /// indefinitely, or have other undefined behavior.
+  static objc.ObjCBlock<ffi.Void Function(GLMapDownloadTask)> blocking(
+    void Function(GLMapDownloadTask) fn, {
+    bool keepIsolateAlive = true,
+  }) {
+    return objc.ObjCBlock<ffi.Void Function(GLMapDownloadTask)>(
+      objc.newBlockingBlockPort(_x86rn5_wrapBlockingBlock_xtuoz7, (
+        ffi.Pointer<objc.ObjCObjectImpl> rawArgs,
+      ) {
+        final args = _BlockArgs_toks0m.fromPointer(
+          rawArgs,
+          retain: false,
+          release: false,
+        );
+
+        fn(args.arg0);
+      }, keepIsolateAlive),
+      retain: false,
+      release: true,
+    );
+  }
+
+  static void _fnPtrTrampoline(
+    ffi.Pointer<objc.ObjCBlockImpl> block,
+    ffi.Pointer<objc.ObjCObjectImpl> arg0,
+  ) => block.ref.target
+      .cast<
+        ffi.NativeFunction<
+          ffi.Void Function(ffi.Pointer<objc.ObjCObjectImpl> arg0)
+        >
+      >()
+      .asFunction<void Function(ffi.Pointer<objc.ObjCObjectImpl>)>()(arg0);
+  static ffi.Pointer<ffi.Void> _fnPtrCallable =
+      ffi.Pointer.fromFunction<
+            ffi.Void Function(
+              ffi.Pointer<objc.ObjCBlockImpl>,
+              ffi.Pointer<objc.ObjCObjectImpl>,
+            )
+          >(_fnPtrTrampoline)
+          .cast();
+  static void _closureTrampoline(
+    ffi.Pointer<objc.ObjCBlockImpl> block,
+    ffi.Pointer<objc.ObjCObjectImpl> arg0,
+  ) =>
+      (objc.getBlockClosure(block)
+          as void Function(ffi.Pointer<objc.ObjCObjectImpl>))(arg0);
+  static ffi.Pointer<ffi.Void> _closureCallable =
+      ffi.Pointer.fromFunction<
+            ffi.Void Function(
+              ffi.Pointer<objc.ObjCBlockImpl>,
+              ffi.Pointer<objc.ObjCObjectImpl>,
+            )
+          >(_closureTrampoline)
+          .cast();
+}
+
+/// Call operator for `objc.ObjCBlock<ffi.Void Function(GLMapDownloadTask)>`.
+extension ObjCBlock_ffiVoid_GLMapDownloadTask$CallExtension
+    on objc.ObjCBlock<ffi.Void Function(GLMapDownloadTask)> {
+  void call(GLMapDownloadTask arg0) {
+    final _$$ref = arg0.ref;
+    return ref.pointer.ref.invoke
+        .cast<
+          ffi.NativeFunction<
+            ffi.Void Function(
+              ffi.Pointer<objc.ObjCBlockImpl> block,
+              ffi.Pointer<objc.ObjCObjectImpl> arg0,
+            )
+          >
+        >()
+        .asFunction<
+          void Function(
+            ffi.Pointer<objc.ObjCBlockImpl>,
+            ffi.Pointer<objc.ObjCObjectImpl>,
+          )
+        >()(ref.pointer, _$$ref.pointer);
+  }
+}
+
+/// Construction methods for `objc.ObjCBlock<ffi.Void Function(GLMapInfo)>`.
+abstract final class ObjCBlock_ffiVoid_GLMapInfo {
+  /// Returns a block that wraps the given raw block pointer.
+  static objc.ObjCBlock<ffi.Void Function(GLMapInfo)> fromPointer(
+    ffi.Pointer<objc.ObjCBlockImpl> pointer, {
+    bool retain = false,
+    bool release = false,
+  }) => objc.ObjCBlock<ffi.Void Function(GLMapInfo)>(
+    pointer,
+    retain: retain,
+    release: release,
+  );
+
+  /// Creates a block from a C function pointer.
+  ///
+  /// This block must be invoked by native code running on the same thread as
+  /// the isolate that registered it. Invoking the block on the wrong thread
+  /// will result in a crash.
+  static objc.ObjCBlock<ffi.Void Function(GLMapInfo)> fromFunctionPointer(
+    ffi.Pointer<
+      ffi.NativeFunction<
+        ffi.Void Function(ffi.Pointer<objc.ObjCObjectImpl> arg0)
+      >
+    >
+    ptr,
+  ) => objc.ObjCBlock<ffi.Void Function(GLMapInfo)>(
+    objc.newPointerBlock(_fnPtrCallable, ptr.cast()),
+    retain: false,
+    release: true,
+  );
+
+  /// Creates a block from a Dart function.
+  ///
+  /// This block must be invoked by native code running on the same thread as
+  /// the isolate that registered it. Invoking the block on the wrong thread
+  /// will result in a crash.
+  ///
+  /// If `keepIsolateAlive` is true, this block will keep this isolate alive
+  /// until it is garbage collected by both Dart and ObjC.
+  static objc.ObjCBlock<ffi.Void Function(GLMapInfo)> fromFunction(
+    void Function(GLMapInfo) fn, {
+    bool keepIsolateAlive = true,
+  }) => objc.ObjCBlock<ffi.Void Function(GLMapInfo)>(
+    objc.newClosureBlock(_closureCallable, (
+      ffi.Pointer<objc.ObjCObjectImpl> arg0,
+    ) {
+      return fn(GLMapInfo.fromPointer(arg0, retain: true, release: true));
+    }, keepIsolateAlive),
+    retain: false,
+    release: true,
+  );
+
+  /// Creates a listener block from a Dart function.
+  ///
+  /// This block can be invoked from any thread, but only supports void
+  /// functions, and is not run synchronously. Async functions (ie returning
+  /// Future<void>) are not supported.
+  ///
+  /// If `keepIsolateAlive` is true, this block will keep this isolate alive
+  /// until it is garbage collected by both Dart and ObjC.
+  static objc.ObjCBlock<ffi.Void Function(GLMapInfo)> listener(
+    void Function(GLMapInfo) fn, {
+    bool keepIsolateAlive = true,
+  }) {
+    return objc.ObjCBlock<ffi.Void Function(GLMapInfo)>(
+      objc.newBlockPort(_x86rn5_wrapListenerBlock_xtuoz7, (
+        ffi.Pointer<objc.ObjCObjectImpl> rawArgs,
+      ) {
+        final args = _BlockArgs_ae0dmh.fromPointer(
+          rawArgs,
+          retain: false,
+          release: false,
+        );
+
+        fn(args.arg0);
+      }, keepIsolateAlive),
+      retain: false,
+      release: true,
+    );
+  }
+
+  /// Creates a blocking block from a Dart function.
+  ///
+  /// This callback can be invoked from any native thread, and will block the
+  /// caller until the callback is handled by the Dart isolate that created
+  /// the block. Async functions (ie returning Future<void>) are not supported.
+  ///
+  /// If `keepIsolateAlive` is true, this block will keep this isolate alive
+  /// until it is garbage collected by both Dart and ObjC. If the owner isolate
+  /// has shut down, and the block is invoked by native code, it may block
+  /// indefinitely, or have other undefined behavior.
+  static objc.ObjCBlock<ffi.Void Function(GLMapInfo)> blocking(
+    void Function(GLMapInfo) fn, {
+    bool keepIsolateAlive = true,
+  }) {
+    return objc.ObjCBlock<ffi.Void Function(GLMapInfo)>(
+      objc.newBlockingBlockPort(_x86rn5_wrapBlockingBlock_xtuoz7, (
+        ffi.Pointer<objc.ObjCObjectImpl> rawArgs,
+      ) {
+        final args = _BlockArgs_ae0dmh.fromPointer(
+          rawArgs,
+          retain: false,
+          release: false,
+        );
+
+        fn(args.arg0);
+      }, keepIsolateAlive),
+      retain: false,
+      release: true,
+    );
+  }
+
+  static void _fnPtrTrampoline(
+    ffi.Pointer<objc.ObjCBlockImpl> block,
+    ffi.Pointer<objc.ObjCObjectImpl> arg0,
+  ) => block.ref.target
+      .cast<
+        ffi.NativeFunction<
+          ffi.Void Function(ffi.Pointer<objc.ObjCObjectImpl> arg0)
+        >
+      >()
+      .asFunction<void Function(ffi.Pointer<objc.ObjCObjectImpl>)>()(arg0);
+  static ffi.Pointer<ffi.Void> _fnPtrCallable =
+      ffi.Pointer.fromFunction<
+            ffi.Void Function(
+              ffi.Pointer<objc.ObjCBlockImpl>,
+              ffi.Pointer<objc.ObjCObjectImpl>,
+            )
+          >(_fnPtrTrampoline)
+          .cast();
+  static void _closureTrampoline(
+    ffi.Pointer<objc.ObjCBlockImpl> block,
+    ffi.Pointer<objc.ObjCObjectImpl> arg0,
+  ) =>
+      (objc.getBlockClosure(block)
+          as void Function(ffi.Pointer<objc.ObjCObjectImpl>))(arg0);
+  static ffi.Pointer<ffi.Void> _closureCallable =
+      ffi.Pointer.fromFunction<
+            ffi.Void Function(
+              ffi.Pointer<objc.ObjCBlockImpl>,
+              ffi.Pointer<objc.ObjCObjectImpl>,
+            )
+          >(_closureTrampoline)
+          .cast();
+}
+
+/// Call operator for `objc.ObjCBlock<ffi.Void Function(GLMapInfo)>`.
+extension ObjCBlock_ffiVoid_GLMapInfo$CallExtension
+    on objc.ObjCBlock<ffi.Void Function(GLMapInfo)> {
+  void call(GLMapInfo arg0) {
+    final _$$ref = arg0.ref;
+    return ref.pointer.ref.invoke
+        .cast<
+          ffi.NativeFunction<
+            ffi.Void Function(
+              ffi.Pointer<objc.ObjCBlockImpl> block,
+              ffi.Pointer<objc.ObjCObjectImpl> arg0,
+            )
+          >
+        >()
+        .asFunction<
+          void Function(
+            ffi.Pointer<objc.ObjCBlockImpl>,
+            ffi.Pointer<objc.ObjCObjectImpl>,
+          )
+        >()(ref.pointer, _$$ref.pointer);
+  }
+}
+
+/// Construction methods for `objc.ObjCBlock<ffi.Void Function(objc.NSArray?, ffi.Bool, objc.NSError?)>`.
+abstract final class ObjCBlock_ffiVoid_NSArray_bool_NSError {
+  /// Returns a block that wraps the given raw block pointer.
+  static objc.ObjCBlock<
+    ffi.Void Function(objc.NSArray?, ffi.Bool, objc.NSError?)
+  >
+  fromPointer(
+    ffi.Pointer<objc.ObjCBlockImpl> pointer, {
+    bool retain = false,
+    bool release = false,
+  }) =>
+      objc.ObjCBlock<ffi.Void Function(objc.NSArray?, ffi.Bool, objc.NSError?)>(
+        pointer,
+        retain: retain,
+        release: release,
+      );
+
+  /// Creates a block from a C function pointer.
+  ///
+  /// This block must be invoked by native code running on the same thread as
+  /// the isolate that registered it. Invoking the block on the wrong thread
+  /// will result in a crash.
+  static objc.ObjCBlock<
+    ffi.Void Function(objc.NSArray?, ffi.Bool, objc.NSError?)
+  >
+  fromFunctionPointer(
+    ffi.Pointer<
+      ffi.NativeFunction<
+        ffi.Void Function(
+          ffi.Pointer<objc.ObjCObjectImpl> arg0,
+          ffi.Bool arg1,
+          ffi.Pointer<objc.ObjCObjectImpl> arg2,
+        )
+      >
+    >
+    ptr,
+  ) =>
+      objc.ObjCBlock<ffi.Void Function(objc.NSArray?, ffi.Bool, objc.NSError?)>(
+        objc.newPointerBlock(_fnPtrCallable, ptr.cast()),
+        retain: false,
+        release: true,
+      );
+
+  /// Creates a block from a Dart function.
+  ///
+  /// This block must be invoked by native code running on the same thread as
+  /// the isolate that registered it. Invoking the block on the wrong thread
+  /// will result in a crash.
+  ///
+  /// If `keepIsolateAlive` is true, this block will keep this isolate alive
+  /// until it is garbage collected by both Dart and ObjC.
+  static objc.ObjCBlock<
+    ffi.Void Function(objc.NSArray?, ffi.Bool, objc.NSError?)
+  >
+  fromFunction(
+    void Function(objc.NSArray?, bool, objc.NSError?) fn, {
+    bool keepIsolateAlive = true,
+  }) =>
+      objc.ObjCBlock<ffi.Void Function(objc.NSArray?, ffi.Bool, objc.NSError?)>(
+        objc.newClosureBlock(_closureCallable, (
+          ffi.Pointer<objc.ObjCObjectImpl> arg0,
+          bool arg1,
+          ffi.Pointer<objc.ObjCObjectImpl> arg2,
+        ) {
+          return fn(
+            arg0.address == 0
+                ? null
+                : objc.NSArray.fromPointer(arg0, retain: true, release: true),
+            arg1,
+            arg2.address == 0
+                ? null
+                : objc.NSError.fromPointer(arg2, retain: true, release: true),
+          );
+        }, keepIsolateAlive),
+        retain: false,
+        release: true,
+      );
+
+  /// Creates a listener block from a Dart function.
+  ///
+  /// This block can be invoked from any thread, but only supports void
+  /// functions, and is not run synchronously. Async functions (ie returning
+  /// Future<void>) are not supported.
+  ///
+  /// If `keepIsolateAlive` is true, this block will keep this isolate alive
+  /// until it is garbage collected by both Dart and ObjC.
+  static objc.ObjCBlock<
+    ffi.Void Function(objc.NSArray?, ffi.Bool, objc.NSError?)
+  >
+  listener(
+    void Function(objc.NSArray?, bool, objc.NSError?) fn, {
+    bool keepIsolateAlive = true,
+  }) {
+    return objc.ObjCBlock<
+      ffi.Void Function(objc.NSArray?, ffi.Bool, objc.NSError?)
+    >(
+      objc.newBlockPort(_x86rn5_wrapListenerBlock_rnu2c5, (
+        ffi.Pointer<objc.ObjCObjectImpl> rawArgs,
+      ) {
+        final args = _BlockArgs_1v31anv.fromPointer(
+          rawArgs,
+          retain: false,
+          release: false,
+        );
+
+        fn(args.arg0, args.arg1, args.arg2);
+      }, keepIsolateAlive),
+      retain: false,
+      release: true,
+    );
+  }
+
+  /// Creates a blocking block from a Dart function.
+  ///
+  /// This callback can be invoked from any native thread, and will block the
+  /// caller until the callback is handled by the Dart isolate that created
+  /// the block. Async functions (ie returning Future<void>) are not supported.
+  ///
+  /// If `keepIsolateAlive` is true, this block will keep this isolate alive
+  /// until it is garbage collected by both Dart and ObjC. If the owner isolate
+  /// has shut down, and the block is invoked by native code, it may block
+  /// indefinitely, or have other undefined behavior.
+  static objc.ObjCBlock<
+    ffi.Void Function(objc.NSArray?, ffi.Bool, objc.NSError?)
+  >
+  blocking(
+    void Function(objc.NSArray?, bool, objc.NSError?) fn, {
+    bool keepIsolateAlive = true,
+  }) {
+    return objc.ObjCBlock<
+      ffi.Void Function(objc.NSArray?, ffi.Bool, objc.NSError?)
+    >(
+      objc.newBlockingBlockPort(_x86rn5_wrapBlockingBlock_rnu2c5, (
+        ffi.Pointer<objc.ObjCObjectImpl> rawArgs,
+      ) {
+        final args = _BlockArgs_1v31anv.fromPointer(
+          rawArgs,
+          retain: false,
+          release: false,
+        );
+
+        fn(args.arg0, args.arg1, args.arg2);
+      }, keepIsolateAlive),
+      retain: false,
+      release: true,
+    );
+  }
+
+  static void _fnPtrTrampoline(
+    ffi.Pointer<objc.ObjCBlockImpl> block,
+    ffi.Pointer<objc.ObjCObjectImpl> arg0,
+    bool arg1,
+    ffi.Pointer<objc.ObjCObjectImpl> arg2,
+  ) => block.ref.target
+      .cast<
+        ffi.NativeFunction<
+          ffi.Void Function(
+            ffi.Pointer<objc.ObjCObjectImpl> arg0,
+            ffi.Bool arg1,
+            ffi.Pointer<objc.ObjCObjectImpl> arg2,
+          )
+        >
+      >()
+      .asFunction<
+        void Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          bool,
+          ffi.Pointer<objc.ObjCObjectImpl>,
+        )
+      >()(arg0, arg1, arg2);
+  static ffi.Pointer<ffi.Void> _fnPtrCallable =
+      ffi.Pointer.fromFunction<
+            ffi.Void Function(
+              ffi.Pointer<objc.ObjCBlockImpl>,
+              ffi.Pointer<objc.ObjCObjectImpl>,
+              ffi.Bool,
+              ffi.Pointer<objc.ObjCObjectImpl>,
+            )
+          >(_fnPtrTrampoline)
+          .cast();
+  static void _closureTrampoline(
+    ffi.Pointer<objc.ObjCBlockImpl> block,
+    ffi.Pointer<objc.ObjCObjectImpl> arg0,
+    bool arg1,
+    ffi.Pointer<objc.ObjCObjectImpl> arg2,
+  ) =>
+      (objc.getBlockClosure(block)
+          as void Function(
+            ffi.Pointer<objc.ObjCObjectImpl>,
+            bool,
+            ffi.Pointer<objc.ObjCObjectImpl>,
+          ))(arg0, arg1, arg2);
+  static ffi.Pointer<ffi.Void> _closureCallable =
+      ffi.Pointer.fromFunction<
+            ffi.Void Function(
+              ffi.Pointer<objc.ObjCBlockImpl>,
+              ffi.Pointer<objc.ObjCObjectImpl>,
+              ffi.Bool,
+              ffi.Pointer<objc.ObjCObjectImpl>,
+            )
+          >(_closureTrampoline)
+          .cast();
+}
+
+/// Call operator for `objc.ObjCBlock<ffi.Void Function(objc.NSArray?, ffi.Bool, objc.NSError?)>`.
+extension ObjCBlock_ffiVoid_NSArray_bool_NSError$CallExtension
+    on
+        objc.ObjCBlock<
+          ffi.Void Function(objc.NSArray?, ffi.Bool, objc.NSError?)
+        > {
+  void call(objc.NSArray? arg0, bool arg1, objc.NSError? arg2) {
+    final _$$ref = arg0?.ref;
+    final _$$ref$1 = arg2?.ref;
+    return ref.pointer.ref.invoke
+        .cast<
+          ffi.NativeFunction<
+            ffi.Void Function(
+              ffi.Pointer<objc.ObjCBlockImpl> block,
+              ffi.Pointer<objc.ObjCObjectImpl> arg0,
+              ffi.Bool arg1,
+              ffi.Pointer<objc.ObjCObjectImpl> arg2,
+            )
+          >
+        >()
+        .asFunction<
+          void Function(
+            ffi.Pointer<objc.ObjCBlockImpl>,
+            ffi.Pointer<objc.ObjCObjectImpl>,
+            bool,
+            ffi.Pointer<objc.ObjCObjectImpl>,
+          )
+        >()(
+      ref.pointer,
+      _$$ref?.pointer ?? ffi.nullptr,
+      arg1,
+      _$$ref$1?.pointer ?? ffi.nullptr,
+    );
+  }
+}
+
+/// Construction methods for `objc.ObjCBlock<ffi.Void Function(objc.NSError?)>`.
+abstract final class ObjCBlock_ffiVoid_NSError {
+  /// Returns a block that wraps the given raw block pointer.
+  static objc.ObjCBlock<ffi.Void Function(objc.NSError?)> fromPointer(
+    ffi.Pointer<objc.ObjCBlockImpl> pointer, {
+    bool retain = false,
+    bool release = false,
+  }) => objc.ObjCBlock<ffi.Void Function(objc.NSError?)>(
+    pointer,
+    retain: retain,
+    release: release,
+  );
+
+  /// Creates a block from a C function pointer.
+  ///
+  /// This block must be invoked by native code running on the same thread as
+  /// the isolate that registered it. Invoking the block on the wrong thread
+  /// will result in a crash.
+  static objc.ObjCBlock<ffi.Void Function(objc.NSError?)> fromFunctionPointer(
+    ffi.Pointer<
+      ffi.NativeFunction<
+        ffi.Void Function(ffi.Pointer<objc.ObjCObjectImpl> arg0)
+      >
+    >
+    ptr,
+  ) => objc.ObjCBlock<ffi.Void Function(objc.NSError?)>(
+    objc.newPointerBlock(_fnPtrCallable, ptr.cast()),
+    retain: false,
+    release: true,
+  );
+
+  /// Creates a block from a Dart function.
+  ///
+  /// This block must be invoked by native code running on the same thread as
+  /// the isolate that registered it. Invoking the block on the wrong thread
+  /// will result in a crash.
+  ///
+  /// If `keepIsolateAlive` is true, this block will keep this isolate alive
+  /// until it is garbage collected by both Dart and ObjC.
+  static objc.ObjCBlock<ffi.Void Function(objc.NSError?)> fromFunction(
+    void Function(objc.NSError?) fn, {
+    bool keepIsolateAlive = true,
+  }) => objc.ObjCBlock<ffi.Void Function(objc.NSError?)>(
+    objc.newClosureBlock(_closureCallable, (
+      ffi.Pointer<objc.ObjCObjectImpl> arg0,
+    ) {
+      return fn(
+        arg0.address == 0
+            ? null
+            : objc.NSError.fromPointer(arg0, retain: true, release: true),
+      );
+    }, keepIsolateAlive),
+    retain: false,
+    release: true,
+  );
+
+  /// Creates a listener block from a Dart function.
+  ///
+  /// This block can be invoked from any thread, but only supports void
+  /// functions, and is not run synchronously. Async functions (ie returning
+  /// Future<void>) are not supported.
+  ///
+  /// If `keepIsolateAlive` is true, this block will keep this isolate alive
+  /// until it is garbage collected by both Dart and ObjC.
+  static objc.ObjCBlock<ffi.Void Function(objc.NSError?)> listener(
+    void Function(objc.NSError?) fn, {
+    bool keepIsolateAlive = true,
+  }) {
+    return objc.ObjCBlock<ffi.Void Function(objc.NSError?)>(
+      objc.newBlockPort(_x86rn5_wrapListenerBlock_xtuoz7, (
+        ffi.Pointer<objc.ObjCObjectImpl> rawArgs,
+      ) {
+        final args = _BlockArgs_117e0ww.fromPointer(
+          rawArgs,
+          retain: false,
+          release: false,
+        );
+
+        fn(args.arg0);
+      }, keepIsolateAlive),
+      retain: false,
+      release: true,
+    );
+  }
+
+  /// Creates a blocking block from a Dart function.
+  ///
+  /// This callback can be invoked from any native thread, and will block the
+  /// caller until the callback is handled by the Dart isolate that created
+  /// the block. Async functions (ie returning Future<void>) are not supported.
+  ///
+  /// If `keepIsolateAlive` is true, this block will keep this isolate alive
+  /// until it is garbage collected by both Dart and ObjC. If the owner isolate
+  /// has shut down, and the block is invoked by native code, it may block
+  /// indefinitely, or have other undefined behavior.
+  static objc.ObjCBlock<ffi.Void Function(objc.NSError?)> blocking(
+    void Function(objc.NSError?) fn, {
+    bool keepIsolateAlive = true,
+  }) {
+    return objc.ObjCBlock<ffi.Void Function(objc.NSError?)>(
+      objc.newBlockingBlockPort(_x86rn5_wrapBlockingBlock_xtuoz7, (
+        ffi.Pointer<objc.ObjCObjectImpl> rawArgs,
+      ) {
+        final args = _BlockArgs_117e0ww.fromPointer(
+          rawArgs,
+          retain: false,
+          release: false,
+        );
+
+        fn(args.arg0);
+      }, keepIsolateAlive),
+      retain: false,
+      release: true,
+    );
+  }
+
+  static void _fnPtrTrampoline(
+    ffi.Pointer<objc.ObjCBlockImpl> block,
+    ffi.Pointer<objc.ObjCObjectImpl> arg0,
+  ) => block.ref.target
+      .cast<
+        ffi.NativeFunction<
+          ffi.Void Function(ffi.Pointer<objc.ObjCObjectImpl> arg0)
+        >
+      >()
+      .asFunction<void Function(ffi.Pointer<objc.ObjCObjectImpl>)>()(arg0);
+  static ffi.Pointer<ffi.Void> _fnPtrCallable =
+      ffi.Pointer.fromFunction<
+            ffi.Void Function(
+              ffi.Pointer<objc.ObjCBlockImpl>,
+              ffi.Pointer<objc.ObjCObjectImpl>,
+            )
+          >(_fnPtrTrampoline)
+          .cast();
+  static void _closureTrampoline(
+    ffi.Pointer<objc.ObjCBlockImpl> block,
+    ffi.Pointer<objc.ObjCObjectImpl> arg0,
+  ) =>
+      (objc.getBlockClosure(block)
+          as void Function(ffi.Pointer<objc.ObjCObjectImpl>))(arg0);
+  static ffi.Pointer<ffi.Void> _closureCallable =
+      ffi.Pointer.fromFunction<
+            ffi.Void Function(
+              ffi.Pointer<objc.ObjCBlockImpl>,
+              ffi.Pointer<objc.ObjCObjectImpl>,
+            )
+          >(_closureTrampoline)
+          .cast();
+}
+
+/// Call operator for `objc.ObjCBlock<ffi.Void Function(objc.NSError?)>`.
+extension ObjCBlock_ffiVoid_NSError$CallExtension
+    on objc.ObjCBlock<ffi.Void Function(objc.NSError?)> {
+  void call(objc.NSError? arg0) {
+    final _$$ref = arg0?.ref;
+    return ref.pointer.ref.invoke
+        .cast<
+          ffi.NativeFunction<
+            ffi.Void Function(
+              ffi.Pointer<objc.ObjCBlockImpl> block,
+              ffi.Pointer<objc.ObjCObjectImpl> arg0,
+            )
+          >
+        >()
+        .asFunction<
+          void Function(
+            ffi.Pointer<objc.ObjCBlockImpl>,
+            ffi.Pointer<objc.ObjCObjectImpl>,
+          )
+        >()(ref.pointer, _$$ref?.pointer ?? ffi.nullptr);
+  }
+}
+
+/// Construction methods for `objc.ObjCBlock<ffi.Void Function(ffi.Long, GLMapDownloadTask)>`.
+abstract final class ObjCBlock_ffiVoid_NSInteger_GLMapDownloadTask {
+  /// Returns a block that wraps the given raw block pointer.
+  static objc.ObjCBlock<ffi.Void Function(ffi.Long, GLMapDownloadTask)>
+  fromPointer(
+    ffi.Pointer<objc.ObjCBlockImpl> pointer, {
+    bool retain = false,
+    bool release = false,
+  }) => objc.ObjCBlock<ffi.Void Function(ffi.Long, GLMapDownloadTask)>(
+    pointer,
+    retain: retain,
+    release: release,
+  );
+
+  /// Creates a block from a C function pointer.
+  ///
+  /// This block must be invoked by native code running on the same thread as
+  /// the isolate that registered it. Invoking the block on the wrong thread
+  /// will result in a crash.
+  static objc.ObjCBlock<ffi.Void Function(ffi.Long, GLMapDownloadTask)>
+  fromFunctionPointer(
+    ffi.Pointer<
+      ffi.NativeFunction<
+        ffi.Void Function(ffi.Long arg0, ffi.Pointer<objc.ObjCObjectImpl> arg1)
+      >
+    >
+    ptr,
+  ) => objc.ObjCBlock<ffi.Void Function(ffi.Long, GLMapDownloadTask)>(
+    objc.newPointerBlock(_fnPtrCallable, ptr.cast()),
+    retain: false,
+    release: true,
+  );
+
+  /// Creates a block from a Dart function.
+  ///
+  /// This block must be invoked by native code running on the same thread as
+  /// the isolate that registered it. Invoking the block on the wrong thread
+  /// will result in a crash.
+  ///
+  /// If `keepIsolateAlive` is true, this block will keep this isolate alive
+  /// until it is garbage collected by both Dart and ObjC.
+  static objc.ObjCBlock<ffi.Void Function(ffi.Long, GLMapDownloadTask)>
+  fromFunction(
+    void Function(int, GLMapDownloadTask) fn, {
+    bool keepIsolateAlive = true,
+  }) => objc.ObjCBlock<ffi.Void Function(ffi.Long, GLMapDownloadTask)>(
+    objc.newClosureBlock(_closureCallable, (
+      int arg0,
+      ffi.Pointer<objc.ObjCObjectImpl> arg1,
+    ) {
+      return fn(
+        arg0,
+        GLMapDownloadTask.fromPointer(arg1, retain: true, release: true),
+      );
+    }, keepIsolateAlive),
+    retain: false,
+    release: true,
+  );
+
+  /// Creates a listener block from a Dart function.
+  ///
+  /// This block can be invoked from any thread, but only supports void
+  /// functions, and is not run synchronously. Async functions (ie returning
+  /// Future<void>) are not supported.
+  ///
+  /// If `keepIsolateAlive` is true, this block will keep this isolate alive
+  /// until it is garbage collected by both Dart and ObjC.
+  static objc.ObjCBlock<ffi.Void Function(ffi.Long, GLMapDownloadTask)>
+  listener(
+    void Function(int, GLMapDownloadTask) fn, {
+    bool keepIsolateAlive = true,
+  }) {
+    return objc.ObjCBlock<ffi.Void Function(ffi.Long, GLMapDownloadTask)>(
+      objc.newBlockPort(_x86rn5_wrapListenerBlock_1kva9v1, (
+        ffi.Pointer<objc.ObjCObjectImpl> rawArgs,
+      ) {
+        final args = _BlockArgs_wvbwp5.fromPointer(
+          rawArgs,
+          retain: false,
+          release: false,
+        );
+
+        fn(args.arg0, args.arg1);
+      }, keepIsolateAlive),
+      retain: false,
+      release: true,
+    );
+  }
+
+  /// Creates a blocking block from a Dart function.
+  ///
+  /// This callback can be invoked from any native thread, and will block the
+  /// caller until the callback is handled by the Dart isolate that created
+  /// the block. Async functions (ie returning Future<void>) are not supported.
+  ///
+  /// If `keepIsolateAlive` is true, this block will keep this isolate alive
+  /// until it is garbage collected by both Dart and ObjC. If the owner isolate
+  /// has shut down, and the block is invoked by native code, it may block
+  /// indefinitely, or have other undefined behavior.
+  static objc.ObjCBlock<ffi.Void Function(ffi.Long, GLMapDownloadTask)>
+  blocking(
+    void Function(int, GLMapDownloadTask) fn, {
+    bool keepIsolateAlive = true,
+  }) {
+    return objc.ObjCBlock<ffi.Void Function(ffi.Long, GLMapDownloadTask)>(
+      objc.newBlockingBlockPort(_x86rn5_wrapBlockingBlock_1kva9v1, (
+        ffi.Pointer<objc.ObjCObjectImpl> rawArgs,
+      ) {
+        final args = _BlockArgs_wvbwp5.fromPointer(
+          rawArgs,
+          retain: false,
+          release: false,
+        );
+
+        fn(args.arg0, args.arg1);
+      }, keepIsolateAlive),
+      retain: false,
+      release: true,
+    );
+  }
+
+  static void _fnPtrTrampoline(
+    ffi.Pointer<objc.ObjCBlockImpl> block,
+    int arg0,
+    ffi.Pointer<objc.ObjCObjectImpl> arg1,
+  ) =>
+      block.ref.target
+          .cast<
+            ffi.NativeFunction<
+              ffi.Void Function(
+                ffi.Long arg0,
+                ffi.Pointer<objc.ObjCObjectImpl> arg1,
+              )
+            >
+          >()
+          .asFunction<void Function(int, ffi.Pointer<objc.ObjCObjectImpl>)>()(
+        arg0,
+        arg1,
+      );
+  static ffi.Pointer<ffi.Void> _fnPtrCallable =
+      ffi.Pointer.fromFunction<
+            ffi.Void Function(
+              ffi.Pointer<objc.ObjCBlockImpl>,
+              ffi.Long,
+              ffi.Pointer<objc.ObjCObjectImpl>,
+            )
+          >(_fnPtrTrampoline)
+          .cast();
+  static void _closureTrampoline(
+    ffi.Pointer<objc.ObjCBlockImpl> block,
+    int arg0,
+    ffi.Pointer<objc.ObjCObjectImpl> arg1,
+  ) =>
+      (objc.getBlockClosure(block)
+          as void Function(int, ffi.Pointer<objc.ObjCObjectImpl>))(arg0, arg1);
+  static ffi.Pointer<ffi.Void> _closureCallable =
+      ffi.Pointer.fromFunction<
+            ffi.Void Function(
+              ffi.Pointer<objc.ObjCBlockImpl>,
+              ffi.Long,
+              ffi.Pointer<objc.ObjCObjectImpl>,
+            )
+          >(_closureTrampoline)
+          .cast();
+}
+
+/// Call operator for `objc.ObjCBlock<ffi.Void Function(ffi.Long, GLMapDownloadTask)>`.
+extension ObjCBlock_ffiVoid_NSInteger_GLMapDownloadTask$CallExtension
+    on objc.ObjCBlock<ffi.Void Function(ffi.Long, GLMapDownloadTask)> {
+  void call(int arg0, GLMapDownloadTask arg1) {
+    final _$$ref = arg1.ref;
+    return ref.pointer.ref.invoke
+        .cast<
+          ffi.NativeFunction<
+            ffi.Void Function(
+              ffi.Pointer<objc.ObjCBlockImpl> block,
+              ffi.Long arg0,
+              ffi.Pointer<objc.ObjCObjectImpl> arg1,
+            )
+          >
+        >()
+        .asFunction<
+          void Function(
+            ffi.Pointer<objc.ObjCBlockImpl>,
+            int,
+            ffi.Pointer<objc.ObjCObjectImpl>,
+          )
+        >()(ref.pointer, arg0, _$$ref.pointer);
+  }
+}
+
 /// Construction methods for `objc.ObjCBlock<ffi.Void Function(ffi.UnsignedLong, GLMapPoint)>`.
 abstract final class ObjCBlock_ffiVoid_NSUInteger_GLMapPoint {
   /// Returns a block that wraps the given raw block pointer.
@@ -3929,6 +5782,555 @@ extension ObjCBlock_ffiVoid_NSUInteger_GLMapPoint$CallExtension
   }
 }
 
+/// Construction methods for `objc.ObjCBlock<ffi.Void Function(ffi.UnsignedLong, ffi.UnsignedLong, ffi.Double)>`.
+abstract final class ObjCBlock_ffiVoid_NSUInteger_NSUInteger_ffiDouble {
+  /// Returns a block that wraps the given raw block pointer.
+  static objc.ObjCBlock<
+    ffi.Void Function(ffi.UnsignedLong, ffi.UnsignedLong, ffi.Double)
+  >
+  fromPointer(
+    ffi.Pointer<objc.ObjCBlockImpl> pointer, {
+    bool retain = false,
+    bool release = false,
+  }) =>
+      objc.ObjCBlock<
+        ffi.Void Function(ffi.UnsignedLong, ffi.UnsignedLong, ffi.Double)
+      >(pointer, retain: retain, release: release);
+
+  /// Creates a block from a C function pointer.
+  ///
+  /// This block must be invoked by native code running on the same thread as
+  /// the isolate that registered it. Invoking the block on the wrong thread
+  /// will result in a crash.
+  static objc.ObjCBlock<
+    ffi.Void Function(ffi.UnsignedLong, ffi.UnsignedLong, ffi.Double)
+  >
+  fromFunctionPointer(
+    ffi.Pointer<
+      ffi.NativeFunction<
+        ffi.Void Function(
+          ffi.UnsignedLong arg0,
+          ffi.UnsignedLong arg1,
+          ffi.Double arg2,
+        )
+      >
+    >
+    ptr,
+  ) =>
+      objc.ObjCBlock<
+        ffi.Void Function(ffi.UnsignedLong, ffi.UnsignedLong, ffi.Double)
+      >(
+        objc.newPointerBlock(_fnPtrCallable, ptr.cast()),
+        retain: false,
+        release: true,
+      );
+
+  /// Creates a block from a Dart function.
+  ///
+  /// This block must be invoked by native code running on the same thread as
+  /// the isolate that registered it. Invoking the block on the wrong thread
+  /// will result in a crash.
+  ///
+  /// If `keepIsolateAlive` is true, this block will keep this isolate alive
+  /// until it is garbage collected by both Dart and ObjC.
+  static objc.ObjCBlock<
+    ffi.Void Function(ffi.UnsignedLong, ffi.UnsignedLong, ffi.Double)
+  >
+  fromFunction(
+    void Function(int, int, double) fn, {
+    bool keepIsolateAlive = true,
+  }) =>
+      objc.ObjCBlock<
+        ffi.Void Function(ffi.UnsignedLong, ffi.UnsignedLong, ffi.Double)
+      >(
+        objc.newClosureBlock(_closureCallable, (
+          int arg0,
+          int arg1,
+          double arg2,
+        ) {
+          return fn(arg0, arg1, arg2);
+        }, keepIsolateAlive),
+        retain: false,
+        release: true,
+      );
+
+  /// Creates a listener block from a Dart function.
+  ///
+  /// This block can be invoked from any thread, but only supports void
+  /// functions, and is not run synchronously. Async functions (ie returning
+  /// Future<void>) are not supported.
+  ///
+  /// If `keepIsolateAlive` is true, this block will keep this isolate alive
+  /// until it is garbage collected by both Dart and ObjC.
+  static objc.ObjCBlock<
+    ffi.Void Function(ffi.UnsignedLong, ffi.UnsignedLong, ffi.Double)
+  >
+  listener(void Function(int, int, double) fn, {bool keepIsolateAlive = true}) {
+    return objc.ObjCBlock<
+      ffi.Void Function(ffi.UnsignedLong, ffi.UnsignedLong, ffi.Double)
+    >(
+      objc.newBlockPort(_x86rn5_wrapListenerBlock_8y1p00, (
+        ffi.Pointer<objc.ObjCObjectImpl> rawArgs,
+      ) {
+        final args = _BlockArgs_qlo92m.fromPointer(
+          rawArgs,
+          retain: false,
+          release: false,
+        );
+
+        fn(args.arg0, args.arg1, args.arg2);
+      }, keepIsolateAlive),
+      retain: false,
+      release: true,
+    );
+  }
+
+  /// Creates a blocking block from a Dart function.
+  ///
+  /// This callback can be invoked from any native thread, and will block the
+  /// caller until the callback is handled by the Dart isolate that created
+  /// the block. Async functions (ie returning Future<void>) are not supported.
+  ///
+  /// If `keepIsolateAlive` is true, this block will keep this isolate alive
+  /// until it is garbage collected by both Dart and ObjC. If the owner isolate
+  /// has shut down, and the block is invoked by native code, it may block
+  /// indefinitely, or have other undefined behavior.
+  static objc.ObjCBlock<
+    ffi.Void Function(ffi.UnsignedLong, ffi.UnsignedLong, ffi.Double)
+  >
+  blocking(void Function(int, int, double) fn, {bool keepIsolateAlive = true}) {
+    return objc.ObjCBlock<
+      ffi.Void Function(ffi.UnsignedLong, ffi.UnsignedLong, ffi.Double)
+    >(
+      objc.newBlockingBlockPort(_x86rn5_wrapBlockingBlock_8y1p00, (
+        ffi.Pointer<objc.ObjCObjectImpl> rawArgs,
+      ) {
+        final args = _BlockArgs_qlo92m.fromPointer(
+          rawArgs,
+          retain: false,
+          release: false,
+        );
+
+        fn(args.arg0, args.arg1, args.arg2);
+      }, keepIsolateAlive),
+      retain: false,
+      release: true,
+    );
+  }
+
+  static void _fnPtrTrampoline(
+    ffi.Pointer<objc.ObjCBlockImpl> block,
+    int arg0,
+    int arg1,
+    double arg2,
+  ) => block.ref.target
+      .cast<
+        ffi.NativeFunction<
+          ffi.Void Function(
+            ffi.UnsignedLong arg0,
+            ffi.UnsignedLong arg1,
+            ffi.Double arg2,
+          )
+        >
+      >()
+      .asFunction<void Function(int, int, double)>()(arg0, arg1, arg2);
+  static ffi.Pointer<ffi.Void> _fnPtrCallable =
+      ffi.Pointer.fromFunction<
+            ffi.Void Function(
+              ffi.Pointer<objc.ObjCBlockImpl>,
+              ffi.UnsignedLong,
+              ffi.UnsignedLong,
+              ffi.Double,
+            )
+          >(_fnPtrTrampoline)
+          .cast();
+  static void _closureTrampoline(
+    ffi.Pointer<objc.ObjCBlockImpl> block,
+    int arg0,
+    int arg1,
+    double arg2,
+  ) => (objc.getBlockClosure(block) as void Function(int, int, double))(
+    arg0,
+    arg1,
+    arg2,
+  );
+  static ffi.Pointer<ffi.Void> _closureCallable =
+      ffi.Pointer.fromFunction<
+            ffi.Void Function(
+              ffi.Pointer<objc.ObjCBlockImpl>,
+              ffi.UnsignedLong,
+              ffi.UnsignedLong,
+              ffi.Double,
+            )
+          >(_closureTrampoline)
+          .cast();
+}
+
+/// Call operator for `objc.ObjCBlock<ffi.Void Function(ffi.UnsignedLong, ffi.UnsignedLong, ffi.Double)>`.
+extension ObjCBlock_ffiVoid_NSUInteger_NSUInteger_ffiDouble$CallExtension
+    on
+        objc.ObjCBlock<
+          ffi.Void Function(ffi.UnsignedLong, ffi.UnsignedLong, ffi.Double)
+        > {
+  void call(int arg0, int arg1, double arg2) {
+    return ref.pointer.ref.invoke
+        .cast<
+          ffi.NativeFunction<
+            ffi.Void Function(
+              ffi.Pointer<objc.ObjCBlockImpl> block,
+              ffi.UnsignedLong arg0,
+              ffi.UnsignedLong arg1,
+              ffi.Double arg2,
+            )
+          >
+        >()
+        .asFunction<
+          void Function(ffi.Pointer<objc.ObjCBlockImpl>, int, int, double)
+        >()(ref.pointer, arg0, arg1, arg2);
+  }
+}
+
+/// Construction methods for `objc.ObjCBlock<ffi.Void Function(ffi.Uint64, objc.NSError?)>`.
+abstract final class ObjCBlock_ffiVoid_Uint64_NSError {
+  /// Returns a block that wraps the given raw block pointer.
+  static objc.ObjCBlock<ffi.Void Function(ffi.Uint64, objc.NSError?)>
+  fromPointer(
+    ffi.Pointer<objc.ObjCBlockImpl> pointer, {
+    bool retain = false,
+    bool release = false,
+  }) => objc.ObjCBlock<ffi.Void Function(ffi.Uint64, objc.NSError?)>(
+    pointer,
+    retain: retain,
+    release: release,
+  );
+
+  /// Creates a block from a C function pointer.
+  ///
+  /// This block must be invoked by native code running on the same thread as
+  /// the isolate that registered it. Invoking the block on the wrong thread
+  /// will result in a crash.
+  static objc.ObjCBlock<ffi.Void Function(ffi.Uint64, objc.NSError?)>
+  fromFunctionPointer(
+    ffi.Pointer<
+      ffi.NativeFunction<
+        ffi.Void Function(
+          ffi.Uint64 arg0,
+          ffi.Pointer<objc.ObjCObjectImpl> arg1,
+        )
+      >
+    >
+    ptr,
+  ) => objc.ObjCBlock<ffi.Void Function(ffi.Uint64, objc.NSError?)>(
+    objc.newPointerBlock(_fnPtrCallable, ptr.cast()),
+    retain: false,
+    release: true,
+  );
+
+  /// Creates a block from a Dart function.
+  ///
+  /// This block must be invoked by native code running on the same thread as
+  /// the isolate that registered it. Invoking the block on the wrong thread
+  /// will result in a crash.
+  ///
+  /// If `keepIsolateAlive` is true, this block will keep this isolate alive
+  /// until it is garbage collected by both Dart and ObjC.
+  static objc.ObjCBlock<ffi.Void Function(ffi.Uint64, objc.NSError?)>
+  fromFunction(
+    void Function(int, objc.NSError?) fn, {
+    bool keepIsolateAlive = true,
+  }) => objc.ObjCBlock<ffi.Void Function(ffi.Uint64, objc.NSError?)>(
+    objc.newClosureBlock(_closureCallable, (
+      int arg0,
+      ffi.Pointer<objc.ObjCObjectImpl> arg1,
+    ) {
+      return fn(
+        arg0,
+        arg1.address == 0
+            ? null
+            : objc.NSError.fromPointer(arg1, retain: true, release: true),
+      );
+    }, keepIsolateAlive),
+    retain: false,
+    release: true,
+  );
+
+  /// Creates a listener block from a Dart function.
+  ///
+  /// This block can be invoked from any thread, but only supports void
+  /// functions, and is not run synchronously. Async functions (ie returning
+  /// Future<void>) are not supported.
+  ///
+  /// If `keepIsolateAlive` is true, this block will keep this isolate alive
+  /// until it is garbage collected by both Dart and ObjC.
+  static objc.ObjCBlock<ffi.Void Function(ffi.Uint64, objc.NSError?)> listener(
+    void Function(int, objc.NSError?) fn, {
+    bool keepIsolateAlive = true,
+  }) {
+    return objc.ObjCBlock<ffi.Void Function(ffi.Uint64, objc.NSError?)>(
+      objc.newBlockPort(_x86rn5_wrapListenerBlock_16zy7dg, (
+        ffi.Pointer<objc.ObjCObjectImpl> rawArgs,
+      ) {
+        final args = _BlockArgs_1cqs77a.fromPointer(
+          rawArgs,
+          retain: false,
+          release: false,
+        );
+
+        fn(args.arg0, args.arg1);
+      }, keepIsolateAlive),
+      retain: false,
+      release: true,
+    );
+  }
+
+  /// Creates a blocking block from a Dart function.
+  ///
+  /// This callback can be invoked from any native thread, and will block the
+  /// caller until the callback is handled by the Dart isolate that created
+  /// the block. Async functions (ie returning Future<void>) are not supported.
+  ///
+  /// If `keepIsolateAlive` is true, this block will keep this isolate alive
+  /// until it is garbage collected by both Dart and ObjC. If the owner isolate
+  /// has shut down, and the block is invoked by native code, it may block
+  /// indefinitely, or have other undefined behavior.
+  static objc.ObjCBlock<ffi.Void Function(ffi.Uint64, objc.NSError?)> blocking(
+    void Function(int, objc.NSError?) fn, {
+    bool keepIsolateAlive = true,
+  }) {
+    return objc.ObjCBlock<ffi.Void Function(ffi.Uint64, objc.NSError?)>(
+      objc.newBlockingBlockPort(_x86rn5_wrapBlockingBlock_16zy7dg, (
+        ffi.Pointer<objc.ObjCObjectImpl> rawArgs,
+      ) {
+        final args = _BlockArgs_1cqs77a.fromPointer(
+          rawArgs,
+          retain: false,
+          release: false,
+        );
+
+        fn(args.arg0, args.arg1);
+      }, keepIsolateAlive),
+      retain: false,
+      release: true,
+    );
+  }
+
+  static void _fnPtrTrampoline(
+    ffi.Pointer<objc.ObjCBlockImpl> block,
+    int arg0,
+    ffi.Pointer<objc.ObjCObjectImpl> arg1,
+  ) =>
+      block.ref.target
+          .cast<
+            ffi.NativeFunction<
+              ffi.Void Function(
+                ffi.Uint64 arg0,
+                ffi.Pointer<objc.ObjCObjectImpl> arg1,
+              )
+            >
+          >()
+          .asFunction<void Function(int, ffi.Pointer<objc.ObjCObjectImpl>)>()(
+        arg0,
+        arg1,
+      );
+  static ffi.Pointer<ffi.Void> _fnPtrCallable =
+      ffi.Pointer.fromFunction<
+            ffi.Void Function(
+              ffi.Pointer<objc.ObjCBlockImpl>,
+              ffi.Uint64,
+              ffi.Pointer<objc.ObjCObjectImpl>,
+            )
+          >(_fnPtrTrampoline)
+          .cast();
+  static void _closureTrampoline(
+    ffi.Pointer<objc.ObjCBlockImpl> block,
+    int arg0,
+    ffi.Pointer<objc.ObjCObjectImpl> arg1,
+  ) =>
+      (objc.getBlockClosure(block)
+          as void Function(int, ffi.Pointer<objc.ObjCObjectImpl>))(arg0, arg1);
+  static ffi.Pointer<ffi.Void> _closureCallable =
+      ffi.Pointer.fromFunction<
+            ffi.Void Function(
+              ffi.Pointer<objc.ObjCBlockImpl>,
+              ffi.Uint64,
+              ffi.Pointer<objc.ObjCObjectImpl>,
+            )
+          >(_closureTrampoline)
+          .cast();
+}
+
+/// Call operator for `objc.ObjCBlock<ffi.Void Function(ffi.Uint64, objc.NSError?)>`.
+extension ObjCBlock_ffiVoid_Uint64_NSError$CallExtension
+    on objc.ObjCBlock<ffi.Void Function(ffi.Uint64, objc.NSError?)> {
+  void call(int arg0, objc.NSError? arg1) {
+    final _$$ref = arg1?.ref;
+    return ref.pointer.ref.invoke
+        .cast<
+          ffi.NativeFunction<
+            ffi.Void Function(
+              ffi.Pointer<objc.ObjCBlockImpl> block,
+              ffi.Uint64 arg0,
+              ffi.Pointer<objc.ObjCObjectImpl> arg1,
+            )
+          >
+        >()
+        .asFunction<
+          void Function(
+            ffi.Pointer<objc.ObjCBlockImpl>,
+            int,
+            ffi.Pointer<objc.ObjCObjectImpl>,
+          )
+        >()(ref.pointer, arg0, _$$ref?.pointer ?? ffi.nullptr);
+  }
+}
+
+/// Construction methods for `objc.ObjCBlock<ffi.Void Function(ffi.Float)>`.
+abstract final class ObjCBlock_ffiVoid_ffiFloat {
+  /// Returns a block that wraps the given raw block pointer.
+  static objc.ObjCBlock<ffi.Void Function(ffi.Float)> fromPointer(
+    ffi.Pointer<objc.ObjCBlockImpl> pointer, {
+    bool retain = false,
+    bool release = false,
+  }) => objc.ObjCBlock<ffi.Void Function(ffi.Float)>(
+    pointer,
+    retain: retain,
+    release: release,
+  );
+
+  /// Creates a block from a C function pointer.
+  ///
+  /// This block must be invoked by native code running on the same thread as
+  /// the isolate that registered it. Invoking the block on the wrong thread
+  /// will result in a crash.
+  static objc.ObjCBlock<ffi.Void Function(ffi.Float)> fromFunctionPointer(
+    ffi.Pointer<ffi.NativeFunction<ffi.Void Function(ffi.Float arg0)>> ptr,
+  ) => objc.ObjCBlock<ffi.Void Function(ffi.Float)>(
+    objc.newPointerBlock(_fnPtrCallable, ptr.cast()),
+    retain: false,
+    release: true,
+  );
+
+  /// Creates a block from a Dart function.
+  ///
+  /// This block must be invoked by native code running on the same thread as
+  /// the isolate that registered it. Invoking the block on the wrong thread
+  /// will result in a crash.
+  ///
+  /// If `keepIsolateAlive` is true, this block will keep this isolate alive
+  /// until it is garbage collected by both Dart and ObjC.
+  static objc.ObjCBlock<ffi.Void Function(ffi.Float)> fromFunction(
+    void Function(double) fn, {
+    bool keepIsolateAlive = true,
+  }) => objc.ObjCBlock<ffi.Void Function(ffi.Float)>(
+    objc.newClosureBlock(_closureCallable, (double arg0) {
+      return fn(arg0);
+    }, keepIsolateAlive),
+    retain: false,
+    release: true,
+  );
+
+  /// Creates a listener block from a Dart function.
+  ///
+  /// This block can be invoked from any thread, but only supports void
+  /// functions, and is not run synchronously. Async functions (ie returning
+  /// Future<void>) are not supported.
+  ///
+  /// If `keepIsolateAlive` is true, this block will keep this isolate alive
+  /// until it is garbage collected by both Dart and ObjC.
+  static objc.ObjCBlock<ffi.Void Function(ffi.Float)> listener(
+    void Function(double) fn, {
+    bool keepIsolateAlive = true,
+  }) {
+    return objc.ObjCBlock<ffi.Void Function(ffi.Float)>(
+      objc.newBlockPort(_x86rn5_wrapListenerBlock_v5hmet, (
+        ffi.Pointer<objc.ObjCObjectImpl> rawArgs,
+      ) {
+        final args = _BlockArgs_13e81h5.fromPointer(
+          rawArgs,
+          retain: false,
+          release: false,
+        );
+
+        fn(args.arg0);
+      }, keepIsolateAlive),
+      retain: false,
+      release: true,
+    );
+  }
+
+  /// Creates a blocking block from a Dart function.
+  ///
+  /// This callback can be invoked from any native thread, and will block the
+  /// caller until the callback is handled by the Dart isolate that created
+  /// the block. Async functions (ie returning Future<void>) are not supported.
+  ///
+  /// If `keepIsolateAlive` is true, this block will keep this isolate alive
+  /// until it is garbage collected by both Dart and ObjC. If the owner isolate
+  /// has shut down, and the block is invoked by native code, it may block
+  /// indefinitely, or have other undefined behavior.
+  static objc.ObjCBlock<ffi.Void Function(ffi.Float)> blocking(
+    void Function(double) fn, {
+    bool keepIsolateAlive = true,
+  }) {
+    return objc.ObjCBlock<ffi.Void Function(ffi.Float)>(
+      objc.newBlockingBlockPort(_x86rn5_wrapBlockingBlock_v5hmet, (
+        ffi.Pointer<objc.ObjCObjectImpl> rawArgs,
+      ) {
+        final args = _BlockArgs_13e81h5.fromPointer(
+          rawArgs,
+          retain: false,
+          release: false,
+        );
+
+        fn(args.arg0);
+      }, keepIsolateAlive),
+      retain: false,
+      release: true,
+    );
+  }
+
+  static void _fnPtrTrampoline(
+    ffi.Pointer<objc.ObjCBlockImpl> block,
+    double arg0,
+  ) => block.ref.target
+      .cast<ffi.NativeFunction<ffi.Void Function(ffi.Float arg0)>>()
+      .asFunction<void Function(double)>()(arg0);
+  static ffi.Pointer<ffi.Void> _fnPtrCallable =
+      ffi.Pointer.fromFunction<
+            ffi.Void Function(ffi.Pointer<objc.ObjCBlockImpl>, ffi.Float)
+          >(_fnPtrTrampoline)
+          .cast();
+  static void _closureTrampoline(
+    ffi.Pointer<objc.ObjCBlockImpl> block,
+    double arg0,
+  ) => (objc.getBlockClosure(block) as void Function(double))(arg0);
+  static ffi.Pointer<ffi.Void> _closureCallable =
+      ffi.Pointer.fromFunction<
+            ffi.Void Function(ffi.Pointer<objc.ObjCBlockImpl>, ffi.Float)
+          >(_closureTrampoline)
+          .cast();
+}
+
+/// Call operator for `objc.ObjCBlock<ffi.Void Function(ffi.Float)>`.
+extension ObjCBlock_ffiVoid_ffiFloat$CallExtension
+    on objc.ObjCBlock<ffi.Void Function(ffi.Float)> {
+  void call(double arg0) {
+    return ref.pointer.ref.invoke
+        .cast<
+          ffi.NativeFunction<
+            ffi.Void Function(
+              ffi.Pointer<objc.ObjCBlockImpl> block,
+              ffi.Float arg0,
+            )
+          >
+        >()
+        .asFunction<void Function(ffi.Pointer<objc.ObjCBlockImpl>, double)>()(
+      ref.pointer,
+      arg0,
+    );
+  }
+}
+
 /// WARNING: UIImage is a stub. To generate bindings for this class, include
 /// UIImage in your config's objc-interfaces list.
 ///
@@ -3947,6 +6349,42 @@ extension type UIImage._(objc.ObjCObject object$)
     bool release = false,
   }) : object$ = objc.ObjCObject(other, retain: retain, release: release) {
     objc.checkOsVersionInternal('UIImage', iOS: (false, (2, 0, 0)));
+  }
+}
+
+extension type _BlockArgs_117e0ww._(objc.ObjCObject object$)
+    implements objc.ObjCObject {
+  /// Constructs a [_BlockArgs_117e0ww] that points to the same underlying object as [other].
+  _BlockArgs_117e0ww.as(objc.ObjCObject other) : object$ = other {
+    assert(isA(object$));
+  }
+
+  /// Constructs a [_BlockArgs_117e0ww] that wraps the given raw object pointer.
+  _BlockArgs_117e0ww.fromPointer(
+    ffi.Pointer<objc.ObjCObjectImpl> other, {
+    bool retain = false,
+    bool release = false,
+  }) : object$ = objc.ObjCObject(other, retain: retain, release: release) {
+    assert(isA(object$));
+  }
+
+  /// Returns whether [obj] is an instance of [_BlockArgs_117e0ww].
+  static bool isA(objc.ObjCObject? obj) => obj == null
+      ? false
+      : _objc_msgSend_19nvye5(
+          obj.ref.pointer,
+          _sel_isKindOfClass_,
+          _class__BlockArgs_117e0ww,
+        );
+}
+
+extension _BlockArgs_117e0ww$Methods on _BlockArgs_117e0ww {
+  objc.NSError? get arg0 {
+    final _$$ref = object$.ref;
+    final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_arg0);
+    return $ret.address == 0
+        ? null
+        : objc.NSError.fromPointer($ret, retain: true, release: true);
   }
 }
 
@@ -3988,6 +6426,283 @@ extension _BlockArgs_11v7u9p$Methods on _BlockArgs_11v7u9p {
   }
 }
 
+extension type _BlockArgs_13e81h5._(objc.ObjCObject object$)
+    implements objc.ObjCObject {
+  /// Constructs a [_BlockArgs_13e81h5] that points to the same underlying object as [other].
+  _BlockArgs_13e81h5.as(objc.ObjCObject other) : object$ = other {
+    assert(isA(object$));
+  }
+
+  /// Constructs a [_BlockArgs_13e81h5] that wraps the given raw object pointer.
+  _BlockArgs_13e81h5.fromPointer(
+    ffi.Pointer<objc.ObjCObjectImpl> other, {
+    bool retain = false,
+    bool release = false,
+  }) : object$ = objc.ObjCObject(other, retain: retain, release: release) {
+    assert(isA(object$));
+  }
+
+  /// Returns whether [obj] is an instance of [_BlockArgs_13e81h5].
+  static bool isA(objc.ObjCObject? obj) => obj == null
+      ? false
+      : _objc_msgSend_19nvye5(
+          obj.ref.pointer,
+          _sel_isKindOfClass_,
+          _class__BlockArgs_13e81h5,
+        );
+}
+
+extension _BlockArgs_13e81h5$Methods on _BlockArgs_13e81h5 {
+  double get arg0 {
+    final _$$ref = object$.ref;
+    return objc.useMsgSendVariants
+        ? _objc_msgSend_2cgrxlFpret(_$$ref.pointer, _sel_arg0)
+        : _objc_msgSend_2cgrxl(_$$ref.pointer, _sel_arg0);
+  }
+}
+
+extension type _BlockArgs_1cqs77a._(objc.ObjCObject object$)
+    implements objc.ObjCObject {
+  /// Constructs a [_BlockArgs_1cqs77a] that points to the same underlying object as [other].
+  _BlockArgs_1cqs77a.as(objc.ObjCObject other) : object$ = other {
+    assert(isA(object$));
+  }
+
+  /// Constructs a [_BlockArgs_1cqs77a] that wraps the given raw object pointer.
+  _BlockArgs_1cqs77a.fromPointer(
+    ffi.Pointer<objc.ObjCObjectImpl> other, {
+    bool retain = false,
+    bool release = false,
+  }) : object$ = objc.ObjCObject(other, retain: retain, release: release) {
+    assert(isA(object$));
+  }
+
+  /// Returns whether [obj] is an instance of [_BlockArgs_1cqs77a].
+  static bool isA(objc.ObjCObject? obj) => obj == null
+      ? false
+      : _objc_msgSend_19nvye5(
+          obj.ref.pointer,
+          _sel_isKindOfClass_,
+          _class__BlockArgs_1cqs77a,
+        );
+}
+
+extension _BlockArgs_1cqs77a$Methods on _BlockArgs_1cqs77a {
+  int get arg0 {
+    final _$$ref = object$.ref;
+    return _objc_msgSend_9qbz9w(_$$ref.pointer, _sel_arg0);
+  }
+
+  objc.NSError? get arg1 {
+    final _$$ref = object$.ref;
+    final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_arg1);
+    return $ret.address == 0
+        ? null
+        : objc.NSError.fromPointer($ret, retain: true, release: true);
+  }
+}
+
+extension type _BlockArgs_1v31anv._(objc.ObjCObject object$)
+    implements objc.ObjCObject {
+  /// Constructs a [_BlockArgs_1v31anv] that points to the same underlying object as [other].
+  _BlockArgs_1v31anv.as(objc.ObjCObject other) : object$ = other {
+    assert(isA(object$));
+  }
+
+  /// Constructs a [_BlockArgs_1v31anv] that wraps the given raw object pointer.
+  _BlockArgs_1v31anv.fromPointer(
+    ffi.Pointer<objc.ObjCObjectImpl> other, {
+    bool retain = false,
+    bool release = false,
+  }) : object$ = objc.ObjCObject(other, retain: retain, release: release) {
+    assert(isA(object$));
+  }
+
+  /// Returns whether [obj] is an instance of [_BlockArgs_1v31anv].
+  static bool isA(objc.ObjCObject? obj) => obj == null
+      ? false
+      : _objc_msgSend_19nvye5(
+          obj.ref.pointer,
+          _sel_isKindOfClass_,
+          _class__BlockArgs_1v31anv,
+        );
+}
+
+extension _BlockArgs_1v31anv$Methods on _BlockArgs_1v31anv {
+  objc.NSArray? get arg0 {
+    final _$$ref = object$.ref;
+    final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_arg0);
+    return $ret.address == 0
+        ? null
+        : objc.NSArray.fromPointer($ret, retain: true, release: true);
+  }
+
+  bool get arg1 {
+    final _$$ref = object$.ref;
+    return _objc_msgSend_91o635(_$$ref.pointer, _sel_arg1);
+  }
+
+  objc.NSError? get arg2 {
+    final _$$ref = object$.ref;
+    final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_arg2);
+    return $ret.address == 0
+        ? null
+        : objc.NSError.fromPointer($ret, retain: true, release: true);
+  }
+}
+
+extension type _BlockArgs_ae0dmh._(objc.ObjCObject object$)
+    implements objc.ObjCObject {
+  /// Constructs a [_BlockArgs_ae0dmh] that points to the same underlying object as [other].
+  _BlockArgs_ae0dmh.as(objc.ObjCObject other) : object$ = other {
+    assert(isA(object$));
+  }
+
+  /// Constructs a [_BlockArgs_ae0dmh] that wraps the given raw object pointer.
+  _BlockArgs_ae0dmh.fromPointer(
+    ffi.Pointer<objc.ObjCObjectImpl> other, {
+    bool retain = false,
+    bool release = false,
+  }) : object$ = objc.ObjCObject(other, retain: retain, release: release) {
+    assert(isA(object$));
+  }
+
+  /// Returns whether [obj] is an instance of [_BlockArgs_ae0dmh].
+  static bool isA(objc.ObjCObject? obj) => obj == null
+      ? false
+      : _objc_msgSend_19nvye5(
+          obj.ref.pointer,
+          _sel_isKindOfClass_,
+          _class__BlockArgs_ae0dmh,
+        );
+}
+
+extension _BlockArgs_ae0dmh$Methods on _BlockArgs_ae0dmh {
+  GLMapInfo get arg0 {
+    final _$$ref = object$.ref;
+    final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_arg0);
+    return GLMapInfo.fromPointer($ret, retain: true, release: true);
+  }
+}
+
+extension type _BlockArgs_qlo92m._(objc.ObjCObject object$)
+    implements objc.ObjCObject {
+  /// Constructs a [_BlockArgs_qlo92m] that points to the same underlying object as [other].
+  _BlockArgs_qlo92m.as(objc.ObjCObject other) : object$ = other {
+    assert(isA(object$));
+  }
+
+  /// Constructs a [_BlockArgs_qlo92m] that wraps the given raw object pointer.
+  _BlockArgs_qlo92m.fromPointer(
+    ffi.Pointer<objc.ObjCObjectImpl> other, {
+    bool retain = false,
+    bool release = false,
+  }) : object$ = objc.ObjCObject(other, retain: retain, release: release) {
+    assert(isA(object$));
+  }
+
+  /// Returns whether [obj] is an instance of [_BlockArgs_qlo92m].
+  static bool isA(objc.ObjCObject? obj) => obj == null
+      ? false
+      : _objc_msgSend_19nvye5(
+          obj.ref.pointer,
+          _sel_isKindOfClass_,
+          _class__BlockArgs_qlo92m,
+        );
+}
+
+extension _BlockArgs_qlo92m$Methods on _BlockArgs_qlo92m {
+  int get arg0 {
+    final _$$ref = object$.ref;
+    return _objc_msgSend_xw2lbc(_$$ref.pointer, _sel_arg0);
+  }
+
+  int get arg1 {
+    final _$$ref = object$.ref;
+    return _objc_msgSend_xw2lbc(_$$ref.pointer, _sel_arg1);
+  }
+
+  double get arg2 {
+    final _$$ref = object$.ref;
+    return objc.useMsgSendVariants
+        ? _objc_msgSend_1ukqyt8Fpret(_$$ref.pointer, _sel_arg2)
+        : _objc_msgSend_1ukqyt8(_$$ref.pointer, _sel_arg2);
+  }
+}
+
+extension type _BlockArgs_toks0m._(objc.ObjCObject object$)
+    implements objc.ObjCObject {
+  /// Constructs a [_BlockArgs_toks0m] that points to the same underlying object as [other].
+  _BlockArgs_toks0m.as(objc.ObjCObject other) : object$ = other {
+    assert(isA(object$));
+  }
+
+  /// Constructs a [_BlockArgs_toks0m] that wraps the given raw object pointer.
+  _BlockArgs_toks0m.fromPointer(
+    ffi.Pointer<objc.ObjCObjectImpl> other, {
+    bool retain = false,
+    bool release = false,
+  }) : object$ = objc.ObjCObject(other, retain: retain, release: release) {
+    assert(isA(object$));
+  }
+
+  /// Returns whether [obj] is an instance of [_BlockArgs_toks0m].
+  static bool isA(objc.ObjCObject? obj) => obj == null
+      ? false
+      : _objc_msgSend_19nvye5(
+          obj.ref.pointer,
+          _sel_isKindOfClass_,
+          _class__BlockArgs_toks0m,
+        );
+}
+
+extension _BlockArgs_toks0m$Methods on _BlockArgs_toks0m {
+  GLMapDownloadTask get arg0 {
+    final _$$ref = object$.ref;
+    final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_arg0);
+    return GLMapDownloadTask.fromPointer($ret, retain: true, release: true);
+  }
+}
+
+extension type _BlockArgs_wvbwp5._(objc.ObjCObject object$)
+    implements objc.ObjCObject {
+  /// Constructs a [_BlockArgs_wvbwp5] that points to the same underlying object as [other].
+  _BlockArgs_wvbwp5.as(objc.ObjCObject other) : object$ = other {
+    assert(isA(object$));
+  }
+
+  /// Constructs a [_BlockArgs_wvbwp5] that wraps the given raw object pointer.
+  _BlockArgs_wvbwp5.fromPointer(
+    ffi.Pointer<objc.ObjCObjectImpl> other, {
+    bool retain = false,
+    bool release = false,
+  }) : object$ = objc.ObjCObject(other, retain: retain, release: release) {
+    assert(isA(object$));
+  }
+
+  /// Returns whether [obj] is an instance of [_BlockArgs_wvbwp5].
+  static bool isA(objc.ObjCObject? obj) => obj == null
+      ? false
+      : _objc_msgSend_19nvye5(
+          obj.ref.pointer,
+          _sel_isKindOfClass_,
+          _class__BlockArgs_wvbwp5,
+        );
+}
+
+extension _BlockArgs_wvbwp5$Methods on _BlockArgs_wvbwp5 {
+  int get arg0 {
+    final _$$ref = object$.ref;
+    return _objc_msgSend_1hz7y9r(_$$ref.pointer, _sel_arg0);
+  }
+
+  GLMapDownloadTask get arg1 {
+    final _$$ref = object$.ref;
+    final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_arg1);
+    return GLMapDownloadTask.fromPointer($ret, retain: true, release: true);
+  }
+}
+
 @ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(
   symbol: 'OBJC_CLASS_\$_GLMapCoreNative',
 )
@@ -3996,6 +6711,24 @@ final _class_GLMapCoreNative = objc.getClass(
   "GLMapCoreNative",
   () => ffi.Native.addressOf<ffi.Pointer<objc.ObjCObjectImpl>>(
     _class_GLMapCoreNative_raw,
+  ).cast(),
+);
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(
+  symbol: 'OBJC_CLASS_\$_GLMapDownloadTask',
+)
+external ffi.Pointer<objc.ObjCObjectImpl> _class_GLMapDownloadTask_raw;
+final _class_GLMapDownloadTask = objc.getClass(
+  "GLMapDownloadTask",
+  () => ffi.Native.addressOf<ffi.Pointer<objc.ObjCObjectImpl>>(
+    _class_GLMapDownloadTask_raw,
+  ).cast(),
+);
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(symbol: 'OBJC_CLASS_\$_GLMapInfo')
+external ffi.Pointer<objc.ObjCObjectImpl> _class_GLMapInfo_raw;
+final _class_GLMapInfo = objc.getClass(
+  "GLMapInfo",
+  () => ffi.Native.addressOf<ffi.Pointer<objc.ObjCObjectImpl>>(
+    _class_GLMapInfo_raw,
   ).cast(),
 );
 @ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(
@@ -4149,6 +6882,16 @@ final _class_GeometryBuilder = objc.getClass(
   ).cast(),
 );
 @ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(
+  symbol: 'OBJC_CLASS_\$__x86rn5_BlockArgs_xtuoz7',
+)
+external ffi.Pointer<objc.ObjCObjectImpl> _class__BlockArgs_117e0ww_raw;
+final _class__BlockArgs_117e0ww = objc.getClass(
+  "_x86rn5_BlockArgs_xtuoz7",
+  () => ffi.Native.addressOf<ffi.Pointer<objc.ObjCObjectImpl>>(
+    _class__BlockArgs_117e0ww_raw,
+  ).cast(),
+);
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(
   symbol: 'OBJC_CLASS_\$__x86rn5_BlockArgs_6au3i',
 )
 external ffi.Pointer<objc.ObjCObjectImpl> _class__BlockArgs_11v7u9p_raw;
@@ -4158,6 +6901,95 @@ final _class__BlockArgs_11v7u9p = objc.getClass(
     _class__BlockArgs_11v7u9p_raw,
   ).cast(),
 );
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(
+  symbol: 'OBJC_CLASS_\$__x86rn5_BlockArgs_v5hmet',
+)
+external ffi.Pointer<objc.ObjCObjectImpl> _class__BlockArgs_13e81h5_raw;
+final _class__BlockArgs_13e81h5 = objc.getClass(
+  "_x86rn5_BlockArgs_v5hmet",
+  () => ffi.Native.addressOf<ffi.Pointer<objc.ObjCObjectImpl>>(
+    _class__BlockArgs_13e81h5_raw,
+  ).cast(),
+);
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(
+  symbol: 'OBJC_CLASS_\$__x86rn5_BlockArgs_16zy7dg',
+)
+external ffi.Pointer<objc.ObjCObjectImpl> _class__BlockArgs_1cqs77a_raw;
+final _class__BlockArgs_1cqs77a = objc.getClass(
+  "_x86rn5_BlockArgs_16zy7dg",
+  () => ffi.Native.addressOf<ffi.Pointer<objc.ObjCObjectImpl>>(
+    _class__BlockArgs_1cqs77a_raw,
+  ).cast(),
+);
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(
+  symbol: 'OBJC_CLASS_\$__x86rn5_BlockArgs_rnu2c5',
+)
+external ffi.Pointer<objc.ObjCObjectImpl> _class__BlockArgs_1v31anv_raw;
+final _class__BlockArgs_1v31anv = objc.getClass(
+  "_x86rn5_BlockArgs_rnu2c5",
+  () => ffi.Native.addressOf<ffi.Pointer<objc.ObjCObjectImpl>>(
+    _class__BlockArgs_1v31anv_raw,
+  ).cast(),
+);
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(
+  symbol: 'OBJC_CLASS_\$__x86rn5_BlockArgs_xtuoz7',
+)
+external ffi.Pointer<objc.ObjCObjectImpl> _class__BlockArgs_ae0dmh_raw;
+final _class__BlockArgs_ae0dmh = objc.getClass(
+  "_x86rn5_BlockArgs_xtuoz7",
+  () => ffi.Native.addressOf<ffi.Pointer<objc.ObjCObjectImpl>>(
+    _class__BlockArgs_ae0dmh_raw,
+  ).cast(),
+);
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(
+  symbol: 'OBJC_CLASS_\$__x86rn5_BlockArgs_8y1p00',
+)
+external ffi.Pointer<objc.ObjCObjectImpl> _class__BlockArgs_qlo92m_raw;
+final _class__BlockArgs_qlo92m = objc.getClass(
+  "_x86rn5_BlockArgs_8y1p00",
+  () => ffi.Native.addressOf<ffi.Pointer<objc.ObjCObjectImpl>>(
+    _class__BlockArgs_qlo92m_raw,
+  ).cast(),
+);
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(
+  symbol: 'OBJC_CLASS_\$__x86rn5_BlockArgs_xtuoz7',
+)
+external ffi.Pointer<objc.ObjCObjectImpl> _class__BlockArgs_toks0m_raw;
+final _class__BlockArgs_toks0m = objc.getClass(
+  "_x86rn5_BlockArgs_xtuoz7",
+  () => ffi.Native.addressOf<ffi.Pointer<objc.ObjCObjectImpl>>(
+    _class__BlockArgs_toks0m_raw,
+  ).cast(),
+);
+@ffi.Native<ffi.Pointer<objc.ObjCObjectImpl>>(
+  symbol: 'OBJC_CLASS_\$__x86rn5_BlockArgs_1kva9v1',
+)
+external ffi.Pointer<objc.ObjCObjectImpl> _class__BlockArgs_wvbwp5_raw;
+final _class__BlockArgs_wvbwp5 = objc.getClass(
+  "_x86rn5_BlockArgs_1kva9v1",
+  () => ffi.Native.addressOf<ffi.Pointer<objc.ObjCObjectImpl>>(
+    _class__BlockArgs_wvbwp5_raw,
+  ).cast(),
+);
+final _objc_msgSend_1063vvc = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Pointer<objc.ObjCObjectImpl> Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Uint8,
+        )
+      >
+    >()
+    .asFunction<
+      ffi.Pointer<objc.ObjCObjectImpl> Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        int,
+      )
+    >();
 final _objc_msgSend_10ru840 = objc.msgSendPointer
     .cast<
       ffi.NativeFunction<
@@ -4292,6 +7124,42 @@ final _objc_msgSend_15g5u2gStret = objc.msgSendStretPointer
         ffi.Pointer<objc.ObjCSelector>,
       )
     >();
+final _objc_msgSend_17gvxvj = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Void Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          ffi.Int64,
+        )
+      >
+    >()
+    .asFunction<
+      void Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        int,
+      )
+    >();
+final _objc_msgSend_18csgkh = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Pointer<objc.ObjCObjectImpl> Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          ffi.Pointer<objc.ObjCBlockImpl>,
+          ffi.Pointer<objc.ObjCBlockImpl>,
+        )
+      >
+    >()
+    .asFunction<
+      ffi.Pointer<objc.ObjCObjectImpl> Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        ffi.Pointer<objc.ObjCBlockImpl>,
+        ffi.Pointer<objc.ObjCBlockImpl>,
+      )
+    >();
 final _objc_msgSend_18r320v = objc.msgSendPointer
     .cast<
       ffi.NativeFunction<
@@ -4423,6 +7291,40 @@ final _objc_msgSend_1g51mqqFpret = objc.msgSendFpretPointer
         ffi.Pointer<GLMapPoint>,
       )
     >();
+final _objc_msgSend_1h1mlc8 = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Void Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          ffi.Uint8,
+          ffi.Pointer<objc.ObjCObjectImpl>,
+        )
+      >
+    >()
+    .asFunction<
+      void Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        int,
+        ffi.Pointer<objc.ObjCObjectImpl>,
+      )
+    >();
+final _objc_msgSend_1hz7y9r = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Long Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+        )
+      >
+    >()
+    .asFunction<
+      int Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+      )
+    >();
 final _objc_msgSend_1i9r4xy = objc.msgSendPointer
     .cast<
       ffi.NativeFunction<
@@ -4438,6 +7340,25 @@ final _objc_msgSend_1i9r4xy = objc.msgSendPointer
         ffi.Pointer<objc.ObjCObjectImpl>,
         ffi.Pointer<objc.ObjCSelector>,
         int,
+      )
+    >();
+final _objc_msgSend_1jiwaxd = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Void Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          GLMapPoint,
+        )
+      >
+    >()
+    .asFunction<
+      void Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        GLMapPoint,
       )
     >();
 final _objc_msgSend_1kha29b = objc.msgSendPointer
@@ -4516,6 +7437,42 @@ final _objc_msgSend_1mtd7hv = objc.msgSendPointer
         ffi.Pointer<ffi.Pointer<objc.ObjCObjectImpl>>,
       )
     >();
+final _objc_msgSend_1om7vr4 = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Uint8 Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+        )
+      >
+    >()
+    .asFunction<
+      int Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+      )
+    >();
+final _objc_msgSend_1ou4qe7 = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Pointer<objc.ObjCObjectImpl> Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          ffi.Uint8,
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          GLMapBBox,
+        )
+      >
+    >()
+    .asFunction<
+      ffi.Pointer<objc.ObjCObjectImpl> Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        int,
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        GLMapBBox,
+      )
+    >();
 final _objc_msgSend_1pl9qdv = objc.msgSendPointer
     .cast<
       ffi.NativeFunction<
@@ -4529,6 +7486,27 @@ final _objc_msgSend_1pl9qdv = objc.msgSendPointer
       void Function(
         ffi.Pointer<objc.ObjCObjectImpl>,
         ffi.Pointer<objc.ObjCSelector>,
+      )
+    >();
+final _objc_msgSend_1pn15d3 = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Pointer<objc.ObjCObjectImpl> Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          ffi.Uint8,
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCBlockImpl>,
+        )
+      >
+    >()
+    .asFunction<
+      ffi.Pointer<objc.ObjCObjectImpl> Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        int,
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCBlockImpl>,
       )
     >();
 final _objc_msgSend_1rx85bk = objc.msgSendPointer
@@ -4547,6 +7525,31 @@ final _objc_msgSend_1rx85bk = objc.msgSendPointer
         ffi.Pointer<objc.ObjCObjectImpl>,
         ffi.Pointer<objc.ObjCSelector>,
         objc.NSRange,
+        ffi.Pointer<objc.ObjCBlockImpl>,
+      )
+    >();
+final _objc_msgSend_1s3y38z = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Int64 Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          ffi.Uint8,
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          GLMapBBox,
+          ffi.Pointer<objc.ObjCBlockImpl>,
+          ffi.Pointer<objc.ObjCBlockImpl>,
+        )
+      >
+    >()
+    .asFunction<
+      int Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        int,
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        GLMapBBox,
+        ffi.Pointer<objc.ObjCBlockImpl>,
         ffi.Pointer<objc.ObjCBlockImpl>,
       )
     >();
@@ -4643,6 +7646,25 @@ final _objc_msgSend_1tac8he = objc.msgSendPointer
         double,
       )
     >();
+final _objc_msgSend_1u4qn20 = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Void Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          ffi.Uint8,
+          ffi.Pointer<objc.ObjCObjectImpl>,
+        )
+      >
+    >()
+    .asFunction<
+      void Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        int,
+        ffi.Pointer<objc.ObjCObjectImpl>,
+      )
+    >();
 final _objc_msgSend_1ujh4qf = objc.msgSendPointer
     .cast<
       ffi.NativeFunction<
@@ -4692,6 +7714,23 @@ final _objc_msgSend_1ukqyt8Fpret = objc.msgSendFpretPointer
         ffi.Pointer<objc.ObjCSelector>,
       )
     >();
+final _objc_msgSend_1urq0vq = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Pointer<objc.ObjCObjectImpl> Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          GLMapBBox,
+        )
+      >
+    >()
+    .asFunction<
+      ffi.Pointer<objc.ObjCObjectImpl> Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        GLMapBBox,
+      )
+    >();
 final _objc_msgSend_1uwdhlk = objc.msgSendPointer
     .cast<
       ffi.NativeFunction<
@@ -4705,6 +7744,40 @@ final _objc_msgSend_1uwdhlk = objc.msgSendPointer
       objc.CGPoint Function(
         ffi.Pointer<objc.ObjCObjectImpl>,
         ffi.Pointer<objc.ObjCSelector>,
+      )
+    >();
+final _objc_msgSend_1uwv162 = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Float Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          GLMapGeoPoint,
+        )
+      >
+    >()
+    .asFunction<
+      double Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        GLMapGeoPoint,
+      )
+    >();
+final _objc_msgSend_1uwv162Fpret = objc.msgSendFpretPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Float Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          GLMapGeoPoint,
+        )
+      >
+    >()
+    .asFunction<
+      double Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        GLMapGeoPoint,
       )
     >();
 final _objc_msgSend_1w05pgk = objc.msgSendPointer
@@ -4923,6 +7996,21 @@ final _objc_msgSend_91o635 = objc.msgSendPointer
         ffi.Pointer<objc.ObjCSelector>,
       )
     >();
+final _objc_msgSend_9qbz9w = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Uint64 Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+        )
+      >
+    >()
+    .asFunction<
+      int Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+      )
+    >();
 final _objc_msgSend_d3i1uy = objc.msgSendPointer
     .cast<
       ffi.NativeFunction<
@@ -4982,6 +8070,23 @@ final _objc_msgSend_dm7bof = objc.msgSendPointer
         double,
       )
     >();
+final _objc_msgSend_f167m6 = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Void Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          ffi.Pointer<objc.ObjCBlockImpl>,
+        )
+      >
+    >()
+    .asFunction<
+      void Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        ffi.Pointer<objc.ObjCBlockImpl>,
+      )
+    >();
 final _objc_msgSend_gfrfhi = objc.msgSendPointer
     .cast<
       ffi.NativeFunction<
@@ -5012,6 +8117,57 @@ final _objc_msgSend_h0gkbf = objc.msgSendPointer
         ffi.Pointer<objc.ObjCSelector>,
       )
     >();
+final _objc_msgSend_hxekis = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Double Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          GLMapPoint,
+        )
+      >
+    >()
+    .asFunction<
+      double Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        GLMapPoint,
+      )
+    >();
+final _objc_msgSend_hxekisFpret = objc.msgSendFpretPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Double Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          GLMapPoint,
+        )
+      >
+    >()
+    .asFunction<
+      double Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        GLMapPoint,
+      )
+    >();
+final _objc_msgSend_i4va58 = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Uint8 Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          ffi.Uint8,
+        )
+      >
+    >()
+    .asFunction<
+      int Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        int,
+      )
+    >();
 final _objc_msgSend_iqr16u = objc.msgSendPointer
     .cast<
       ffi.NativeFunction<
@@ -5027,6 +8183,25 @@ final _objc_msgSend_iqr16u = objc.msgSendPointer
         ffi.Pointer<objc.ObjCObjectImpl>,
         ffi.Pointer<objc.ObjCSelector>,
         double,
+      )
+    >();
+final _objc_msgSend_jc9r4j = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Void Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          GLMapGeoPoint,
+          ffi.Pointer<objc.ObjCBlockImpl>,
+        )
+      >
+    >()
+    .asFunction<
+      void Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        GLMapGeoPoint,
+        ffi.Pointer<objc.ObjCBlockImpl>,
       )
     >();
 final _objc_msgSend_l9p60w = objc.msgSendPointer
@@ -5131,6 +8306,25 @@ final _objc_msgSend_oa8mke = objc.msgSendPointer
         double,
       )
     >();
+final _objc_msgSend_ob0vso = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Bool Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          ffi.Uint8,
+          ffi.Uint8,
+        )
+      >
+    >()
+    .asFunction<
+      bool Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        int,
+        int,
+      )
+    >();
 final _objc_msgSend_p9599q = objc.msgSendPointer
     .cast<
       ffi.NativeFunction<
@@ -5165,6 +8359,74 @@ final _objc_msgSend_pfv6jd = objc.msgSendPointer
         ffi.Pointer<objc.ObjCSelector>,
         ffi.Pointer<objc.ObjCObjectImpl>,
         ffi.Pointer<objc.ObjCObjectImpl>,
+      )
+    >();
+final _objc_msgSend_pysgoz = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Int64 Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+        )
+      >
+    >()
+    .asFunction<
+      int Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+      )
+    >();
+final _objc_msgSend_q2hcao = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Uint8 Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          ffi.Uint8,
+        )
+      >
+    >()
+    .asFunction<
+      int Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        int,
+      )
+    >();
+final _objc_msgSend_r0bo0s = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Pointer<objc.ObjCObjectImpl> Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCBlockImpl>,
+        )
+      >
+    >()
+    .asFunction<
+      ffi.Pointer<objc.ObjCObjectImpl> Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCBlockImpl>,
+      )
+    >();
+final _objc_msgSend_r2s25z = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Uint64 Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+          ffi.Uint8,
+        )
+      >
+    >()
+    .asFunction<
+      int Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+        int,
       )
     >();
 final _objc_msgSend_ss9zer = objc.msgSendPointer
@@ -5332,6 +8594,10 @@ final _objc_msgSend_zniv2q = objc.msgSendPointer
         double,
       )
     >();
+late final _sel_activateWithApiKey_ = objc.registerName("activateWithApiKey:");
+late final _sel_addDataSet_path_bbox_ = objc.registerName(
+  "addDataSet:path:bbox:",
+);
 late final _sel_addGeoLine_count_ = objc.registerName("addGeoLine:count:");
 late final _sel_addGeoPoint_ = objc.registerName("addGeoPoint:");
 late final _sel_addLine_callback_ = objc.registerName("addLine:callback:");
@@ -5345,6 +8611,7 @@ late final _sel_allocWithZone_ = objc.registerName("allocWithZone:");
 late final _sel_angle = objc.registerName("angle");
 late final _sel_arg0 = objc.registerName("arg0");
 late final _sel_arg1 = objc.registerName("arg1");
+late final _sel_arg2 = objc.registerName("arg2");
 late final _sel_array = objc.registerName("array");
 late final _sel_asFloat = objc.registerName("asFloat");
 late final _sel_asGeoJSON = objc.registerName("asGeoJSON");
@@ -5354,7 +8621,16 @@ late final _sel_beginLine = objc.registerName("beginLine");
 late final _sel_beginPolygon = objc.registerName("beginPolygon");
 late final _sel_build = objc.registerName("build");
 late final _sel_buildOutline = objc.registerName("buildOutline");
+late final _sel_cacheTiles_progress_ = objc.registerName(
+  "cacheTiles:progress:",
+);
+late final _sel_cachedMapList = objc.registerName("cachedMapList");
+late final _sel_cachedMaps = objc.registerName("cachedMaps");
 late final _sel_calculateLength = objc.registerName("calculateLength");
+late final _sel_cancel = objc.registerName("cancel");
+late final _sel_cancelAllDownloads = objc.registerName("cancelAllDownloads");
+late final _sel_cancelDownload_ = objc.registerName("cancelDownload:");
+late final _sel_cancelTiles_ = objc.registerName("cancelTiles:");
 late final _sel_center = objc.registerName("center");
 late final _sel_clampZoomMask = objc.registerName("clampZoomMask");
 late final _sel_clear = objc.registerName("clear");
@@ -5372,14 +8648,33 @@ late final _sel_createVectorObjectsFromGeoJSONData_error_ = objc.registerName(
 late final _sel_createVectorObjectsFromGeoJSON_error_ = objc.registerName(
   "createVectorObjectsFromGeoJSON:error:",
 );
+late final _sel_dataSet = objc.registerName("dataSet");
+late final _sel_dataSetsWithState_ = objc.registerName("dataSetsWithState:");
 late final _sel_debugDescription = objc.registerName("debugDescription");
 late final _sel_defaultStylePath = objc.registerName("defaultStylePath");
+late final _sel_deleteDataSets_forMap_ = objc.registerName(
+  "deleteDataSets:forMap:",
+);
+late final _sel_distanceFromBorder_ = objc.registerName("distanceFromBorder:");
+late final _sel_downloadDataSet_path_bbox_progress_completion_ = objc
+    .registerName("downloadDataSet:path:bbox:progress:completion:");
+late final _sel_downloadDataSets_forMap_withCompletionBlock_ = objc
+    .registerName("downloadDataSets:forMap:withCompletionBlock:");
+late final _sel_downloadTasksForMap_dataSets_ = objc.registerName(
+  "downloadTasksForMap:dataSets:",
+);
+late final _sel_downloaded = objc.registerName("downloaded");
 late final _sel_drawAttributes = objc.registerName("drawAttributes");
+late final _sel_dropElevationCache = objc.registerName("dropElevationCache");
+late final _sel_dropVectorTileCache = objc.registerName("dropVectorTileCache");
+late final _sel_elevationAtPoint_ = objc.registerName("elevationAtPoint:");
+late final _sel_elevationCacheSize = objc.registerName("elevationCacheSize");
 late final _sel_enumVectorObjectsFromFile_objectBlock_error_ = objc
     .registerName("enumVectorObjectsFromFile:objectBlock:error:");
 late final _sel_enumeratePointsInRange_usingBlock_ = objc.registerName(
   "enumeratePointsInRange:usingBlock:",
 );
+late final _sel_error = objc.registerName("error");
 late final _sel_findNearestPoint_nearObject_maxDistance_ = objc.registerName(
   "findNearestPoint:nearObject:maxDistance:",
 );
@@ -5394,6 +8689,10 @@ late final _sel_findProgressByPoint_nearestPoint_ = objc.registerName(
 );
 late final _sel_finishWithError_ = objc.registerName("finishWithError:");
 late final _sel_geoCenter = objc.registerName("geoCenter");
+late final _sel_getPolygons = objc.registerName("getPolygons");
+late final _sel_hasState_inDataSets_ = objc.registerName(
+  "hasState:inDataSets:",
+);
 late final _sel_imageScale_ = objc.registerName("imageScale:");
 late final _sel_imageSize_ = objc.registerName("imageSize:");
 late final _sel_imageWithData_scale_ = objc.registerName(
@@ -5432,9 +8731,12 @@ late final _sel_insertObject_atIndex_ = objc.registerName(
 late final _sel_insertObjects_atIndexes_ = objc.registerName(
   "insertObjects:atIndexes:",
 );
+late final _sel_isActivated = objc.registerName("isActivated");
+late final _sel_isCancelled = objc.registerName("isCancelled");
 late final _sel_isEmpty = objc.registerName("isEmpty");
 late final _sel_isKindOfClass_ = objc.registerName("isKindOfClass:");
 late final _sel_isLocaleSupported_ = objc.registerName("isLocaleSupported:");
+late final _sel_isoCode = objc.registerName("isoCode");
 late final _sel_lineCount = objc.registerName("lineCount");
 late final _sel_lineDistanceToPoint_nearestPoint_maxDistance_ = objc
     .registerName("lineDistanceToPoint:nearestPoint:maxDistance:");
@@ -5444,18 +8746,29 @@ late final _sel_loadResourceFromPath_name_ = objc.registerName(
 late final _sel_localesOrder = objc.registerName("localesOrder");
 late final _sel_localizedName_ = objc.registerName("localizedName:");
 late final _sel_localizedString_ = objc.registerName("localizedString:");
+late final _sel_location = objc.registerName("location");
 late final _sel_makeDisplayPointFromMapPoint_elevation_ = objc.registerName(
   "makeDisplayPointFromMapPoint:elevation:",
 );
 late final _sel_makeMapPointFromDisplayPoint_ = objc.registerName(
   "makeMapPointFromDisplayPoint:",
 );
+late final _sel_map = objc.registerName("map");
+late final _sel_mapID = objc.registerName("mapID");
+late final _sel_mapsAtPoint_ = objc.registerName("mapsAtPoint:");
 late final _sel_new = objc.registerName("new");
+late final _sel_notCachedVectorTilesAtBBox_ = objc.registerName(
+  "notCachedVectorTilesAtBBox:",
+);
 late final _sel_objectAtIndex_ = objc.registerName("objectAtIndex:");
 late final _sel_objectAtIndexedSubscript_ = objc.registerName(
   "objectAtIndexedSubscript:",
 );
+late final _sel_observeStates_tasks_ = objc.registerName(
+  "observeStates:tasks:",
+);
 late final _sel_origin = objc.registerName("origin");
+late final _sel_parent = objc.registerName("parent");
 late final _sel_parseFromResourcesWithError_ = objc.registerName(
   "parseFromResourcesWithError:",
 );
@@ -5483,17 +8796,23 @@ late final _sel_rangeOfPointsForLineAtIndex_ = objc.registerName(
   "rangeOfPointsForLineAtIndex:",
 );
 late final _sel_removeAllObjects = objc.registerName("removeAllObjects");
+late final _sel_removeDataSet_path_ = objc.registerName("removeDataSet:path:");
 late final _sel_removeObjectAtIndex_ = objc.registerName(
   "removeObjectAtIndex:",
 );
 late final _sel_removeObjectsAtIndexes_ = objc.registerName(
   "removeObjectsAtIndexes:",
 );
+late final _sel_removeObserver_ = objc.registerName("removeObserver:");
+late final _sel_requestElevationAtPoint_completion_ = objc.registerName(
+  "requestElevationAtPoint:completion:",
+);
 late final _sel_sample_count_result_ = objc.registerName(
   "sample:count:result:",
 );
 late final _sel_scale = objc.registerName("scale");
 late final _sel_segmentCount = objc.registerName("segmentCount");
+late final _sel_serverID = objc.registerName("serverID");
 late final _sel_setClampZoomMask_ = objc.registerName("setClampZoomMask:");
 late final _sel_setDrawAttributes_ = objc.registerName("setDrawAttributes:");
 late final _sel_setGlobalOptions_ = objc.registerName("setGlobalOptions:");
@@ -5503,13 +8822,33 @@ late final _sel_setOptions_defaultValue_ = objc.registerName(
 late final _sel_setTileDownloadingAllowed_ = objc.registerName(
   "setTileDownloadingAllowed:",
 );
+late final _sel_setTileRefreshTimeInterval_ = objc.registerName(
+  "setTileRefreshTimeInterval:",
+);
 late final _sel_setValue_forKey_ = objc.registerName("setValue:forKey:");
 late final _sel_sharedManager = objc.registerName("sharedManager");
+late final _sel_sizeOnDiskForDataSets_ = objc.registerName(
+  "sizeOnDiskForDataSets:",
+);
+late final _sel_sizeOnServerForDataSets_ = objc.registerName(
+  "sizeOnServerForDataSets:",
+);
+late final _sel_sortMaps_fromPoint_ = objc.registerName("sortMaps:fromPoint:");
+late final _sel_speed = objc.registerName("speed");
+late final _sel_stateForDataSet_ = objc.registerName("stateForDataSet:");
+late final _sel_subMaps = objc.registerName("subMaps");
 late final _sel_supportedLocales = objc.registerName("supportedLocales");
 late final _sel_systemSettings = objc.registerName("systemSettings");
+late final _sel_tempSizeOnDiskForDataSets_ = objc.registerName(
+  "tempSizeOnDiskForDataSets:",
+);
 late final _sel_tileDownloadingAllowed = objc.registerName(
   "tileDownloadingAllowed",
 );
+late final _sel_tileRefreshTimeInterval = objc.registerName(
+  "tileRefreshTimeInterval",
+);
+late final _sel_total = objc.registerName("total");
 late final _sel_trackDataByAppendingPoint_startingNewSegment_ = objc
     .registerName("trackDataByAppendingPoint:startingNewSegment:");
 late final _sel_trackDataByMergingSegments = objc.registerName(
@@ -5519,8 +8858,13 @@ late final _sel_type = objc.registerName("type");
 late final _sel_updateDrawAttributesOfVectorObject_ = objc.registerName(
   "updateDrawAttributesOfVectorObject:",
 );
+late final _sel_updateMapListWithCompletionBlock_ = objc.registerName(
+  "updateMapListWithCompletionBlock:",
+);
 late final _sel_valueForKey_ = objc.registerName("valueForKey:");
 late final _sel_valuesForKey_ = objc.registerName("valuesForKey:");
+late final _sel_vectorTileCacheSize = objc.registerName("vectorTileCacheSize");
+late final _sel_vectorTilesAtBBox_ = objc.registerName("vectorTilesAtBBox:");
 late final _sel_zoom = objc.registerName("zoom");
 typedef instancetype = ffi.Pointer<objc.ObjCObjectImpl>;
 typedef Dartinstancetype = objc.ObjCObject;

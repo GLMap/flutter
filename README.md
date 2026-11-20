@@ -107,9 +107,7 @@ import 'package:glmap/glmap.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await GLMapSDK.initialize(
-    apiKey: const String.fromEnvironment('GLMAP_API_KEY'),
-  );
+  GLMapManager.initialize(const String.fromEnvironment('GLMAP_API_KEY'));
 
   runApp(
     MaterialApp(
@@ -119,7 +117,7 @@ Future<void> main() async {
           initialCenter: const GLMapGeoPoint(42.4341, 19.26),
           initialZoom: 13,
           onCreated: (controller) {
-            GLMapSDK.tileDownloadingAllowed = true;
+            GLMapManager.tileDownloadingAllowed = true;
             controller.reloadTiles();
           },
         ),

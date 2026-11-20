@@ -3,6 +3,11 @@ package software.globus.flutter.core;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import globus.glmap.GLMapBBox;
+import globus.glmap.GLMapDownloadTask;
+import globus.glmap.GLMapError;
+import globus.glmap.GLMapInfo;
+import globus.glmap.GLMapManager;
 import globus.glmap.GLMapStyleParser;
 import globus.glmap.GLMapTrackData;
 import globus.glmap.GLMapVectorObject;
@@ -12,11 +17,14 @@ import globus.glmap.SVGRender;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStream;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 /** Helpers the Dart layer calls through JNI. Main thread only. */
 public final class GLMapCoreNative {
@@ -25,8 +33,35 @@ public final class GLMapCoreNative {
         String key(String asset);
     }
 
+    /** Callbacks implemented in Dart. The SDK calls Java adapters, never the Dart proxies themselves. */
+    public interface MapListCallback {
+        void call(boolean listUpdated, GLMapError error);
+    }
+
+    public interface FloatCallback {
+        void call(float value);
+    }
+
+    public interface DownloadEvents {
+        void progress(long total, long downloaded, double speed);
+
+        void finished(GLMapError error);
+    }
+
+    public interface TileCallback {
+        void call(long tile, GLMapError error);
+    }
+
+    public interface StateEvents {
+        void stateChanged(GLMapInfo map);
+
+        /** A download task event: 0 started, 1 progress, 2 finished. */
+        void downloadTask(int event, GLMapDownloadTask task);
+    }
+
     private static Context context;
     private static AssetKeys keys;
+    private static boolean initialized;
 
     private GLMapCoreNative() {}
 
@@ -34,6 +69,116 @@ public final class GLMapCoreNative {
         context = applicationContext;
         keys = assetKeys;
     }
+
+    public static boolean initialize(String apiKey) {
+        boolean result = GLMapManager.Initialize(context, apiKey, null);
+        if (result) initialized = true;
+        return result;
+    }
+
+    public static boolean isInitialized() { return initialized; }
+
+    /** The file a Flutter asset is copied to. Copies it when asked to and the copy is older than the installed application; null when that fails. */
+    public static String assetFile(String asset, boolean copy) {
+        try {
+            String key = keys.key(asset);
+            File root = new File(context.getFilesDir(), "glmap-assets").getCanonicalFile();
+            File file = new File(root, key).getCanonicalFile();
+            if (!file.getPath().startsWith(root.getPath() + File.separator)) return null;
+            if (!copy) return file.getPath();
+            long installed = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).lastUpdateTime;
+            if (file.isFile() && file.lastModified() >= installed) return file.getPath();
+            File directory = file.getParentFile();
+            if (!directory.isDirectory() && !directory.mkdirs()) return null;
+            File temporary = File.createTempFile("dataset-", ".tmp", directory);
+            try (InputStream input = context.getAssets().open(key); OutputStream output = new FileOutputStream(temporary)) {
+                byte[] buffer = new byte[65536];
+                for (int read; (read = input.read(buffer)) > 0;) output.write(buffer, 0, read);
+            } catch (IOException error) {
+                temporary.delete();
+                return null;
+            }
+            if (temporary.renameTo(file)) return file.getPath();
+            temporary.delete();
+            return null;
+        } catch (Exception error) {
+            return null;
+        }
+    }
+
+    public static void updateMapList(MapListCallback callback) { GLMapManager.UpdateMapList(callback::call); }
+
+    public static void elevationAtPoint(double lat, double lon, FloatCallback callback) { GLMapManager.ElevationAtPointAsync(lat, lon, callback::call); }
+
+    /** Downloads a data set of a bounding box into a file; returns the task id for GLMapManager.CancelDownloadTask. */
+    public static long downloadDataSet(int dataSet, String path, GLMapBBox bbox, DownloadEvents events) {
+        return GLMapManager.DownloadDataSet(dataSet, path, bbox, new GLMapManager.DownloadCallback() {
+            @Override
+            public void onProgress(long totalSize, long downloadedSize, double downloadSpeed) {
+                events.progress(totalSize, downloadedSize, downloadSpeed);
+            }
+
+            @Override
+            public void onFinished(GLMapError error) {
+                events.finished(error);
+            }
+        });
+    }
+
+    /** Caches tiles, reporting each one, until the returned flag is passed to cancelTiles. */
+    @SuppressWarnings("deprecation")
+    public static Object cacheTiles(long[] tiles, TileCallback callback) {
+        AtomicBoolean cancelled = new AtomicBoolean();
+        GLMapManager.CacheTiles(tiles, new GLMapManager.TileDownloadProgress() {
+            @Override
+            public boolean onSuccess(long tile) {
+                return report(tile, null);
+            }
+
+            @Override
+            public boolean onError(long tile, GLMapError error) {
+                return report(tile, error);
+            }
+
+            private boolean report(long tile, GLMapError error) {
+                if (cancelled.get()) return false;
+                callback.call(tile, error);
+                return true;
+            }
+        });
+        return cancelled;
+    }
+
+    public static void cancelTiles(Object request) { ((AtomicBoolean)request).set(true); }
+
+    /** Forwards map state and download task events until the returned listener is passed to removeStateListener. */
+    public static Object addStateListener(StateEvents events) {
+        GLMapManager.StateListener listener = new GLMapManager.StateListener() {
+            @Override
+            public void onStartDownloading(GLMapDownloadTask task) {
+                events.downloadTask(0, task);
+            }
+
+            @Override
+            public void onDownloadProgress(GLMapDownloadTask task) {
+                events.downloadTask(1, task);
+            }
+
+            @Override
+            public void onFinishDownloading(GLMapDownloadTask task) {
+                events.downloadTask(2, task);
+            }
+
+            @Override
+            public void onStateChanged(GLMapInfo map, int dataSet) {
+                events.stateChanged(map);
+            }
+        };
+        GLMapManager.addStateListener(listener);
+        return listener;
+    }
+
+    public static void removeStateListener(Object listener) { GLMapManager.removeStateListener((GLMapManager.StateListener)listener); }
 
     /** Java equality, which compares the native objects of SDK wrappers. */
     public static boolean same(Object first, Object second) { return first == second || (first != null && first.equals(second)); }

@@ -7,6 +7,7 @@ import 'package:glsearch/glsearch.dart';
 import 'package:glroute/glroute.dart';
 import 'package:integration_test/integration_test.dart';
 
+import 'package:glmap_example/demo/area_downloads.dart';
 import 'package:glmap_example/demo/common.dart';
 import 'package:glmap_example/demo/routing_examples.dart';
 
@@ -17,9 +18,8 @@ void main() {
   testWidgets('restores downloaded data and routes offline after relaunch', (
     tester,
   ) async {
-    await GLMapSDK.initialize(
-      apiKey: const String.fromEnvironment('GLMAP_API_KEY'),
-    );
+    GLMapManager.initialize(const String.fromEnvironment('GLMAP_API_KEY'));
+    await restoreAreas();
     final found = await GLSearch.search(
       'Podgorica',
       center: podgorica,
@@ -100,7 +100,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
     }
     expect(map, isNotNull);
-    GLMapSDK.tileDownloadingAllowed = false;
+    GLMapManager.tileDownloadingAllowed = false;
     map!
       ..reloadTiles()
       ..mapGeoCenter = const GLMapGeoPoint(42.446, 19.271)

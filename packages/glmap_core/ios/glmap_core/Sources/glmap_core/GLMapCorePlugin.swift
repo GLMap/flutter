@@ -1,7 +1,14 @@
 import Flutter
+import GLMapCore
+import GLMapCoreSwift
+
 public final class GLMapCorePlugin: NSObject, FlutterPlugin {
-    private let service:SdkBridge
-    private init(registrar:FlutterPluginRegistrar) { service=SdkBridge(registrar:registrar); super.init() }
-    public static func register(with registrar:FlutterPluginRegistrar) { registrar.publish(GLMapCorePlugin(registrar:registrar)) }
-    public func detachFromEngine(for registrar:FlutterPluginRegistrar) { service.detach(); CoreResources.release(registrar.messenger()) }
+    public static func register(with registrar:FlutterPluginRegistrar) { registrar.publish(GLMapCorePlugin()) }
+    public func detachFromEngine(for registrar:FlutterPluginRegistrar) { CoreResources.release(registrar.messenger()) }
+}
+
+/// Activates the SDK with the world map, fonts and default style bundled with the Swift package.
+@_cdecl("GlobusFlutterCoreActivate")
+public func activateCore(_ apiKey: UnsafePointer<CChar>) -> Bool {
+    GLMapManager.activate(apiKey: String(cString: apiKey))
 }
