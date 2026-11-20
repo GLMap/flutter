@@ -5,5 +5,5 @@ class GLMapCorePlugin: FlutterPlugin {
         val assets=binding.flutterAssets
         GLMapCoreNative.attach(binding.applicationContext) { assets.getAssetFilePathByName(it) }
     }
-    override fun onDetachedFromEngine(binding:FlutterPlugin.FlutterPluginBinding) { CoreResources.release(binding.binaryMessenger) }
+    override fun onDetachedFromEngine(binding:FlutterPlugin.FlutterPluginBinding) {}
 }

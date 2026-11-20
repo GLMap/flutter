@@ -8,8 +8,19 @@ import 'package:flutter/services.dart';
 import 'package:glmap/glmap.dart';
 import 'package:geolocator/geolocator.dart';
 
+/// A box of latitudes and longitudes in degrees.
+class GeoBounds {
+  const GeoBounds({
+    required this.south,
+    required this.west,
+    required this.north,
+    required this.east,
+  });
+  final double south, west, north, east;
+}
+
 const podgorica = GLMapGeoPoint(42.4341, 19.26);
-const townBounds = GLMapBounds(
+const townBounds = GeoBounds(
   south: 42.42,
   west: 19.24,
   north: 42.45,
@@ -75,7 +86,7 @@ GLMapImage centeredImage(GLMapBitmap bitmap, {int drawOrder = 3}) =>
       ..setImage(bitmap)
       ..offset = Offset(bitmap.width / 2, bitmap.height / 2);
 
-GLMapBBox bboxOf(GLMapBounds bounds) => GLMapBBox.fromPoints([
+GLMapBBox bboxOf(GeoBounds bounds) => GLMapBBox.fromPoints([
   GLMapPoint.fromGeoPoint(GLMapGeoPoint(bounds.south, bounds.west)),
   GLMapPoint.fromGeoPoint(GLMapGeoPoint(bounds.north, bounds.east)),
 ]);
@@ -94,16 +105,6 @@ String pointGeoJson(List<GLMapGeoPoint> points) => jsonEncode({
       },
   ],
 });
-
-/// Latitude, longitude pairs from the longitude, latitude pairs of a route.
-Float64List latLon(Float64List lonLat) {
-  final result = Float64List(lonLat.length);
-  for (var i = 0; i < lonLat.length; i += 2) {
-    result[i] = lonLat[i + 1];
-    result[i + 1] = lonLat[i];
-  }
-  return result;
-}
 
 /// Routine screen layout only. Each example owns its SDK calls and UI state.
 abstract class MapDemoState<T extends StatefulWidget> extends State<T> {

@@ -263,7 +263,7 @@ class _ZoomToBBoxDemoState extends MapDemoState<ZoomToBBoxDemo> {
         'Fit Montenegro',
         () async => fit(
           bboxOf(
-            const GLMapBounds(
+            const GeoBounds(
               south: 41.85,
               west: 18.43,
               north: 43.57,

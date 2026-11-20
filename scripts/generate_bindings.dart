@@ -1,4 +1,4 @@
-// Regenerates the JNI and Objective-C bindings of glmap_core, glmap and glsearch from the
+// Regenerates the JNI and Objective-C bindings of glmap_core, glmap, glsearch and glroute from the
 // native SDK pinned in native-sdk.json: dart run scripts/generate_bindings.dart
 import 'dart:convert';
 import 'dart:io';
@@ -50,7 +50,7 @@ class NativeSdk {
       '${root.path}/.dart_tool/glmap_native_sdk/$version',
     );
     final jars = <String, File>{};
-    for (final module in ['glmapcore', 'glmap', 'glsearch']) {
+    for (final module in ['glmapcore', 'glmap', 'glsearch', 'glroute']) {
       final jar = File('${cache.path}/$module/classes.jar');
       if (!jar.existsSync()) {
         final aar = File('${cache.path}/$module.aar');
@@ -74,7 +74,7 @@ class NativeSdk {
     }
     final frameworks = <String, Directory>{};
     String? manifest;
-    for (final module in ['GLMapCore', 'GLMap', 'GLSearch']) {
+    for (final module in ['GLMapCore', 'GLMap', 'GLSearch', 'GLRoute']) {
       final bundle = local != null
           ? Directory('$local/ios/$module.xcframework')
           : Directory('${cache.path}/$module.xcframework');
@@ -133,6 +133,11 @@ const hiddenClasses = [
   r'globus.glmap.GLMapViewRenderer$Renderer',
   r'globus.glsearch.GLSearch$',
   r'globus.glsearch.GLSearchRequest$',
+  r'globus.glroute.GLRoute$',
+  r'globus.glroute.GLRouteManeuver$',
+  r'globus.glroute.GLRoutePoint$',
+  r'globus.glroute.GLRouteRequest$',
+  r'globus.glroute.GLRouteElevation$',
   r'android.graphics.Bitmap$',
 ];
 
@@ -285,9 +290,11 @@ Future<void> main() async {
   final core = sdk.jars['glmapcore']!;
   final map = sdk.jars['glmap']!;
   final search = sdk.jars['glsearch']!;
+  final route = sdk.jars['glroute']!;
   final coreFramework = sdk.frameworks['GLMapCore']!;
   final mapFramework = sdk.frameworks['GLMap']!;
   final searchFramework = sdk.frameworks['GLSearch']!;
+  final routeFramework = sdk.frameworks['GLRoute']!;
 
   await generateJni(
     package: 'glmap_core',
@@ -524,6 +531,141 @@ Future<void> main() async {
     },
   );
 
+  await generateJni(
+    package: 'glroute',
+    jars: [route, core],
+    classes: [
+      'software.globus.flutter.glroute.GLRouteNative',
+      'globus.glroute.GLRoute',
+      'globus.glroute.GLRouteRequest',
+      'globus.glroute.GLRoutePoint',
+      'globus.glroute.GLRouteManeuver',
+      'globus.glroute.GLRouteTracker',
+      'globus.glroute.GLRouteElevation',
+      'globus.glroute.GLRouteBuilder',
+      'globus.glroute.CostingOptions',
+      'globus.glmap.MapPoint',
+      'globus.glmap.GLMapBBox',
+    ],
+    allowed: {
+      'globus.glmap.MapPoint': {'x', 'y'},
+      'globus.glmap.GLMapBBox': {'origin_x', 'origin_y', 'size_x', 'size_y'},
+      'globus.glroute.GLRoute': {
+        'getNumberOfTargetPoints',
+        'getTargetPoint',
+        'getTrackData',
+        'getLanguage',
+        'getLength',
+        'getDuration',
+        'getNumberOfLegs',
+        'getLengthOfLeg',
+        'getDurationOfLeg',
+        'getManeuvers',
+        'getHeightData',
+        'getAlternates',
+        'ParseFromJSON',
+        'toJSON',
+        'getNextShortInstruction',
+        'getApproachAlert',
+      },
+      'globus.glroute.GLRouteRequest': {
+        'cancel',
+        'setRequestID',
+        'setAutoWithOptions',
+        'setBicycleWithOptions',
+        'setPedestrianWithOptions',
+        'setStraightWithOptions',
+        'setBusWithOptions',
+        'setBikeshareWithOptions',
+        'setTruckWithOptions',
+        'setTaxiWithOptions',
+        'setMotorScooterWithOptions',
+        'setMotorcycleWithOptions',
+        'setOptimize',
+        'getOptimize',
+        'getMode',
+        'setUnitSystem',
+        'getUnitSystem',
+        'setLocale',
+        'getLocale',
+        'getJson',
+        'setAlternates',
+        'getAlternates',
+      },
+      'globus.glroute.GLRoutePoint': {
+        'lat',
+        'lon',
+        'heading',
+        'type',
+        'originalIndex',
+      },
+      'globus.glroute.GLRouteManeuver': {
+        'getType',
+        'getIndex',
+        'getLength',
+        'getTime',
+        'getInstruction',
+        'getStartPoint',
+        'getEndPoint',
+        'getRoundaboutExitCount',
+        'getLine',
+        'getLineStartIndex',
+        'getLineEndIndex',
+        'getLanesCount',
+        'getTurnDirectionsAtLane',
+        'getValidTurnAtLane',
+        'getActiveTurnAtLane',
+      },
+      'globus.glroute.GLRouteTracker': {
+        'updateLocation',
+        'getDistanceToNextManeuver',
+        'getDistanceToLastPoint',
+        'getRemainingDistance',
+        'getDistanceFromRoute',
+        'isOnRoute',
+        'getRemainingDuration',
+        'getBearingAngleOnRoute',
+        'getLocationOnRoute',
+        'getProgressIndex',
+        'getCurrentTargetPointIndex',
+        'setCurrentTargetPointIndex',
+        'setCurrentRoute',
+        'getCurrentRoute',
+        'didPassRoute',
+      },
+      'globus.glroute.GLRouteElevation': {
+        'cancelRequest',
+        'getMin',
+        'getMax',
+        'getHeightAtIndex',
+      },
+      'globus.glroute.GLRouteBuilder': {
+        'setLanguage',
+        'setManeuverTime',
+        'setManeuverInstruction',
+        'addLane',
+        'build',
+      },
+      // The option classes are plain fields; their JSON form stays inside the SDK.
+      'globus.glroute.CostingOptions': {},
+    },
+    blocked: {
+      for (final options in [
+        'Penalties',
+        'Road',
+        'Vehicle',
+        'Auto',
+        'Truck',
+        'Bicycle',
+        'MotorScooter',
+        'Motorcycle',
+        'Pedestrian',
+        'Straight',
+      ])
+        'globus.glroute.CostingOptions\$$options': {'write'},
+    },
+  );
+
   const values = <String>{
     'GLMapPointMakeFromGeoCoordinates',
     'GLMapGeoPointFromMapPoint',
@@ -694,6 +836,146 @@ Future<void> main() async {
         'parent',
         'refObject',
         'fillObjectCategory:',
+      },
+    },
+  );
+  await generateObjC(
+    package: 'glroute',
+    target: 'GLRouteFlutterNative',
+    frameworks: [coreFramework, routeFramework],
+    interfaces: {
+      'GLRouteFlutterNative',
+      'GLRoute',
+      'GLRouteRequest',
+      'GLRouteManeuver',
+      'GLRouteTracker',
+      'GLRouteElevation',
+      'GLRouteBuilder',
+    },
+    enums: {
+      'GLRouteMode',
+      'GLUnitSystem',
+      'GLManeuverType',
+      'GLRoutePointType',
+      'GLRouteBikeType',
+      'GLRoutePedestrianType',
+      'GLRouteTurnLaneMask',
+    },
+    methods: {
+      'GLRoute': {
+        'alloc',
+        'initWithJSON:',
+        'trackDataWithColor:',
+        'targetPointAtIndex:',
+        'targetPointsCount',
+        'lengthOfLeg:',
+        'durationOfLeg:',
+        'legsCount',
+        'length',
+        'duration',
+        'bbox',
+        'numberOfPoints',
+        'getApproachAlert:distance:',
+        'allManeuvers',
+        'language',
+        'heightData',
+        'alternates',
+        'toJSON',
+      },
+      'GLRouteRequest': {
+        'alloc',
+        'init',
+        'startOnlineWithCompletion:',
+        'startOfflineWithConfig:completion:',
+        'cancel:',
+        'addPoint:',
+        'addExcludeLocation:',
+        'addExcludePolygon:count:',
+        'setRequestID:',
+        'setModeWithDefaultOptions:',
+        'setAutoWithOptions:',
+        'setBicycleWithOptions:',
+        'setPedestrianWithOptions:',
+        'setBusWithOptions:',
+        'setBikeshareWithOptions:',
+        'setTruckWithOptions:',
+        'setTaxiWithOptions:',
+        'setMotorScooterWithOptions:',
+        'setMotorcycleWithOptions:',
+        'optimize',
+        'setOptimize:',
+        'mode',
+        'unitSystem',
+        'setUnitSystem:',
+        'setLocale:',
+        'alternates',
+        'setAlternates:',
+      },
+      'GLRouteManeuver': {
+        'type',
+        'startPoint',
+        'endPoint',
+        'index',
+        'roundaboutExitCount',
+        'line',
+        'lineStartIndex',
+        'lineEndIndex',
+        'lanesCount',
+        'turnDirectionsAtLane:',
+        'validTurnAtLane:',
+        'activeTurnAtLane:',
+        'shortInstruction',
+        'transitionInstruction',
+        'verbalPreTransitionInstruction',
+        'verbalTransitionInstruction',
+        'verbalPostTransitionInstruction',
+        'length',
+        'time',
+      },
+      'GLRouteTracker': {
+        'alloc',
+        'initWithRoutes:currentRoute:',
+        'updateLocation:userBearing:',
+        'didPassPoint:maxDistance:',
+        'didPassRoute:',
+        'bboxForSegment:',
+        'onRoute',
+        'currentRoute',
+        'setCurrentRoute:',
+        'locationOnRoute',
+        'progressIndex',
+        'distanceFromRoute',
+        'bearingAngleOnRoute',
+        'distanceToNextManeuver',
+        'distanceToLastPoint',
+        'currentTargetPointIndex',
+        'setCurrentTargetPointIndex:',
+        'nextShortInstruction',
+        'remainingDistance',
+        'remainingDuration',
+      },
+      'GLRouteElevation': {
+        'requestHeightForRoute:completionBlock:',
+        'requestOfflineHeightForRoute:allowPartial:completionBlock:',
+        'cancelRequest:',
+        'min',
+        'max',
+      },
+      'GLRouteBuilder': {
+        'alloc',
+        'init',
+        'setLanguage:',
+        'addTargetPoint:',
+        'addManeuver:points:heights:numberOfPoints:',
+        'addLine:',
+        'setManeuverTime:',
+        'setManeuverShortInstruction:',
+        'setManeuverTransitionInstruction:',
+        'setManeuverVerbalPreTransitionInstruction:',
+        'setManeuverVerbalTransitionInstruction:',
+        'setManeuverVerbalPostTransitionInstruction:',
+        'addLane:valid:active:',
+        'build',
       },
     },
   );

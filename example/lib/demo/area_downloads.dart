@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:glmap/glmap.dart';
 import 'package:path_provider/path_provider.dart';
 
-import 'common.dart' show bboxOf;
+import 'common.dart' show GeoBounds, bboxOf;
 
 // The demos keep downloaded areas in the application's files. A finished file is
 // named after its bounds, so the areas can be registered again on the next start.
@@ -40,7 +40,7 @@ Future<void> restoreAreas() async {
       GLMapInfoDataSet.values[dataSet],
       entry,
       bboxOf(
-        GLMapBounds(
+        GeoBounds(
           south: bounds[0],
           west: bounds[1],
           north: bounds[2],
@@ -69,7 +69,7 @@ class AreaProgress {
 /// Downloads data sets of an area, keeps them in the application's files and registers them with the SDK.
 class AreaDownload {
   AreaDownload(
-    GLMapBounds bounds, {
+    GeoBounds bounds, {
     Set<GLMapInfoDataSet> dataSets = GLMapInfoDataSet.all,
   }) {
     result = _run(bounds, dataSets);
@@ -93,7 +93,7 @@ class AreaDownload {
     }
   }
 
-  Future<void> _run(GLMapBounds bounds, Set<GLMapInfoDataSet> dataSets) async {
+  Future<void> _run(GeoBounds bounds, Set<GLMapInfoDataSet> dataSets) async {
     try {
       final directory = await _areaDirectory();
       await Future.wait([
@@ -106,7 +106,7 @@ class AreaDownload {
 
   Future<void> _download(
     Directory directory,
-    GLMapBounds bounds,
+    GeoBounds bounds,
     GLMapInfoDataSet dataSet,
   ) async {
     final bbox = bboxOf(bounds);

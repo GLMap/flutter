@@ -48,27 +48,34 @@ void main() {
       request.cancel();
       locale.dispose();
     }
-    for (final mode in GLMapRouteMode.values) {
-      final request = GLRouteSDK.route(
-        start: sampleLine.first,
-        end: sampleLine.last,
-        mode: mode,
-      );
-      GLMapRoute? route;
+    for (final mode in [
+      GLRouteMode.auto,
+      GLRouteMode.bicycle,
+      GLRouteMode.pedestrian,
+    ]) {
+      final request = GLRouteRequest()
+        ..addPoint(GLRoutePoint(sampleLine.first))
+        ..addPoint(GLRoutePoint(sampleLine.last))
+        ..setModeWithDefaultOptions(mode);
+      GLRoute? route;
       try {
-        route = await request.result.timeout(const Duration(seconds: 60));
-        expect(route.distance, inExclusiveRange(1000, 20000));
+        route = await request.startOnline().timeout(
+          const Duration(seconds: 60),
+        );
+        expect(route.length, inExclusiveRange(1000, 20000));
         expect(route.duration, greaterThan(0));
-        expect(route.lonLat.length, greaterThan(10));
-        final start = GLMapGeoPoint(route.lonLat[1], route.lonLat[0]);
-        final state = await route.updateLocation(start);
-        expect(state.onRoute, isTrue);
+        final points = route.points();
+        expect(points.length, greaterThan(10));
+        final tracker = GLRouteTracker(route);
+        tracker.updateLocation(GLMapPoint(points[0], points[1]).toGeoPoint());
+        expect(tracker.onRoute, isTrue);
+        tracker.dispose();
         debugPrint(
-          'ONLINE_ROUTE_PASS mode=${mode.name} distance=${route.distance} seconds=${route.duration} points=${route.lonLat.length ~/ 2}',
+          'ONLINE_ROUTE_PASS mode=${mode.name} distance=${route.length} seconds=${route.duration} points=${points.length ~/ 2}',
         );
       } finally {
-        await request.cancel();
-        await route?.close();
+        request.dispose();
+        route?.dispose();
       }
     }
   }, timeout: const Timeout(Duration(minutes: 4)));
@@ -89,7 +96,7 @@ void main() {
     final delta = DateTime.now().microsecondsSinceEpoch % 1000000 / 1e12;
     final events = <AreaProgress>[];
     final request = AreaDownload(
-      GLMapBounds(south: 42.42, west: 19.24 + delta, north: 42.45, east: 19.28),
+      GeoBounds(south: 42.42, west: 19.24 + delta, north: 42.45, east: 19.28),
       dataSets: {GLMapInfoDataSet.map},
     );
     final subscription = request.progress.listen(events.add);
@@ -158,22 +165,21 @@ void main() {
     final found = places.length;
     places.dispose();
     expect(found, greaterThan(0));
-    final pending = GLRouteSDK.route(
-      start: sampleLine.first,
-      end: sampleLine.last,
-      offline: true,
-      offlineConfig: await rootBundle.loadString('assets/valhalla.json'),
-    );
-    GLMapRoute? route;
+    final pending = GLRouteRequest()
+      ..addPoint(GLRoutePoint(sampleLine.first))
+      ..addPoint(GLRoutePoint(sampleLine.last));
+    GLRoute? route;
     try {
-      route = await pending.result.timeout(const Duration(seconds: 60));
-      expect(route.distance, inExclusiveRange(1000, 20000));
+      route = await pending
+          .startOffline(await rootBundle.loadString('assets/valhalla.json'))
+          .timeout(const Duration(seconds: 60));
+      expect(route.length, inExclusiveRange(1000, 20000));
       debugPrint(
-        'DOWNLOADED_OFFLINE_PASS places=$found distance=${route.distance} points=${route.lonLat.length ~/ 2}',
+        'DOWNLOADED_OFFLINE_PASS places=$found distance=${route.length} points=${route.points().length ~/ 2}',
       );
     } finally {
-      await pending.cancel();
-      await route?.close();
+      pending.dispose();
+      route?.dispose();
     }
   }, timeout: const Timeout(Duration(minutes: 5)));
 

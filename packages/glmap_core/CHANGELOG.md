@@ -1,6 +1,8 @@
 ## Unreleased
 
 - Pin the released native GLMap Core 2.3.1 artifacts on Android and iOS.
+- Remove `GLMapRequest`, `GLMapBounds` and `GLMapTrackSource`, which only the
+  former route facade used.
 
 ## 0.1.0-beta.1
 

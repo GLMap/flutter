@@ -2,7 +2,7 @@ part of 'core.dart';
 
 /// Points of a track with a colour per point.
 class GLMapTrackData extends _Native {
-  GLMapTrackData._(super.native);
+  GLMapTrackData._(super.native, {super.owned});
 
   /// A track from packed x, y pairs in internal map units, coloured by [colors] (ARGB per point) or [color].
   factory GLMapTrackData.fromPoints(

@@ -45,7 +45,7 @@ enum GLMapVectorObjectType {
 
 /// A geometry with tags.
 class GLMapVectorObject extends _Native {
-  GLMapVectorObject._(super.native);
+  GLMapVectorObject._(super.native, {super.owned});
 
   /// Parses GeoJSON; throws a [GLMapException] when the text is not valid.
   static GLMapVectorObjectList createFromGeoJSON(String geoJson) {

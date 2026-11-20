@@ -12,8 +12,11 @@ abstract class GLNativeObject {
 }
 
 abstract class _Native implements GLNativeObject {
-  _Native(Object native) : _handle = native;
+  _Native(Object native, {this._owned = true}) : _handle = native;
   Object? _handle;
+
+  /// False for a Java object that another native object keeps: [dispose] drops the reference only.
+  final bool _owned;
 
   Object get _n =>
       _handle ??
@@ -30,7 +33,7 @@ abstract class _Native implements GLNativeObject {
     final handle = _handle;
     if (handle == null) return;
     _handle = null;
-    _release(handle);
+    _owned ? _release(handle) : _unref(handle);
   }
 
   @override
@@ -66,6 +69,11 @@ void _release(Object handle) {
     (handle as objc.ObjCObject).ref.release();
   }
 }
+
+/// Drops the reference to a native object without ending the life of a Java object.
+void _unref(Object handle) => handle is jni.JObject
+    ? handle.release()
+    : (handle as objc.ObjCObject).ref.release();
 
 String _dart(jni.JString? value) => value!.toDartString(releaseOriginal: true);
 

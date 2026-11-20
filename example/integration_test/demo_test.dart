@@ -11,6 +11,7 @@ import 'package:integration_test/integration_test.dart';
 
 import 'package:glmap_example/main.dart' as demo;
 import 'package:glmap_example/demo/common.dart';
+import 'package:glmap_example/demo/routing_examples.dart';
 
 import 'support.dart' show rendered;
 
@@ -69,47 +70,52 @@ void main() {
       ),
     );
     if (settled is GLMapVectorObjectList) settled.dispose();
-    final failedRoute = GLRouteSDK.route(
-      start: sampleLine.first,
-      end: sampleLine.last,
-      offline: true,
-      offlineConfig: await rootBundle.loadString('assets/valhalla.json'),
-    );
-    final routeOutcome = failedRoute.result.then<Object>(
-      (value) => value,
-      onError: (Object e) => e,
-    );
-    await failedRoute.cancel();
+    final request = GLRouteRequest()
+      ..addPoint(GLRoutePoint(sampleLine.first))
+      ..addPoint(GLRoutePoint(sampleLine.last));
+    final routeOutcome = request
+        .startOffline(await rootBundle.loadString('assets/valhalla.json'))
+        .then<Object>((value) => value, onError: (Object e) => e);
+    request.cancel();
     final cancelled = await routeOutcome.timeout(const Duration(seconds: 10));
-    if (cancelled is GLMapRoute) await cancelled.close();
-    expect(cancelled, anyOf(isA<GLMapRoute>(), isA<PlatformException>()));
-    final route = await GLRouteSDK.buildRoute([
-      GLMapRouteStep(
-        points: sampleLine.sublist(0, 3),
-        instruction: 'Continue to the crossing',
-        duration: 120,
-      ),
-      GLMapRouteStep(
-        points: sampleLine.sublist(2),
-        instruction: 'Turn right toward the finish',
-        turn: GLMapTurn.right,
-        duration: 140,
-      ),
-    ]);
-    expect(route.distance, greaterThan(1000));
+    expect(
+      cancelled,
+      isA<GLMapException>().having((e) => e.isCancelled, 'cancelled', true),
+    );
+    request.dispose();
+    final route = buildSampleRoute();
+    final distance = route.length;
+    expect(distance, greaterThan(1000));
     expect(route.duration, closeTo(260, 1));
-    expect(route.lonLat.length, greaterThanOrEqualTo(10));
-    final start = await route.updateLocation(sampleLine.first);
-    final middle = await route.updateLocation(sampleLine[2]);
-    final finish = await route.updateLocation(sampleLine.last);
-    expect(start.onRoute, isTrue);
-    expect(middle.progress, greaterThan(start.progress));
-    expect(finish.remainingDistance, lessThan(start.remainingDistance));
-    expect(finish.remainingDistance, lessThan(10));
-    await route.close();
-    await expectLater(route.updateLocation(sampleLine.first), throwsStateError);
+    expect(route.points().length, greaterThanOrEqualTo(10));
+    final tracker = GLRouteTracker(route);
+    // Progress and what is left of the route at a position.
+    (double, double) at(GLMapGeoPoint point) {
+      tracker.updateLocation(point);
+      expect(tracker.onRoute, isTrue);
+      return (tracker.progressIndex, tracker.remainingDistance);
+    }
+
+    final start = at(sampleLine.first);
+    final middle = at(sampleLine[2]);
+    final finish = at(sampleLine.last);
+    expect(middle.$1, greaterThan(start.$1));
+    expect(finish.$2, lessThan(start.$2));
+    expect(finish.$2, lessThan(10));
+    tracker.dispose();
+    route.dispose();
+    expect(
+      () => route.length,
+      throwsA(
+        isA<GLMapException>().having(
+          (e) => e.kind,
+          'kind',
+          GLMapErrorKind.disposed,
+        ),
+      ),
+    );
     debugPrint(
-      'DEMO_SERVICES_PASS places=${names.length}, distance=${route.distance}, progress=${start.progress}/${middle.progress}/${finish.progress}',
+      'DEMO_SERVICES_PASS places=${names.length}, distance=$distance, progress=${start.$1}/${middle.$1}/${finish.$1}',
     );
   });
 

@@ -28,29 +28,31 @@ void main() {
     final found = places.length;
     places.dispose();
     expect(found, greaterThan(0));
-    final request = GLRouteSDK.route(
-      start: sampleLine.first,
-      end: sampleLine.last,
-      offline: true,
-      offlineConfig: await rootBundle.loadString('assets/valhalla.json'),
-    );
-    final route = await request.result.timeout(const Duration(seconds: 60));
+    final request = GLRouteRequest()
+      ..addPoint(GLRoutePoint(sampleLine.first))
+      ..addPoint(GLRoutePoint(sampleLine.last));
+    final route = await request
+        .startOffline(await rootBundle.loadString('assets/valhalla.json'))
+        .timeout(const Duration(seconds: 60));
+    request.dispose();
+    final tracker = GLRouteTracker(route);
     try {
-      expect(route.distance, inExclusiveRange(1000, 20000));
-      final start = await route.updateLocation(
-        GLMapGeoPoint(route.lonLat[1], route.lonLat[0]),
+      expect(route.length, inExclusiveRange(1000, 20000));
+      final points = route.points();
+      tracker.updateLocation(GLMapPoint(points[0], points[1]).toGeoPoint());
+      expect(tracker.onRoute, isTrue);
+      final start = tracker.progressIndex;
+      tracker.updateLocation(
+        GLMapPoint(points[points.length - 2], points.last).toGeoPoint(),
       );
-      final end = await route.updateLocation(
-        GLMapGeoPoint(route.lonLat.last, route.lonLat[route.lonLat.length - 2]),
-      );
-      expect(start.onRoute, isTrue);
-      expect(end.progress, greaterThan(start.progress));
-      expect(end.remainingDistance, lessThan(10));
+      expect(tracker.progressIndex, greaterThan(start));
+      expect(tracker.remainingDistance, lessThan(10));
       debugPrint(
-        'OFFLINE_RELAUNCH_PASS places=$found distance=${route.distance} progress=${start.progress}/${end.progress}',
+        'OFFLINE_RELAUNCH_PASS places=$found distance=${route.length} progress=$start/${tracker.progressIndex}',
       );
     } finally {
-      await route.close();
+      tracker.dispose();
+      route.dispose();
     }
 
     Future<void> settle() async {

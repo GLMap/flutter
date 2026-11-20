@@ -15,13 +15,12 @@ repositories {
 android {
     namespace = "software.globus.flutter.glroute"
     compileSdk = 36
-    defaultConfig { minSdk = 24 }
+    defaultConfig { minSdk = 24; consumerProguardFiles("consumer-rules.pro") }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
-    sourceSets.getByName("main").java.srcDir("src/main/kotlin")
+    sourceSets.getByName("main").java.srcDirs("src/main/kotlin", "src/main/java")
 }
 kotlin { compilerOptions { jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17 } }
 dependencies {
     implementation("globus:glroute:$sdkVersion")
     implementation(project(":glmap_core"))
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
 }

@@ -15,7 +15,6 @@ import 'ios/bindings.g.dart' as i;
 part 'bitmap.dart';
 part 'error.dart';
 part 'interop.dart';
-part 'legacy.dart';
 part 'manager.dart';
 part 'map_info.dart';
 part 'native.dart';

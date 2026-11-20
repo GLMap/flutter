@@ -18,8 +18,12 @@ abstract final class GLMapCoreInterop {
   static int hash(Object? handle) => _hash(handle);
 
   static GLMapViewState viewState(Object native) => GLMapViewState._(native);
-  static GLMapVectorObject vectorObject(Object native) =>
-      GLMapVectorObject._(native);
+
+  /// [owned] is false for a Java object that another native object keeps and returns again.
+  static GLMapVectorObject vectorObject(Object native, {bool owned = true}) =>
+      GLMapVectorObject._(native, owned: owned);
+  static GLMapTrackData trackData(Object native, {bool owned = true}) =>
+      GLMapTrackData._(native, owned: owned);
   static GLMapVectorObjectList vectorObjectList(Object native) =>
       GLMapVectorObjectList._(native);
 

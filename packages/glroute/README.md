@@ -1,7 +1,7 @@
 # glroute
 
-Road routing, custom-route construction, maneuvers and route tracking for Flutter
-on Android and iOS. Depends on `glmap_core`, not on Map or Search, and can run
+Road routing, custom routes, maneuvers and route tracking for Flutter on Android
+and iOS. Depends on `glmap_core`, not on the Map or Search packages. Routing runs
 without a map widget or renderer.
 
 ## Installation
@@ -15,50 +15,110 @@ flutter pub add glroute
 ## Requirements
 
 Flutter 3.47.4+, Dart `^3.13.3`, Android API 24+ and iOS 16.4+.
+Android builds also need SDK Platform 35 and NDK 28.2.13676358 for `package:jni`.
 The plugin depends on native GLRoute 2.3.1. Follow the
 [Android/iOS host setup](../../README.md#2-configure-the-native-host) before
 running your app.
 
-## Build and track a route
+## Request a route
 
-Call `GLMapManager.initialize` before calling route APIs. A custom route uses the supplied
-geometry and does not perform road routing or require a service request:
+Call `GLMapManager.initialize` first. A `GLRouteRequest` takes the points of the
+route and a travel mode, and is answered by the online routing service or by the
+routing engine on the device:
 
 ```dart
 import 'package:glroute/glroute.dart';
 
-Future<GLMapNavigationState> trackCustomRoute() async {
-  const start = GLMapGeoPoint(42.43, 19.25);
-  const end = GLMapGeoPoint(42.44, 19.27);
-  final route = await GLRouteSDK.buildRoute([
-    const GLMapRouteStep(
-      points: [start, end],
-      instruction: 'Continue',
-      duration: 30,
-    ),
-  ]);
+Future<GLRoute> cycle(GLMapGeoPoint from, GLMapGeoPoint to) async {
+  final request = GLRouteRequest()
+    ..addPoint(GLRoutePoint(from))
+    ..addPoint(GLRoutePoint(to))
+    ..setBicycleWithOptions(CostingOptionsBicycle()..useHills = 0.2);
   try {
-    return await route.updateLocation(start);
+    return await request.startOnline();
   } finally {
-    await route.close();
+    request.dispose();
   }
 }
 ```
 
-## Road routing and lifetime
+- `setModeWithDefaultOptions(GLRouteMode)` selects a mode; the setters such as
+  `setAutoWithOptions`, `setTruckWithOptions` and `setPedestrianWithOptions` also
+  take its costing options. A number left at NaN keeps the default of the
+  routing engine. `alternates`, `optimize`, `locale` and `unitSystem` shape the
+  answer; `json` shows the request as the routing engine receives it.
+- `startOnline()` needs a valid API key and network access. `startOffline(config)`
+  needs downloaded navigation data for the points and a configuration of the
+  Valhalla routing engine as a JSON text; the demo passes the contents of its
+  `assets/valhalla.json`. `GLRouteMode.straight` connects the points with straight
+  lines and needs neither.
+- `cancel()` stops what the request has started: the pending futures fail with a
+  `GLMapException` of kind `cancelled`.
+- A `GLRoute` has its `length` in metres, its `duration` in seconds, its legs
+  and target points, its `maneuvers` with the texts to show and to speak and the
+  lanes of a turn, and `alternates` when the request asked for them.
+  `toJSON()` and `GLRoute.fromJSON` store and restore a route.
+- `trackData(color)` returns the line of the route as a Core `GLMapTrackData`,
+  which a `GLMapTrack` of the Map package draws; `points()` returns it as packed
+  coordinates.
+- A route owns native memory: `dispose()` it when it is no longer needed. Its
+  maneuvers and alternates are released with it.
 
-- `GLRouteSDK.route` returns a cancellable `GLMapRequest<GLMapRoute>`. Select car,
-  bicycle or pedestrian through `GLMapRouteMode`.
-- Online road routing requires a valid API key and network access.
-- Offline road routing requires downloaded navigation data and `offlineConfig`
-  containing a compatible Valhalla configuration. The demo bundles
-  `assets/valhalla.json` and passes its contents to the API.
-- A returned `GLMapRoute` owns native state. Release it with `close()` when no
-  longer needed, including when its UI is removed. Repeated `close()` is safe.
-- `updateLocation()` returns maneuver information, remaining distance/duration,
-  progress and whether the position is on the route.
-- `lonLat` holds the route line as packed longitude, latitude pairs; the optional
-  Map package draws it as a `GLMapTrack`.
+## Track a route
+
+A `GLRouteTracker` follows a traveller along a route, or along several routes at
+once, such as a route with its alternates:
+
+```dart
+final tracker = GLRouteTracker(route);
+
+void moved(GLMapGeoPoint location, double bearing) {
+  final maneuver = tracker.updateLocation(location, userBearing: bearing);
+  if (tracker.onRoute) {
+    print('${maneuver?.shortInstruction} in ${tracker.distanceToNextManeuver} m');
+    print('${tracker.remainingDistance} m and ${tracker.remainingDuration} s left');
+  }
+}
+```
+
+`progressIndex` is the progress along the line of the route for
+`GLMapTrack.progressIndex`, `locationOnRoute` the place of the traveller on it.
+Dispose a tracker before its routes.
+
+## Build a custom route
+
+A `GLRouteBuilder` makes a route from lines and instructions of the application,
+without a routing engine or a service request:
+
+```dart
+GLRoute walk(List<GLMapGeoPoint> path) {
+  final builder = GLRouteBuilder()
+    ..setLanguage('en')
+    ..addTargetPoint(GLRoutePoint(path.first))
+    ..addTargetPoint(GLRoutePoint(path.last))
+    ..addManeuver(GLManeuverType.start, [
+      for (final point in path) GLMapPoint.fromGeoPoint(point),
+    ])
+    ..setManeuverShortInstruction('Follow the path')
+    ..setManeuverTime(600)
+    ..addManeuver(GLManeuverType.destination, [
+      GLMapPoint.fromGeoPoint(path.last),
+    ])
+    ..setManeuverShortInstruction('Arrive');
+  try {
+    return builder.build() ?? (throw StateError('The path is not a route'));
+  } finally {
+    builder.dispose();
+  }
+}
+```
+
+## Heights
+
+`GLRouteElevation.requestHeightForRoute(route)` asks the online service for the
+heights of the points of a route, `requestOfflineHeightForRoute` reads them from
+downloaded elevation data. Both store the result in the route, where
+`heightData` returns it.
 
 The package does not provide a background navigation service or voice guidance.
 See the [routing demos](../../example/lib/demo/routing_examples.dart) for road

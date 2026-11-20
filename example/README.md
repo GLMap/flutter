@@ -65,8 +65,8 @@ those packages, not to the demo's platform host directories.
 5. `MapDemoState.run()` shows busy/error state around asynchronous operations.
    The base class cancels its tap subscription on disposal. Individual screens
    cancel their own requests, timers and GPS/download subscriptions; route
-   screens also close retained routes. The map widget owns its controller and
-   drawable handles, which become invalid when it is removed.
+   screens also dispose their routes and trackers. The map widget owns its
+   controller and drawable handles, which become invalid when it is removed.
 
 `common.dart` also holds sample coordinates around Podgorica, pin-image and
 GeoJSON helpers, and `foregroundPositions()` for permission-checked location
@@ -91,12 +91,14 @@ Notable implementation details:
 - **POI Tap** captures the map state and asks `GLSearch.mapObjectNearPoint` for
   the object of the tapped label.
 - **Route Building** accepts a tap for the destination and a long press for the
-  start, then requests a car/bicycle/pedestrian route. Offline road routing needs
-  downloaded navigation data and the configuration in `assets/valhalla.json`.
-- **Turn-by-Turn Navigation** starts with a custom route from
-  `GLRouteSDK.buildRoute`. `Next position` replays coordinates into the native
-  tracker without downloads; `Use GPS` enables foreground updates. A map tap
-  requests an online road route. This is a tracking example, not a complete
+  start, then starts a `GLRouteRequest` in the chosen travel mode and draws
+  `GLRoute.trackData` with a `GLMapTrack`. Offline road routing needs downloaded
+  navigation data and the configuration in `assets/valhalla.json`; the
+  `straight` mode needs neither a key nor data.
+- **Turn-by-Turn Navigation** starts with a custom route from a
+  `GLRouteBuilder`. `Next position` replays the points of the route into a
+  `GLRouteTracker` without downloads; `Use GPS` enables foreground updates. A map
+  tap requests an online road route. This is a tracking example, not a complete
   navigation app: it has no voice guidance, background service or automatic
   rerouting.
 - **Downloads** show the map list of `GLMapManager`, download tasks, their
@@ -143,7 +145,7 @@ application identifier is `software.globus.glmap.flutter.demo`.
    map screen, extend `MapDemoState` and keep the SDK calls in the screen itself.
 2. Add a `DemoEntry` to `demos` in `demo_main.dart` so the catalog can display it.
 3. Register any new bundled assets in `pubspec.yaml`.
-4. Cancel screen-owned work on disposal and close any retained routes. Handle
+4. Cancel screen-owned work on disposal and dispose the routes it keeps. Handle
    asynchronous results arriving after the screen has been removed.
 5. Update this guide and the matching integration tests. If adding a screen,
    update the catalog's displayed example count too.

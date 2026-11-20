@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:glmap_example/main.dart' as app;
+import 'package:glroute/glroute.dart';
 import 'package:glsearch/glsearch.dart';
 
 void main() {
@@ -55,4 +56,42 @@ void main() {
     request.cancel();
     expect(request.text, 'podgorica');
   });
+
+  test(
+    'route values keep the native numbering; options start at the defaults',
+    () {
+      expect(GLRouteMode.values, hasLength(10));
+      expect(GLRouteMode.straight.index, 3);
+      expect(GLRouteMode.motorcycle.index, 9);
+      expect(GLRoutePointType.values, [
+        GLRoutePointType.breakPoint,
+        GLRoutePointType.through,
+        GLRoutePointType.via,
+        GLRoutePointType.breakThrough,
+      ]);
+      expect(GLManeuverType.values, hasLength(46));
+      expect(GLManeuverType.continueManeuver.index, 8);
+      expect(GLManeuverType.left.index, 15);
+      expect(GLManeuverType.roundaboutEnter.index, 26);
+      expect(GLManeuverType.parkVehicle.index, 45);
+      expect(GLRouteTurnLane.mergeToRight.index, 10);
+      expect(GLRouteBikeType.mountain.index, 3);
+      expect(GLRoutePedestrianType.hiking.index, 4);
+      final options = CostingOptionsTruck();
+      expect(options.road.penalties.maneuverPenalty.isNaN, isTrue);
+      expect(options.vehicle.height.isNaN, isTrue);
+      expect(options.hazmat, isFalse);
+      expect(CostingOptionsBicycle().bicycleType, GLRouteBikeType.hybrid);
+      expect(
+        CostingOptionsPedestrian().type,
+        GLRoutePedestrianType.defaultType,
+      );
+      const point = GLRoutePoint(GLMapGeoPoint(42.43, 19.26), heading: 90);
+      expect(point.type, GLRoutePointType.breakPoint);
+      expect(
+        point,
+        const GLRoutePoint(GLMapGeoPoint(42.43, 19.26), heading: 90),
+      );
+    },
+  );
 }

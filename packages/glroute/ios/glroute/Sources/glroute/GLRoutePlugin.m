@@ -1,7 +1,8 @@
 #import "GLRoutePlugin.h"
-extern void GlobusFlutterRouteRegister(void *registrar);
+#import "GLRouteFlutterNative.h"
 @implementation GLRoutePlugin
 + (void)registerWithRegistrar:(NSObject<FlutterPluginRegistrar> *)registrar {
-    GlobusFlutterRouteRegister((__bridge void *)registrar);
+    // Dart calls the SDK through the Objective-C runtime; the reference keeps the helper in the application.
+    [GLRouteFlutterNative class];
 }
 @end

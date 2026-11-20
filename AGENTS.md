@@ -14,13 +14,12 @@ on the public Dart API, platform bridges, examples and tests.
 
 ## Implementation and checks
 
-- The manager, map, drawables, data objects and search call the native SDK directly through generated
-  JNI and Objective-C bindings (`lib/src/android/bindings.g.dart`,
+- Every package calls the native SDK directly through generated JNI and
+  Objective-C bindings (`lib/src/android/bindings.g.dart`,
   `lib/src/ios/bindings.g.dart` and the `*Bindings.g.m` file beside each iOS
   helper). Regenerate them with `dart run scripts/generate_bindings.dart` after
   changing the class lists in that script, a native helper or the SDK version.
-- Edit channel definitions in each package's `pigeons/` directory, then regenerate
-  Dart, Kotlin and Swift bindings together. Do not hand-edit generated bindings.
+  Do not hand-edit generated bindings.
 - Preserve ownership and cancellation rules for map controllers, drawables,
   queries and routes. Test removal, repeated disposal and concurrent operations.
 - Use the native dependency versions recorded in `native-sdk.json`; do not

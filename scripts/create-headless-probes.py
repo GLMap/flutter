@@ -17,11 +17,20 @@ bodies={
     found.dispose();
     request.cancel();''',
 'route':'''GLMapManager.initialize('');
-    final route=await GLRouteSDK.buildRoute([const GLMapRouteStep(points:[GLMapGeoPoint(latitude:42.43,longitude:19.25),GLMapGeoPoint(latitude:42.44,longitude:19.27)],instruction:'Continue',duration:30)]);
-    expect(route.distance,greaterThan(0));
-    final state=await route.updateLocation(const GLMapGeoPoint(latitude:42.43,longitude:19.25));
-    expect(state.remainingDistance.isFinite,isTrue);
-    await route.close();await route.close();'''
+    const start=GLMapGeoPoint(42.43,19.25),end=GLMapGeoPoint(42.44,19.27);
+    final builder=GLRouteBuilder()
+      ..addManeuver(GLManeuverType.start,[GLMapPoint.fromGeoPoint(start),GLMapPoint.fromGeoPoint(end)])
+      ..setManeuverShortInstruction('Continue')
+      ..setManeuverTime(30)
+      ..addManeuver(GLManeuverType.destination,[GLMapPoint.fromGeoPoint(end)]);
+    final route=builder.build()!;
+    builder.dispose();
+    expect(route.length,greaterThan(0));
+    final tracker=GLRouteTracker(route);
+    tracker.updateLocation(start);
+    expect(tracker.remainingDistance.isFinite,isTrue);
+    tracker.dispose();
+    route.dispose();route.dispose();'''
 }
 for name in ('core','search','route'):
  app=out/name

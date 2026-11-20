@@ -1,6 +1,12 @@
 ## Unreleased
 
 - Pin the released native GLRoute 2.3.1 artifacts on Android and iOS.
+- Replace the `GLRouteSDK.route` and `buildRoute` facade with the classes of the
+  native SDK: `GLRouteRequest` with every travel mode, costing options,
+  `startOnline()`, `startOffline()` and `cancel()`; `GLRoute` with legs, target
+  points, `GLRouteManeuver` objects, alternates, track data and JSON;
+  `GLRouteTracker`, `GLRouteElevation` and `GLRouteBuilder`.
+- Call the native SDK directly; Android builds need the NDK of `package:jni`.
 
 ## 0.1.0-beta.1
 
