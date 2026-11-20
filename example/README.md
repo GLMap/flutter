@@ -88,7 +88,8 @@ Notable implementation details:
 
 - **Search** combines offline/online queries, debounced autocomplete, cancellation,
   markers and list selection. The bundled data covers Montenegro.
-- **POI Tap** uses Search's map-object picking API on the map controller.
+- **POI Tap** captures the map state and asks `GLSearch.mapObjectNearPoint` for
+  the object of the tapped label.
 - **Route Building** accepts a tap for the destination and a long press for the
   start, then requests a car/bicycle/pedestrian route. Offline road routing needs
   downloaded navigation data and the configuration in `assets/valhalla.json`.
@@ -150,8 +151,8 @@ application identifier is `software.globus.glmap.flutter.demo`.
 ## Tests
 
 `integration_test/demo_test.dart` covers the catalog. `api_test.dart`,
-`vector_test.dart` and `manager_test.dart` exercise native API and lifecycle
-behavior. The focused entry
+`vector_test.dart`, `manager_test.dart` and `search_test.dart` exercise native
+API and lifecycle behavior. The focused entry
 points have `lifecycle_test.dart` and `vector_demo_test.dart`; authenticated services
 and retained downloads have `online_test.dart` and `offline_restore_test.dart`.
 

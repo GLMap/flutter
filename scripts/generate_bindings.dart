@@ -1,4 +1,4 @@
-// Regenerates the JNI and Objective-C bindings of glmap_core and glmap from the
+// Regenerates the JNI and Objective-C bindings of glmap_core, glmap and glsearch from the
 // native SDK pinned in native-sdk.json: dart run scripts/generate_bindings.dart
 import 'dart:convert';
 import 'dart:io';
@@ -50,7 +50,7 @@ class NativeSdk {
       '${root.path}/.dart_tool/glmap_native_sdk/$version',
     );
     final jars = <String, File>{};
-    for (final module in ['glmapcore', 'glmap']) {
+    for (final module in ['glmapcore', 'glmap', 'glsearch']) {
       final jar = File('${cache.path}/$module/classes.jar');
       if (!jar.existsSync()) {
         final aar = File('${cache.path}/$module.aar');
@@ -74,7 +74,7 @@ class NativeSdk {
     }
     final frameworks = <String, Directory>{};
     String? manifest;
-    for (final module in ['GLMapCore', 'GLMap']) {
+    for (final module in ['GLMapCore', 'GLMap', 'GLSearch']) {
       final bundle = local != null
           ? Directory('$local/ios/$module.xcframework')
           : Directory('${cache.path}/$module.xcframework');
@@ -131,6 +131,8 @@ const hiddenClasses = [
   r'globus.glmap.GLMapViewRenderer$HardwareBufferCaptureCallback',
   r'globus.glmap.GLMapViewRenderer$ScreenCaptureRawCallback',
   r'globus.glmap.GLMapViewRenderer$Renderer',
+  r'globus.glsearch.GLSearch$',
+  r'globus.glsearch.GLSearchRequest$',
   r'android.graphics.Bitmap$',
 ];
 
@@ -282,8 +284,10 @@ Future<void> main() async {
   final sdk = await NativeSdk.prepare();
   final core = sdk.jars['glmapcore']!;
   final map = sdk.jars['glmap']!;
+  final search = sdk.jars['glsearch']!;
   final coreFramework = sdk.frameworks['GLMapCore']!;
   final mapFramework = sdk.frameworks['GLMap']!;
+  final searchFramework = sdk.frameworks['GLSearch']!;
 
   await generateJni(
     package: 'glmap_core',
@@ -452,6 +456,74 @@ Future<void> main() async {
     },
   );
 
+  await generateJni(
+    package: 'glsearch',
+    jars: [search, core],
+    classes: [
+      'software.globus.flutter.glsearch.GLSearchNative',
+      'globus.glsearch.GLSearch',
+      'globus.glsearch.GLSearchRequest',
+      'globus.glsearch.GLSearchFilter',
+      'globus.glsearch.GLSearchCategories',
+      'globus.glsearch.GLSearchCategory',
+      'globus.glsearch.GLSearchDisplayInfo',
+    ],
+    allowed: {
+      'globus.glsearch.GLSearch': {
+        'setTiles',
+        'setLocaleSettings',
+        'setLimit',
+        'addFilter',
+        'setNeedEnclosingAreas',
+        'setObjectTypes',
+        'search',
+        'cancel',
+        'MapObjectNearPoint',
+        'GetGeometryKind',
+        'LoadMergedRelationLines',
+        'LoadRelationStops',
+        'VisiblePolygonFragments',
+        'GetSearchCategory',
+        'GetDisplayInfo',
+        'FillSearchCategory',
+        'GetAddress',
+        'LocalizedAddressNames',
+        'SplitByWords',
+      },
+      'globus.glsearch.GLSearchRequest': {'cancel'},
+      'globus.glsearch.GLSearchFilter': {
+        'createWithQueryAndTag',
+        'createWithCategory',
+        'addTagHash',
+        'addTag',
+        'setMatchType',
+      },
+      'globus.glsearch.GLSearchCategories': {
+        'getShared',
+        'getTop',
+        'getStartedWith',
+        'findByName',
+        'findByIdentifier',
+        'findByIconName',
+      },
+      'globus.glsearch.GLSearchCategory': {
+        'localizedName',
+        'getIconName',
+        'getIdentifier',
+        'getParent',
+        'getChilds',
+        'getRefObject',
+        'fillObjectCategory',
+      },
+      'globus.glsearch.GLSearchDisplayInfo': {
+        'title',
+        'secondaryText',
+        'types',
+        'category',
+      },
+    },
+  );
+
   const values = <String>{
     'GLMapPointMakeFromGeoCoordinates',
     'GLMapGeoPointFromMapPoint',
@@ -549,6 +621,80 @@ Future<void> main() async {
       'GLUnitSystem',
       'GLMapInfoDataSet',
       'GLMapInfoState',
+    },
+  );
+  await generateObjC(
+    package: 'glsearch',
+    target: 'GLSearchFlutterNative',
+    frameworks: [coreFramework, searchFramework],
+    interfaces: {
+      'GLSearchFlutterNative',
+      'GLSearch',
+      'GLSearchRequest',
+      'GLSearchFilter',
+      'GLSearchCategories',
+      'GLSearchCategory',
+    },
+    enums: {'GLSearchRequestType', 'GLSearchMatchType', 'GLSearchAddressStyle'},
+    methods: {
+      'GLSearch': {
+        'alloc',
+        'init',
+        'setTiles:',
+        'setLocaleSettings:',
+        'addFilter:',
+        'limit',
+        'setLimit:',
+        'setCenter:',
+        'needEnclosingAreas',
+        'setNeedEnclosingAreas:',
+        'objectTypes',
+        'setObjectTypes:',
+        'search',
+        'searchAsyncWithCompletionBlock:',
+        'cancel',
+        'splitByWords:',
+        'nearestToPoint:maxDistance:withFilters:',
+        'findRelationNearPoint:osmID:',
+      },
+      'GLSearchRequest': {
+        'alloc',
+        'initWithType:text:',
+        'setLocales:',
+        'setLimit:',
+        'setCenter:',
+        'setVisibleArea:',
+        'setCategories:',
+        'startOnlineWithCompletion:',
+        'startOfflineWithCompletion:',
+        'cancel:',
+      },
+      'GLSearchFilter': {
+        'alloc',
+        'initWithCategory:',
+        'addTagHash:',
+        'addTag:',
+        'matchType',
+        'setMatchType:',
+      },
+      'GLSearchCategories': {
+        'sharedCategories',
+        'topCategories',
+        'categoriesStartedWith:localeSettings:',
+        'findByName:',
+        'findByIdentifier:',
+        'findByIconName:',
+        'fillCategories:',
+      },
+      'GLSearchCategory': {
+        'localizedName:',
+        'iconName',
+        'identifier',
+        'children',
+        'parent',
+        'refObject',
+        'fillObjectCategory:',
+      },
     },
   );
   await generateObjC(

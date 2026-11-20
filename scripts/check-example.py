@@ -52,14 +52,15 @@ for name in view_files:
     source = read(name)
     assert 'software.globus.glmap/view' in source
     assert not re.search(r'MethodChannel\([^)]*glmap', source)
-for package in ('glmap', 'glmap_core'):
+for package in ('glmap', 'glmap_core', 'glsearch'):
     assert not (root / f'packages/{package}/pigeons').exists(), f'{package} has no message channels'
+    assert 'pigeon' not in read(f'packages/{package}/pubspec.yaml'), f'{package} does not depend on Pigeon'
 # The Dart map object finds its native view through the plugin registry on both platforms.
 assert 'static GLMapFlutterView? mapView(' in read('packages/glmap/lib/src/android/bindings.g.dart')
 assert 'static GLMapFlutterView? mapViewForId(' in read('packages/glmap/lib/src/ios/bindings.g.dart')
 assert 'fun mapView(nativeId: Long)' in read(view_files[1])
 assert '+ (nullable GLMapView *)mapViewForId:(int64_t)nativeId;' in read('packages/glmap/ios/glmap/Sources/glmap/include/GLMapPlugin.h')
-for package, helper in (('glmap_core', 'GLMapCoreNative'), ('glmap', 'GLMapNative')):
+for package, helper in (('glmap_core', 'GLMapCoreNative'), ('glmap', 'GLMapNative'), ('glsearch', 'GLSearchNative')):
     rules = read(f'packages/{package}/android/consumer-rules.pro')
     assert helper in rules, f'{package}: JNI helper needs a keep rule'
     assert 'consumerProguardFiles("consumer-rules.pro")' in read(f'packages/{package}/android/build.gradle.kts')

@@ -6,8 +6,8 @@ let native: Package.Dependency = ProcessInfo.processInfo.environment["GLMAP_SDK_
 } ?? .package(url: "https://github.com/GLMap/GLMapSwift.git", exact: "2.3.1")
 let package = Package(name: "glsearch", platforms: [.iOS("16.4")],
     products: [.library(name: "glsearch", targets: ["glsearch"])],
-    dependencies: [.package(name: "FlutterFramework", path: "../FlutterFramework"), native, .package(name: "glmap_core", path: "../glmap_core")],
+    dependencies: [.package(name: "FlutterFramework", path: "../FlutterFramework"), native],
     targets: [
-        .target(name: "glsearch", dependencies: ["GlobusSearchFlutter", .product(name: "FlutterFramework", package: "FlutterFramework")], publicHeadersPath: "include"),
-        .target(name: "GlobusSearchFlutter", dependencies: [.product(name: "FlutterFramework", package: "FlutterFramework"), .product(name: "GLSearch", package: "GLMapSwift"), .product(name: "glmap-core", package: "glmap_core")])
+        .target(name: "glsearch", dependencies: ["GLSearchFlutterNative", .product(name: "FlutterFramework", package: "FlutterFramework")], publicHeadersPath: "include"),
+        .target(name: "GLSearchFlutterNative", dependencies: [.product(name: "GLSearch", package: "GLMapSwift")])
     ])

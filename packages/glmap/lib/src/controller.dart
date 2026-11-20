@@ -13,7 +13,7 @@ class GLMapGestureEvent {
 /// The map of a [GLMap] widget. Removing the widget disposes it: later calls throw.
 ///
 /// All members must be used from the main isolate.
-class GLMapController implements GLMapQueryTarget {
+class GLMapController {
   GLMapController._(this.viewId, this.nativeId) {
     if (_android) {
       final view = a.GLMapNative.mapView(nativeId);
@@ -27,7 +27,6 @@ class GLMapController implements GLMapQueryTarget {
   }
 
   /// The platform view id of the widget.
-  @override
   final int viewId;
 
   /// Identifies this map in the whole process; native code finds the native map view by it.

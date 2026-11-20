@@ -14,7 +14,7 @@ on the public Dart API, platform bridges, examples and tests.
 
 ## Implementation and checks
 
-- The manager, map, drawables and data objects call the native SDK directly through generated
+- The manager, map, drawables, data objects and search call the native SDK directly through generated
   JNI and Objective-C bindings (`lib/src/android/bindings.g.dart`,
   `lib/src/ios/bindings.g.dart` and the `*Bindings.g.m` file beside each iOS
   helper). Regenerate them with `dart run scripts/generate_bindings.dart` after

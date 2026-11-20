@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:glmap/glmap.dart';
 import 'package:glmap_example/main.dart' as app;
+import 'package:glsearch/glsearch.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -29,5 +29,30 @@ void main() {
     ]);
     expect(GLMapInfoState.downloaded.index, 2);
     expect(GLMapInfoState.inProgress.index, 5);
+  });
+
+  test('search values keep the native numbering; a request is plain data', () {
+    expect(GLSearchRequestType.values, [
+      GLSearchRequestType.search,
+      GLSearchRequestType.autocomplete,
+    ]);
+    expect(GLSearchMatchType.values, [
+      GLSearchMatchType.wordStart,
+      GLSearchMatchType.word,
+      GLSearchMatchType.exact,
+    ]);
+    expect(GLSearchAddressStyle.all.index, 3);
+    expect(GLSearchTagSet.region.index, 3);
+    expect(GLSearchGeometryKind.relation.index, 3);
+    final request = GLSearchRequest(GLSearchRequestType.autocomplete, 'pod');
+    expect(request.limit, 0);
+    expect(request.center, isNull);
+    expect(request.categories, isNull);
+    request
+      ..text = 'podgorica'
+      ..limit = 5;
+    // Nothing runs, so there is nothing to cancel.
+    request.cancel();
+    expect(request.text, 'podgorica');
   });
 }

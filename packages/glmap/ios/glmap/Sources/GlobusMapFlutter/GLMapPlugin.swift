@@ -4,33 +4,26 @@ import GLMap
 import GLMapCore
 import GLMapSwift
 import GLMapFlutterNative
-import glmap_core
 
 public class GLMapPluginImplementation: NSObject, FlutterPlugin {
     public static func register(with registrar: FlutterPluginRegistrar) {
-        registrar.register(MapFactory(messenger: registrar.messenger()), withId: "software.globus.glmap/view")
+        registrar.register(MapFactory(), withId: "software.globus.glmap/view")
     }
 }
 
 private final class MapFactory: NSObject, FlutterPlatformViewFactory {
-    let messenger: FlutterBinaryMessenger
-    init(messenger: FlutterBinaryMessenger) { self.messenger = messenger }
     func createArgsCodec() -> FlutterMessageCodec & NSObjectProtocol { FlutterStandardMessageCodec.sharedInstance() }
     func create(withFrame frame: CGRect, viewIdentifier viewId: Int64, arguments args: Any?) -> FlutterPlatformView {
-        MapPlatformView(frame: frame, id: viewId, messenger: messenger, params: args as? [String: Any] ?? [:])
+        MapPlatformView(frame: frame, id: viewId, params: args as? [String: Any] ?? [:])
     }
 }
 
 private final class MapPlatformView: NSObject, FlutterPlatformView {
-    private let resources: CoreResources
-    private let id: Int64
     private let nativeId: Int64
     private let map: GLMapFlutterView
 
-    init(frame: CGRect, id: Int64, messenger: FlutterBinaryMessenger, params: [String: Any]) {
-        self.id = id
+    init(frame: CGRect, id: Int64, params: [String: Any]) {
         self.nativeId = (params["id"] as? NSNumber)?.int64Value ?? id
-        self.resources = CoreResources.forMessenger(messenger)
         map = GLMapFlutterView(frame: frame)
         super.init()
         map.isAccessibilityElement = true
@@ -45,17 +38,12 @@ private final class MapPlatformView: NSObject, FlutterPlatformView {
         }
         if let zoom = params["zoom"] as? NSNumber { map.mapZoomLevel = zoom.doubleValue }
         GLMapFlutterNative.setMapView(map, forId: nativeId)
-        resources.registerMap(id) { [weak map] reply in
-            guard let map, map.window != nil else { reply(.failure(NSError(domain: "map_unavailable", code: 1))); return }
-            map.captureState { reply(.success($0)) }
-        }
     }
 
     func view() -> UIView { map }
 
     deinit {
         GLMapFlutterNative.setMapView(nil, forId: nativeId)
-        resources.unregisterMap(id)
         map.clearBlocks()
     }
 }

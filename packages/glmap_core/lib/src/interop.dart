@@ -7,6 +7,9 @@ abstract final class GLMapCoreInterop {
   /// Android pixels per logical pixel; 1 on iOS.
   static double get screenScale => _screenScale;
 
+  /// Throws a [GLMapException] of kind notInitialized before [GLMapManager.initialize].
+  static void checkInitialized() => GLMapManager._check();
+
   /// The JObject (Android) or ObjCObject (iOS) of a Core object.
   static Object handle(GLNativeObject object) => (object as _Native)._n;
 
@@ -17,6 +20,20 @@ abstract final class GLMapCoreInterop {
   static GLMapViewState viewState(Object native) => GLMapViewState._(native);
   static GLMapVectorObject vectorObject(Object native) =>
       GLMapVectorObject._(native);
+  static GLMapVectorObjectList vectorObjectList(Object native) =>
+      GLMapVectorObjectList._(native);
+
+  /// Copies a native GLMapValue and releases it.
+  static GLMapValue? value(Object? native) => native == null
+      ? null
+      : _android
+      ? GLMapValue._fromA(native as a.GLMapValue)
+      : GLMapValue._fromI(i.GLMapValue.as(native as objc.ObjCObject));
+
+  /// Converts a native GLMapError (Android) or NSError (iOS) and releases it.
+  static GLMapException error(Object native) => _android
+      ? _androidError(native as a.GLMapError)
+      : _iosError(objc.NSError.as(native as objc.ObjCObject));
   static GLMapBitmap bitmap(Object native) => _android
       ? GLMapBitmap._fromA(native as a.Bitmap, _screenScale)
       : GLMapBitmap._fromI(native as i.UIImage);

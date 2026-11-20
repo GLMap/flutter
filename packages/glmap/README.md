@@ -95,8 +95,8 @@ final result = await layer.setVectorObjects(objects, style);
   unique in the process even with several Flutter engines:
   `GLMapPlugin.mapView(nativeId)` in Kotlin, `[GLMapPlugin mapViewForId:]` in
   Objective-C and Swift.
-- Search's `pickObject` extension is available by importing `glsearch`; it is not
-  an implicit dependency of Map.
+- `GLSearch.mapObjectNearPoint` of the `glsearch` package takes such a state to
+  find the map object under a tap; Search is not an implicit dependency of Map.
 
 See `example/lib/demo/map_examples.dart` and `draw_examples.dart` in the repository
 for camera, vector, image, marker, track and location examples. Native SDK and

@@ -20,12 +20,14 @@ void main() {
   ) async {
     GLMapManager.initialize(const String.fromEnvironment('GLMAP_API_KEY'));
     await restoreAreas();
-    final found = await GLSearch.search(
+    final places = await GLSearchRequest(
+      GLSearchRequestType.search,
       'Podgorica',
       center: podgorica,
-      offline: true,
-    ).result.timeout(const Duration(seconds: 30));
-    expect(found, isNotEmpty);
+    ).startOffline().timeout(const Duration(seconds: 30));
+    final found = places.length;
+    places.dispose();
+    expect(found, greaterThan(0));
     final request = GLRouteSDK.route(
       start: sampleLine.first,
       end: sampleLine.last,
@@ -45,7 +47,7 @@ void main() {
       expect(end.progress, greaterThan(start.progress));
       expect(end.remainingDistance, lessThan(10));
       debugPrint(
-        'OFFLINE_RELAUNCH_PASS places=${found.length} distance=${route.distance} progress=${start.progress}/${end.progress}',
+        'OFFLINE_RELAUNCH_PASS places=$found distance=${route.distance} progress=${start.progress}/${end.progress}',
       );
     } finally {
       await route.close();

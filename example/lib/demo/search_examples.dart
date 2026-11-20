@@ -6,6 +6,24 @@ import 'package:glsearch/glsearch.dart';
 
 import 'common.dart';
 
+/// What the list shows for a search result.
+class _Place {
+  _Place._(this.name, this.detail, this.point);
+
+  factory _Place(GLMapVectorObject object, GLMapLocaleSettings locale) {
+    final info = GLSearch.displayInfo(object, locale);
+    info.category?.dispose();
+    return _Place._(
+      info.title?.string ?? 'Unnamed place',
+      info.secondaryText?.string ?? '',
+      object.point.toGeoPoint(),
+    );
+  }
+
+  final String name, detail;
+  final GLMapGeoPoint point;
+}
+
 class SearchDemo extends StatefulWidget {
   const SearchDemo({super.key});
   @override
@@ -21,10 +39,11 @@ class _SearchDemoState extends State<SearchDemo> {
 
   final query = TextEditingController();
   GLMapController? map;
-  GLMapRequest<List<GLMapPlace>>? request;
+  GLSearchRequest? request;
+  GLMapLocaleSettings? locale;
   StreamSubscription<GLMapGestureEvent>? taps;
   Timer? debounce;
-  List<GLMapPlace> places = [];
+  List<_Place> places = [];
   GLMapBitmap? pin, selectedPin;
   bool offline = true, loading = false;
   int generation = 0, selected = -1;
@@ -32,19 +51,30 @@ class _SearchDemoState extends State<SearchDemo> {
   Future<void> search({bool autocomplete = false}) async {
     if (pin == null || !mounted) return;
     final token = ++generation;
-    await request?.cancel();
-    if (!mounted || token != generation) return;
+    // A newer query supersedes the one that is still running.
+    request?.cancel();
     setState(() => loading = true);
-    final pending = GLSearch.search(
+    final pending = request = GLSearchRequest(
+      autocomplete
+          ? GLSearchRequestType.autocomplete
+          : GLSearchRequestType.search,
       query.text,
       center: podgorica,
-      offline: offline,
-      autocomplete: autocomplete,
-      categories: query.text.isEmpty ? ['restaurant'] : [],
+      limit: 30,
+      locales: locale!.localesOrder,
+      categories: query.text.isEmpty ? const ['restaurant'] : null,
     );
-    request = pending;
     try {
-      final result = await pending.result;
+      final found = await (offline
+          ? pending.startOffline()
+          : pending.startOnline());
+      final result = <_Place>[];
+      for (var n = 0; n < found.length; n++) {
+        final object = found[n];
+        result.add(_Place(object, locale!));
+        object.dispose();
+      }
+      found.dispose();
       if (!mounted || token != generation) return;
       setState(() {
         places = result;
@@ -97,6 +127,7 @@ class _SearchDemoState extends State<SearchDemo> {
 
   Future<void> ready(GLMapController controller) async {
     map = controller;
+    locale = GLMapLocaleSettings(const ['en', 'native']);
     pin = await pinImage();
     selectedPin = await pinImage(Colors.red);
     if (!mounted) return;
@@ -139,6 +170,7 @@ class _SearchDemoState extends State<SearchDemo> {
       cascade,
       pin,
       selectedPin,
+      locale,
     ]) {
       object?.dispose();
     }
@@ -235,6 +267,7 @@ class _POITapDemoState extends MapDemoState<POITapDemo> {
   late final textStyle = own(
     GLMapVectorStyle.createStyle('{text-color:#172B4D;font-size:15;}'),
   );
+  late final locale = own(GLMapLocaleSettings(const ['en', 'native']));
 
   @override
   String get title => 'POI Tap';
@@ -251,20 +284,27 @@ class _POITapDemoState extends MapDemoState<POITapDemo> {
 
   @override
   Future<void> tapped(GLMapGestureEvent tap) async {
-    final object = await map!.pickObject(tap.point);
+    final state = await map!.captureState();
+    final object = GLSearch.mapObjectNearPoint(state, tap.point, 24);
+    state.dispose();
     if (object == null) {
       message('No visible POI here');
       return;
     }
+    final name = object.localizedName(locale)?.string ?? 'Unnamed place';
+    final category = GLSearch.searchCategory(object);
+    final kind = category?.localizedName(locale)?.string ?? '';
     final current = balloon!
       ..setText(
-        object.name,
+        name,
         textStyle,
         const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       )
-      ..position = GLMapPoint.fromGeoPoint(object.point);
+      ..position = object.point;
     map!.add(current);
-    message('${object.name}\n${object.detail}');
+    category?.dispose();
+    object.dispose();
+    message('$name\n$kind');
   }
 
   @override

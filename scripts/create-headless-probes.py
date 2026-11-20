@@ -11,10 +11,11 @@ bodies={
     expect(GLMapManager.maps,isA<List<GLMapInfo>>());''',
 'search':'''GLMapManager.initialize('');
     GLMapManager.addAssetDataSet(GLMapInfoDataSet.map,'assets/Montenegro.vm');
-    final request=GLSearch.search('Podgorica',center:const GLMapGeoPoint(latitude:42.4341,longitude:19.26));
-    final found=await request.result.timeout(const Duration(seconds:20));
-    expect(found,isNotEmpty);
-    await request.cancel();''',
+    final request=GLSearchRequest(GLSearchRequestType.search,'Podgorica',center:const GLMapGeoPoint(42.4341,19.26));
+    final found=await request.startOffline().timeout(const Duration(seconds:20));
+    expect(found.length,greaterThan(0));
+    found.dispose();
+    request.cancel();''',
 'route':'''GLMapManager.initialize('');
     final route=await GLRouteSDK.buildRoute([const GLMapRouteStep(points:[GLMapGeoPoint(latitude:42.43,longitude:19.25),GLMapGeoPoint(latitude:42.44,longitude:19.27)],instruction:'Continue',duration:30)]);
     expect(route.distance,greaterThan(0));

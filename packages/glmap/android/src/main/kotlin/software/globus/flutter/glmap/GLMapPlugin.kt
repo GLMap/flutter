@@ -5,15 +5,13 @@ import android.graphics.SurfaceTexture
 import android.view.TextureView
 import android.view.View
 import io.flutter.embedding.engine.plugins.FlutterPlugin
-import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.StandardMessageCodec
 import io.flutter.plugin.platform.PlatformView
 import io.flutter.plugin.platform.PlatformViewFactory
-import software.globus.flutter.core.CoreResources
 
 class GLMapPlugin : FlutterPlugin {
     override fun onAttachedToEngine(binding: FlutterPlugin.FlutterPluginBinding) {
-        binding.platformViewRegistry.registerViewFactory("software.globus.glmap/view", Factory(binding.binaryMessenger))
+        binding.platformViewRegistry.registerViewFactory("software.globus.glmap/view", Factory())
     }
     override fun onDetachedFromEngine(binding: FlutterPlugin.FlutterPluginBinding) {}
 
@@ -22,14 +20,13 @@ class GLMapPlugin : FlutterPlugin {
         @JvmStatic fun mapView(nativeId: Long): GLMapFlutterView? = GLMapNative.mapView(nativeId)
     }
 
-    private class Factory(private val messenger: BinaryMessenger) : PlatformViewFactory(StandardMessageCodec.INSTANCE) {
+    private class Factory : PlatformViewFactory(StandardMessageCodec.INSTANCE) {
         override fun create(context: Context, viewId: Int, args: Any?): PlatformView =
-            MapPlatformView(context, viewId, messenger, args as? Map<*, *>)
+            MapPlatformView(context, viewId, args as? Map<*, *>)
     }
 }
 
-private class MapPlatformView(context: Context, private val id: Int, messenger: BinaryMessenger, params: Map<*, *>?) : PlatformView {
-    private val resources = CoreResources.forMessenger(messenger)
+private class MapPlatformView(context: Context, id: Int, params: Map<*, *>?) : PlatformView {
     private val map = GLMapFlutterView(context)
     private val nativeId = (params?.get("id") as? Number)?.toLong() ?: id.toLong()
     private var disposed = false
@@ -49,10 +46,6 @@ private class MapPlatformView(context: Context, private val id: Int, messenger: 
         }
         (params?.get("zoom") as? Number)?.let { map.renderer.mapZoom = it.toDouble() }
         GLMapNative.setMapView(nativeId, map)
-        resources.registerMap(id, context.resources.displayMetrics.density.toDouble()) { reply ->
-            if (!map.isAvailable || disposed) reply(Result.failure(IllegalStateException("map_unavailable")))
-            else map.renderer.captureState { reply(Result.success(it)) }
-        }
     }
 
     override fun getView(): View = map
@@ -61,7 +54,6 @@ private class MapPlatformView(context: Context, private val id: Int, messenger: 
         if (disposed) return
         disposed = true
         GLMapNative.setMapView(nativeId, null)
-        resources.unregisterMap(id)
         // Callbacks may belong to a Dart isolate that no longer exists.
         map.setListener(null)
         map.renderer.setMapDidMoveCallback(null)

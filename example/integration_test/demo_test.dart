@@ -31,30 +31,44 @@ void main() {
   ) async {
     GLMapManager.initialize(const String.fromEnvironment('GLMAP_API_KEY'));
     GLMapManager.addAssetDataSet(GLMapInfoDataSet.map, 'assets/Montenegro.vm');
-    final found = await GLSearch.search(
+    final locale = GLMapLocaleSettings(['en', 'native']);
+    final found = await GLSearchRequest(
+      GLSearchRequestType.search,
       'Podgorica',
       center: podgorica,
-    ).result.timeout(const Duration(seconds: 20));
-    expect(found, isNotEmpty);
+      locales: locale.localesOrder,
+    ).startOffline().timeout(const Duration(seconds: 20));
+    final names = [
+      for (var n = 0; n < found.length; n++)
+        found[n].localizedName(locale)?.string ?? '',
+    ];
+    expect(names, isNotEmpty);
     expect(
-      found.any((p) => p.name.toLowerCase().contains('podgorica')),
+      names.any((name) => name.toLowerCase().contains('podgorica')),
       isTrue,
     );
+    found.dispose();
+    locale.dispose();
     // Cancellation may race successful completion, but must always settle.
-    final obsolete = GLSearch.search(
+    final obsolete = GLSearchRequest(
+      GLSearchRequestType.autocomplete,
       'restaurant',
       center: podgorica,
-      autocomplete: true,
     );
-    final outcome = obsolete.result.then<Object>(
+    final outcome = obsolete.startOffline().then<Object>(
       (value) => value,
       onError: (Object e) => e,
     );
-    await obsolete.cancel();
+    obsolete.cancel();
+    final settled = await outcome.timeout(const Duration(seconds: 10));
     expect(
-      await outcome.timeout(const Duration(seconds: 10)),
-      anyOf(isA<List<GLMapPlace>>(), isA<PlatformException>()),
+      settled,
+      anyOf(
+        isA<GLMapVectorObjectList>(),
+        isA<GLMapException>().having((e) => e.isCancelled, 'cancelled', true),
+      ),
     );
+    if (settled is GLMapVectorObjectList) settled.dispose();
     final failedRoute = GLRouteSDK.route(
       start: sampleLine.first,
       end: sampleLine.last,
@@ -95,7 +109,7 @@ void main() {
     await route.close();
     await expectLater(route.updateLocation(sampleLine.first), throwsStateError);
     debugPrint(
-      'DEMO_SERVICES_PASS places=${found.length}, distance=${route.distance}, progress=${start.progress}/${middle.progress}/${finish.progress}',
+      'DEMO_SERVICES_PASS places=${names.length}, distance=${route.distance}, progress=${start.progress}/${middle.progress}/${finish.progress}',
     );
   });
 

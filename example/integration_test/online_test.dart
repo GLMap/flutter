@@ -23,20 +23,30 @@ void main() {
   });
 
   testWidgets('authenticated online search and road routes', (tester) async {
-    final request = GLSearch.search(
+    final locale = GLMapLocaleSettings(['en', 'native']);
+    final request = GLSearchRequest(
+      GLSearchRequestType.search,
       'Podgorica',
       center: podgorica,
-      offline: false,
+      locales: locale.localesOrder,
     );
     try {
-      final places = await request.result.timeout(const Duration(seconds: 60));
+      final places = await request.startOnline().timeout(
+        const Duration(seconds: 60),
+      );
+      final names = [
+        for (var n = 0; n < places.length; n++)
+          places[n].localizedName(locale)?.string ?? '',
+      ];
       expect(
-        places.any((p) => p.name.toLowerCase().contains('podgorica')),
+        names.any((name) => name.toLowerCase().contains('podgorica')),
         isTrue,
       );
-      debugPrint('ONLINE_SEARCH_PASS results=${places.length}');
+      debugPrint('ONLINE_SEARCH_PASS results=${names.length}');
+      places.dispose();
     } finally {
-      await request.cancel();
+      request.cancel();
+      locale.dispose();
     }
     for (final mode in GLMapRouteMode.values) {
       final request = GLRouteSDK.route(
@@ -140,11 +150,14 @@ void main() {
     }
     // A second call must reuse all three completed files without EEXIST.
     await AreaDownload(townBounds).result.timeout(const Duration(seconds: 10));
-    final found = await GLSearch.search(
+    final places = await GLSearchRequest(
+      GLSearchRequestType.search,
       'Podgorica',
       center: podgorica,
-    ).result.timeout(const Duration(seconds: 30));
-    expect(found, isNotEmpty);
+    ).startOffline().timeout(const Duration(seconds: 30));
+    final found = places.length;
+    places.dispose();
+    expect(found, greaterThan(0));
     final pending = GLRouteSDK.route(
       start: sampleLine.first,
       end: sampleLine.last,
@@ -156,7 +169,7 @@ void main() {
       route = await pending.result.timeout(const Duration(seconds: 60));
       expect(route.distance, inExclusiveRange(1000, 20000));
       debugPrint(
-        'DOWNLOADED_OFFLINE_PASS places=${found.length} distance=${route.distance} points=${route.lonLat.length ~/ 2}',
+        'DOWNLOADED_OFFLINE_PASS places=$found distance=${route.distance} points=${route.lonLat.length ~/ 2}',
       );
     } finally {
       await pending.cancel();

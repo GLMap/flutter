@@ -1,7 +1,8 @@
 #import "GLSearchPlugin.h"
-extern void GlobusFlutterSearchRegister(void *registrar);
+#import "GLSearchFlutterNative.h"
 @implementation GLSearchPlugin
 + (void)registerWithRegistrar:(NSObject<FlutterPluginRegistrar> *)registrar {
-    GlobusFlutterSearchRegister((__bridge void *)registrar);
+    // Dart calls the SDK through the Objective-C runtime; the reference keeps the helper in the application.
+    [GLSearchFlutterNative class];
 }
 @end
