@@ -52,14 +52,15 @@ void main() {
     expect(map.mapOrigin.dy, closeTo(0.25, 1e-6));
     map.mapOrigin = const Offset(0.5, 0.5);
 
-    final limit = map.maxZoom;
-    map.maxZoom = 15;
-    expect(map.maxZoom, 15);
+    // The limit is a scale: 2 to the power of 15 stops the map at zoom 15.
+    final limit = map.maxScale;
+    map.maxScale = 32768;
+    expect(map.maxScale, 32768);
     map.mapZoom = 18;
     await frames(tester);
-    expect(map.mapZoom, lessThanOrEqualTo(15.0001));
+    expect(map.mapZoom, closeTo(15, 1e-3));
     map
-      ..maxZoom = limit
+      ..maxScale = limit
       ..mapZoom = 10;
     await frames(tester);
 
@@ -147,6 +148,8 @@ void main() {
         ..duration = 1.5
         ..transition = GLMapTransitionFunction.linear
         ..flyToMode = GLFlyToMode.disabled;
+      expect(animation.duration, 1.5);
+      expect(animation.transition, GLMapTransitionFunction.linear);
       expect(animation.flyToMode, GLFlyToMode.disabled);
       map
         ..mapZoom = 11
@@ -317,7 +320,8 @@ void main() {
     expect(map.altitudeScale, closeTo(2, 1e-6));
     map.altitudeScale = 1;
     map.visibleMapInsets = const EdgeInsets.only(bottom: 120);
-    expect(map.visibleMapInsets.bottom, 120);
+    // Android keeps whole pixels.
+    expect(map.visibleMapInsets.bottom, closeTo(120, 0.5));
     map.visibleMapInsets = EdgeInsets.zero;
     map.attributionPosition = GLMapPlacement.topRight;
     expect(map.attributionPosition, GLMapPlacement.topRight);
@@ -356,6 +360,10 @@ void main() {
           ..tileRefreshTimeInterval = 3600;
     expect(raster.tileSize, 256);
     expect(raster.opacity, closeTo(0.5, 1e-6));
+    expect(raster.validZoomMask, (1 << 20) - 1);
+    expect(raster.overzoom, isTrue);
+    expect(raster.attributionText, '© Example');
+    expect(raster.tileRefreshTimeInterval, 3600);
     expect(raster.cacheSize, 0);
     final vector = GLMapVectorTileSource();
     map.overlays = [raster];

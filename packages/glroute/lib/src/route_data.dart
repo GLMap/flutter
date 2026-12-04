@@ -43,11 +43,10 @@ class GLRoute extends _RouteNative {
   double get duration => _android ? _a.duration : _i.duration;
 
   /// The box around the line of the route.
-  GLMapBBox get bbox =>
-      _android ? _bboxA(a.GLRouteNative.bbox(_a)!) : _bboxI(_i.bbox);
+  GLMapBBox get bbox => _android ? _bboxA(_a.bBox) : _bboxI(_i.bbox);
 
   /// The number of legs: the parts of the route between its stops.
-  int get legsCount => _android ? _a.numberOfLegs : _i.legsCount;
+  int get legsCount => _android ? _a.legsCount : _i.legsCount;
 
   /// Length of a leg in metres.
   double lengthOfLeg(int index) {
@@ -63,7 +62,7 @@ class GLRoute extends _RouteNative {
 
   /// The number of points the route was asked to go through.
   int get targetPointsCount =>
-      _android ? _a.numberOfTargetPoints : _i.targetPointsCount;
+      _android ? _a.targetPointsCount : _i.targetPointsCount;
 
   /// A point the route was asked to go through, in the order of the route.
   GLRoutePoint targetPoint(int index) {
@@ -102,7 +101,7 @@ class GLRoute extends _RouteNative {
       ];
       array.release();
     } else {
-      final array = (native as i.GLRoute).allManeuvers;
+      final array = (native as i.GLRoute).maneuvers;
       result = [
         for (var n = 0; n < array.count; n++)
           GLRouteManeuver._(array.objectAtIndex(n), this, n),

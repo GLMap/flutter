@@ -82,12 +82,12 @@ extension type GLRoute._(jni$_.JObject _$this) implements GLNativeObject {
 }
 
 extension GLRoute$$Methods on GLRoute {
-  static final _id_get$numberOfTargetPoints = GLRoute._class.instanceMethodId(
-    r'getNumberOfTargetPoints',
+  static final _id_get$targetPointsCount = GLRoute._class.instanceMethodId(
+    r'getTargetPointsCount',
     r'()I',
   );
 
-  static final _get$numberOfTargetPoints =
+  static final _get$targetPointsCount =
       jni$_.ProtectedJniExtensions.lookup<
             jni$_.NativeFunction<
               jni$_.JniResult Function(
@@ -103,12 +103,12 @@ extension GLRoute$$Methods on GLRoute {
             )
           >();
 
-  /// from: `public native int getNumberOfTargetPoints()`
-  core$_.int get numberOfTargetPoints {
+  /// from: `public native int getTargetPointsCount()`
+  core$_.int get targetPointsCount {
     final _$$selfRef = reference;
-    return _get$numberOfTargetPoints(
+    return _get$targetPointsCount(
       _$$selfRef.pointer,
-      _id_get$numberOfTargetPoints.pointer,
+      _id_get$targetPointsCount.pointer,
     ).integer;
   }
 
@@ -268,12 +268,43 @@ extension GLRoute$$Methods on GLRoute {
     ).doubleFloat;
   }
 
-  static final _id_get$numberOfLegs = GLRoute._class.instanceMethodId(
-    r'getNumberOfLegs',
+  static final _id_get$bBox = GLRoute._class.instanceMethodId(
+    r'getBBox',
+    r'()Lglobus/glmap/GLMapBBox;',
+  );
+
+  static final _get$bBox =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public native globus.glmap.GLMapBBox getBBox()`
+  /// The returned object must be released after use, by calling the [release] method.
+  GLMapBBox get bBox {
+    final _$$selfRef = reference;
+    return _get$bBox(
+      _$$selfRef.pointer,
+      _id_get$bBox.pointer,
+    ).object<GLMapBBox>();
+  }
+
+  static final _id_get$legsCount = GLRoute._class.instanceMethodId(
+    r'getLegsCount',
     r'()I',
   );
 
-  static final _get$numberOfLegs =
+  static final _get$legsCount =
       jni$_.ProtectedJniExtensions.lookup<
             jni$_.NativeFunction<
               jni$_.JniResult Function(
@@ -289,12 +320,12 @@ extension GLRoute$$Methods on GLRoute {
             )
           >();
 
-  /// from: `public native int getNumberOfLegs()`
-  core$_.int get numberOfLegs {
+  /// from: `public native int getLegsCount()`
+  core$_.int get legsCount {
     final _$$selfRef = reference;
-    return _get$numberOfLegs(
+    return _get$legsCount(
       _$$selfRef.pointer,
-      _id_get$numberOfLegs.pointer,
+      _id_get$legsCount.pointer,
     ).integer;
   }
 
@@ -636,6 +667,37 @@ extension GLRouteRequest$$Methods on GLRouteRequest {
       _$$selfRef.pointer,
       _id_set$requestID.pointer,
       _$string.pointer,
+    ).check();
+  }
+
+  static final _id_set$modeWithDefaultOptions = GLRouteRequest._class
+      .instanceMethodId(r'setModeWithDefaultOptions', r'(I)V');
+
+  static final _set$modeWithDefaultOptions =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public native void setModeWithDefaultOptions(int i)`
+  set modeWithDefaultOptions(core$_.int i) {
+    final _$$selfRef = reference;
+    _set$modeWithDefaultOptions(
+      _$$selfRef.pointer,
+      _id_set$modeWithDefaultOptions.pointer,
+      i,
     ).check();
   }
 
@@ -2946,6 +3008,22 @@ extension type CostingOptions$MotorScooter._(jni$_.JObject _$this)
 }
 
 extension CostingOptions$MotorScooter$$Methods on CostingOptions$MotorScooter {
+  static final _id_road = CostingOptions$MotorScooter._class.instanceFieldId(
+    r'road',
+    r'Lglobus/glroute/CostingOptions$Road;',
+  );
+
+  /// from: `public globus.glroute.CostingOptions$Road road`
+  /// The returned object must be released after use, by calling the [release] method.
+  CostingOptions$Road? get road =>
+      _id_road.getNullable(this, CostingOptions$Road.type)
+          as CostingOptions$Road?;
+
+  /// from: `public globus.glroute.CostingOptions$Road road`
+  /// The returned object must be released after use, by calling the [release] method.
+  set road(CostingOptions$Road? value) =>
+      _id_road.set(this, CostingOptions$Road.type, value);
+
   static final _id_topSpeed = CostingOptions$MotorScooter._class
       .instanceFieldId(r'topSpeed', r'F');
 
@@ -4414,47 +4492,6 @@ extension type GLRouteNative._(jni$_.JObject _$this) implements jni$_.JObject {
     ).check();
   }
 
-  static final _id_setModeWithDefaultOptions = _class.staticMethodId(
-    r'setModeWithDefaultOptions',
-    r'(Lglobus/glroute/GLRouteRequest;I)V',
-  );
-
-  static final _setModeWithDefaultOptions =
-      jni$_.ProtectedJniExtensions.lookup<
-            jni$_.NativeFunction<
-              jni$_.JThrowablePtr Function(
-                jni$_.Pointer<jni$_.Void>,
-                jni$_.JMethodIDPtr,
-                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>, jni$_.Int32)>,
-              )
-            >
-          >('globalEnv_CallStaticVoidMethod')
-          .asFunction<
-            jni$_.JThrowablePtr Function(
-              jni$_.Pointer<jni$_.Void>,
-              jni$_.JMethodIDPtr,
-              jni$_.Pointer<jni$_.Void>,
-              core$_.int,
-            )
-          >();
-
-  /// from: `static public void setModeWithDefaultOptions(globus.glroute.GLRouteRequest request, int mode)`
-  ///
-  /// Sets a travel mode, a GLRoute.Mode value, with the default costing options.
-  static void setModeWithDefaultOptions(
-    GLRouteRequest? request,
-    core$_.int mode,
-  ) {
-    final _$$classRef = _class.reference;
-    final _$request = request?.reference ?? jni$_.jNullReference;
-    _setModeWithDefaultOptions(
-      _$$classRef.pointer,
-      _id_setModeWithDefaultOptions.pointer,
-      _$request.pointer,
-      mode,
-    ).check();
-  }
-
   static final _id_start = _class.staticMethodId(
     r'start',
     r'(Lglobus/glroute/GLRouteRequest;Ljava/lang/String;Lsoftware/globus/flutter/glroute/GLRouteNative$RouteCallback;)J',
@@ -4542,43 +4579,6 @@ extension type GLRouteNative._(jni$_.JObject _$this) implements jni$_.JObject {
       _id_points.pointer,
       _$route.pointer,
     ).object<jni$_.JDoubleArray?>();
-  }
-
-  static final _id_bbox = _class.staticMethodId(
-    r'bbox',
-    r'(Lglobus/glroute/GLRoute;)Lglobus/glmap/GLMapBBox;',
-  );
-
-  static final _bbox =
-      jni$_.ProtectedJniExtensions.lookup<
-            jni$_.NativeFunction<
-              jni$_.JniResult Function(
-                jni$_.Pointer<jni$_.Void>,
-                jni$_.JMethodIDPtr,
-                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
-              )
-            >
-          >('globalEnv_CallStaticObjectMethod')
-          .asFunction<
-            jni$_.JniResult Function(
-              jni$_.Pointer<jni$_.Void>,
-              jni$_.JMethodIDPtr,
-              jni$_.Pointer<jni$_.Void>,
-            )
-          >();
-
-  /// from: `static public globus.glmap.GLMapBBox bbox(globus.glroute.GLRoute route)`
-  /// The returned object must be released after use, by calling the [release] method.
-  ///
-  /// The box around the points of a route; empty for a route without points.
-  static GLMapBBox? bbox(GLRoute? route) {
-    final _$$classRef = _class.reference;
-    final _$route = route?.reference ?? jni$_.jNullReference;
-    return _bbox(
-      _$$classRef.pointer,
-      _id_bbox.pointer,
-      _$route.pointer,
-    ).object<GLMapBBox?>();
   }
 
   static final _id_createTracker = _class.staticMethodId(

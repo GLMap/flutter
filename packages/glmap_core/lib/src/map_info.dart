@@ -62,11 +62,8 @@ class GLMapInfo extends _Native {
       : _i.isoCode?.toDartString();
 
   /// Center of the map.
-  GLMapGeoPoint get location {
-    if (!_android) return _geoI(_i.location);
-    final map = _a;
-    return GLMapGeoPoint(map.lat, map.lon);
-  }
+  GLMapGeoPoint get location =>
+      _android ? _geoA(_a.location) : _geoI(_i.location);
 
   /// The name in the first language of [settings] the map has a name in.
   String? localizedName(GLMapLocaleSettings settings) => _android
@@ -81,10 +78,10 @@ class GLMapInfo extends _Native {
 
   /// The maps of a collection; empty for a map with data of its own.
   List<GLMapInfo> get subMaps =>
-      _android ? _infosA(_a.maps) : _infosI(_i.subMaps);
+      _android ? _infosA(_a.subMaps) : _infosI(_i.subMaps);
 
   /// Whether the map is a collection of [subMaps], as large countries are.
-  bool get isCollection => _android ? _a.isCollection : _i.subMaps.count != 0;
+  bool get isCollection => _android ? _a.isCollection : _i.isCollection;
 
   GLMapInfoState state(GLMapInfoDataSet dataSet) =>
       GLMapInfoState.values[_android
@@ -120,15 +117,15 @@ class GLMapInfo extends _Native {
       : _i.sizeOnDiskForDataSets(_mask(dataSets));
 
   /// Bytes the unfinished downloads of [dataSets] take on the device.
-  int tempSizeOnDisk(Set<GLMapInfoDataSet> dataSets) => _android
+  int tempSize(Set<GLMapInfoDataSet> dataSets) => _android
       ? _a.getTempSize(_mask(dataSets))
-      : _i.tempSizeOnDiskForDataSets(_mask(dataSets));
+      : _i.tempSizeForDataSets(_mask(dataSets));
 
   /// Distance from [point] to the border of the map in internal map units; 0 inside the map.
   double distanceFromBorder(GLMapPoint point) {
     if (!_android) return _i.distanceFromBorder(_iPoint(point));
     final value = _aPoint(point);
-    final result = _a.distanceToMapBorders(value);
+    final result = _a.distanceFromBorder(value);
     value.release();
     return result;
   }

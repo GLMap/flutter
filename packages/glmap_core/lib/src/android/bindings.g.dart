@@ -809,18 +809,17 @@ extension type GLMapManager._(jni$_.JObject _$this) implements jni$_.JObject {
     ).object<jni$_.JList<GLMapDownloadTask?>?>();
   }
 
-  static final _id_StopDownloadingAll = _class.staticMethodId(
-    r'StopDownloadingAll',
-    r'(J)V',
+  static final _id_CancelAllDownloads = _class.staticMethodId(
+    r'CancelAllDownloads',
+    r'()V',
   );
 
-  static final _StopDownloadingAll =
+  static final _CancelAllDownloads =
       jni$_.ProtectedJniExtensions.lookup<
             jni$_.NativeFunction<
               jni$_.JThrowablePtr Function(
                 jni$_.Pointer<jni$_.Void>,
                 jni$_.JMethodIDPtr,
-                jni$_.VarArgs<(jni$_.Int64,)>,
               )
             >
           >('globalEnv_CallStaticVoidMethod')
@@ -828,26 +827,24 @@ extension type GLMapManager._(jni$_.JObject _$this) implements jni$_.JObject {
             jni$_.JThrowablePtr Function(
               jni$_.Pointer<jni$_.Void>,
               jni$_.JMethodIDPtr,
-              core$_.int,
             )
           >();
 
-  /// from: `static public native void StopDownloadingAll(long j)`
-  static void StopDownloadingAll(core$_.int j) {
+  /// from: `static public void CancelAllDownloads()`
+  static void CancelAllDownloads() {
     final _$$classRef = _class.reference;
-    _StopDownloadingAll(
+    _CancelAllDownloads(
       _$$classRef.pointer,
-      _id_StopDownloadingAll.pointer,
-      j,
+      _id_CancelAllDownloads.pointer,
     ).check();
   }
 
-  static final _id_GetMaps = _class.staticMethodId(
-    r'GetMaps',
+  static final _id_GetCachedMapList = _class.staticMethodId(
+    r'GetCachedMapList',
     r'()[Lglobus/glmap/GLMapInfo;',
   );
 
-  static final _GetMaps =
+  static final _GetCachedMapList =
       jni$_.ProtectedJniExtensions.lookup<
             jni$_.NativeFunction<
               jni$_.JniResult Function(
@@ -863,13 +860,13 @@ extension type GLMapManager._(jni$_.JObject _$this) implements jni$_.JObject {
             )
           >();
 
-  /// from: `static public native globus.glmap.GLMapInfo[] GetMaps()`
+  /// from: `static public native globus.glmap.GLMapInfo[] GetCachedMapList()`
   /// The returned object must be released after use, by calling the [release] method.
-  static jni$_.JArray<GLMapInfo?> GetMaps() {
+  static jni$_.JArray<GLMapInfo?> GetCachedMapList() {
     final _$$classRef = _class.reference;
-    return _GetMaps(
+    return _GetCachedMapList(
       _$$classRef.pointer,
-      _id_GetMaps.pointer,
+      _id_GetCachedMapList.pointer,
     ).object<jni$_.JArray<GLMapInfo?>>();
   }
 
@@ -1140,12 +1137,12 @@ extension type GLMapManager._(jni$_.JObject _$this) implements jni$_.JObject {
     ).boolean;
   }
 
-  static final _id_SetTileRefreshInterval = _class.staticMethodId(
-    r'SetTileRefreshInterval',
+  static final _id_SetTileRefreshTimeInterval = _class.staticMethodId(
+    r'SetTileRefreshTimeInterval',
     r'(J)V',
   );
 
-  static final _SetTileRefreshInterval =
+  static final _SetTileRefreshTimeInterval =
       jni$_.ProtectedJniExtensions.lookup<
             jni$_.NativeFunction<
               jni$_.JThrowablePtr Function(
@@ -1163,22 +1160,22 @@ extension type GLMapManager._(jni$_.JObject _$this) implements jni$_.JObject {
             )
           >();
 
-  /// from: `static public native void SetTileRefreshInterval(long j)`
-  static void SetTileRefreshInterval(core$_.int j) {
+  /// from: `static public native void SetTileRefreshTimeInterval(long j)`
+  static void SetTileRefreshTimeInterval(core$_.int j) {
     final _$$classRef = _class.reference;
-    _SetTileRefreshInterval(
+    _SetTileRefreshTimeInterval(
       _$$classRef.pointer,
-      _id_SetTileRefreshInterval.pointer,
+      _id_SetTileRefreshTimeInterval.pointer,
       j,
     ).check();
   }
 
-  static final _id_GetTileRefreshInterval = _class.staticMethodId(
-    r'GetTileRefreshInterval',
+  static final _id_GetTileRefreshTimeInterval = _class.staticMethodId(
+    r'GetTileRefreshTimeInterval',
     r'()J',
   );
 
-  static final _GetTileRefreshInterval =
+  static final _GetTileRefreshTimeInterval =
       jni$_.ProtectedJniExtensions.lookup<
             jni$_.NativeFunction<
               jni$_.JniResult Function(
@@ -1194,12 +1191,12 @@ extension type GLMapManager._(jni$_.JObject _$this) implements jni$_.JObject {
             )
           >();
 
-  /// from: `static public native long GetTileRefreshInterval()`
-  static core$_.int GetTileRefreshInterval() {
+  /// from: `static public native long GetTileRefreshTimeInterval()`
+  static core$_.int GetTileRefreshTimeInterval() {
     final _$$classRef = _class.reference;
-    return _GetTileRefreshInterval(
+    return _GetTileRefreshTimeInterval(
       _$$classRef.pointer,
-      _id_GetTileRefreshInterval.pointer,
+      _id_GetTileRefreshTimeInterval.pointer,
     ).long;
   }
 
@@ -1477,12 +1474,12 @@ extension GLMapInfo$$Methods on GLMapInfo {
     ).boolean;
   }
 
-  static final _id_get$maps = GLMapInfo._class.instanceMethodId(
-    r'getMaps',
+  static final _id_get$subMaps = GLMapInfo._class.instanceMethodId(
+    r'getSubMaps',
     r'()[Lglobus/glmap/GLMapInfo;',
   );
 
-  static final _get$maps =
+  static final _get$subMaps =
       jni$_.ProtectedJniExtensions.lookup<
             jni$_.NativeFunction<
               jni$_.JniResult Function(
@@ -1498,13 +1495,13 @@ extension GLMapInfo$$Methods on GLMapInfo {
             )
           >();
 
-  /// from: `public native globus.glmap.GLMapInfo[] getMaps()`
+  /// from: `public native globus.glmap.GLMapInfo[] getSubMaps()`
   /// The returned object must be released after use, by calling the [release] method.
-  jni$_.JArray<GLMapInfo?>? get maps {
+  jni$_.JArray<GLMapInfo?>? get subMaps {
     final _$$selfRef = reference;
-    return _get$maps(
+    return _get$subMaps(
       _$$selfRef.pointer,
-      _id_get$maps.pointer,
+      _id_get$subMaps.pointer,
     ).object<jni$_.JArray<GLMapInfo?>?>();
   }
 
@@ -1632,12 +1629,12 @@ extension GLMapInfo$$Methods on GLMapInfo {
     ).object<jni$_.JString?>();
   }
 
-  static final _id_get$lon = GLMapInfo._class.instanceMethodId(
-    r'getLon',
-    r'()D',
+  static final _id_get$location = GLMapInfo._class.instanceMethodId(
+    r'getLocation',
+    r'()Lglobus/glmap/MapGeoPoint;',
   );
 
-  static final _get$lon =
+  static final _get$location =
       jni$_.ProtectedJniExtensions.lookup<
             jni$_.NativeFunction<
               jni$_.JniResult Function(
@@ -1645,7 +1642,7 @@ extension GLMapInfo$$Methods on GLMapInfo {
                 jni$_.JMethodIDPtr,
               )
             >
-          >('globalEnv_CallDoubleMethod')
+          >('globalEnv_CallObjectMethod')
           .asFunction<
             jni$_.JniResult Function(
               jni$_.Pointer<jni$_.Void>,
@@ -1653,37 +1650,14 @@ extension GLMapInfo$$Methods on GLMapInfo {
             )
           >();
 
-  /// from: `public native double getLon()`
-  core$_.double get lon {
+  /// from: `public globus.glmap.MapGeoPoint getLocation()`
+  /// The returned object must be released after use, by calling the [release] method.
+  MapGeoPoint get location {
     final _$$selfRef = reference;
-    return _get$lon(_$$selfRef.pointer, _id_get$lon.pointer).doubleFloat;
-  }
-
-  static final _id_get$lat = GLMapInfo._class.instanceMethodId(
-    r'getLat',
-    r'()D',
-  );
-
-  static final _get$lat =
-      jni$_.ProtectedJniExtensions.lookup<
-            jni$_.NativeFunction<
-              jni$_.JniResult Function(
-                jni$_.Pointer<jni$_.Void>,
-                jni$_.JMethodIDPtr,
-              )
-            >
-          >('globalEnv_CallDoubleMethod')
-          .asFunction<
-            jni$_.JniResult Function(
-              jni$_.Pointer<jni$_.Void>,
-              jni$_.JMethodIDPtr,
-            )
-          >();
-
-  /// from: `public native double getLat()`
-  core$_.double get lat {
-    final _$$selfRef = reference;
-    return _get$lat(_$$selfRef.pointer, _id_get$lat.pointer).doubleFloat;
+    return _get$location(
+      _$$selfRef.pointer,
+      _id_get$location.pointer,
+    ).object<MapGeoPoint>();
   }
 
   static final _id_getState = GLMapInfo._class.instanceMethodId(
@@ -1745,12 +1719,12 @@ extension GLMapInfo$$Methods on GLMapInfo {
     return _hasState(_$$selfRef.pointer, _id_hasState.pointer, i, i1).boolean;
   }
 
-  static final _id_distanceToMapBorders = GLMapInfo._class.instanceMethodId(
-    r'distanceToMapBorders',
+  static final _id_distanceFromBorder = GLMapInfo._class.instanceMethodId(
+    r'distanceFromBorder',
     r'(Lglobus/glmap/MapPoint;)D',
   );
 
-  static final _distanceToMapBorders =
+  static final _distanceFromBorder =
       jni$_.ProtectedJniExtensions.lookup<
             jni$_.NativeFunction<
               jni$_.JniResult Function(
@@ -1768,13 +1742,13 @@ extension GLMapInfo$$Methods on GLMapInfo {
             )
           >();
 
-  /// from: `public native double distanceToMapBorders(globus.glmap.MapPoint mapPoint)`
-  core$_.double distanceToMapBorders(MapPoint mapPoint) {
+  /// from: `public native double distanceFromBorder(globus.glmap.MapPoint mapPoint)`
+  core$_.double distanceFromBorder(MapPoint mapPoint) {
     final _$$selfRef = reference;
     final _$mapPoint = mapPoint.reference;
-    return _distanceToMapBorders(
+    return _distanceFromBorder(
       _$$selfRef.pointer,
-      _id_distanceToMapBorders.pointer,
+      _id_distanceFromBorder.pointer,
       _$mapPoint.pointer,
     ).doubleFloat;
   }
@@ -3681,12 +3655,12 @@ extension type GLMapValue._(jni$_.JObject _$this) implements GLNativeObject {
 }
 
 extension GLMapValue$$Methods on GLMapValue {
-  static final _id_get$string = GLMapValue._class.instanceMethodId(
-    r'getString',
+  static final _id_asString = GLMapValue._class.instanceMethodId(
+    r'asString',
     r'()Ljava/lang/String;',
   );
 
-  static final _get$string =
+  static final _asString =
       jni$_.ProtectedJniExtensions.lookup<
             jni$_.NativeFunction<
               jni$_.JniResult Function(
@@ -3702,22 +3676,22 @@ extension GLMapValue$$Methods on GLMapValue {
             )
           >();
 
-  /// from: `public native java.lang.String getString()`
+  /// from: `public native java.lang.String asString()`
   /// The returned object must be released after use, by calling the [release] method.
-  jni$_.JString? get string {
+  jni$_.JString? asString() {
     final _$$selfRef = reference;
-    return _get$string(
+    return _asString(
       _$$selfRef.pointer,
-      _id_get$string.pointer,
+      _id_asString.pointer,
     ).object<jni$_.JString?>();
   }
 
-  static final _id_get$number = GLMapValue._class.instanceMethodId(
-    r'getNumber',
+  static final _id_asFloat = GLMapValue._class.instanceMethodId(
+    r'asFloat',
     r'()F',
   );
 
-  static final _get$number =
+  static final _asFloat =
       jni$_.ProtectedJniExtensions.lookup<
             jni$_.NativeFunction<
               jni$_.JniResult Function(
@@ -3733,10 +3707,10 @@ extension GLMapValue$$Methods on GLMapValue {
             )
           >();
 
-  /// from: `public native float getNumber()`
-  core$_.double get number {
+  /// from: `public native float asFloat()`
+  core$_.double asFloat() {
     final _$$selfRef = reference;
-    return _get$number(_$$selfRef.pointer, _id_get$number.pointer).float;
+    return _asFloat(_$$selfRef.pointer, _id_asFloat.pointer).float;
   }
 
   static final _id_hashCode$1 = GLMapValue._class.instanceMethodId(
@@ -7586,12 +7560,12 @@ extension type GLMapLocaleSettings._(jni$_.JObject _$this)
     ).object<GLMapLocaleSettings>();
   }
 
-  static final _id_get$validLanguages = _class.staticMethodId(
-    r'getValidLanguages',
+  static final _id_get$supportedLocales = _class.staticMethodId(
+    r'getSupportedLocales',
     r'()Ljava/util/HashSet;',
   );
 
-  static final _get$validLanguages =
+  static final _get$supportedLocales =
       jni$_.ProtectedJniExtensions.lookup<
             jni$_.NativeFunction<
               jni$_.JniResult Function(
@@ -7607,29 +7581,18 @@ extension type GLMapLocaleSettings._(jni$_.JObject _$this)
             )
           >();
 
-  /// from: `static public native java.util.HashSet<java.lang.String> getValidLanguages()`
+  /// from: `static public native java.util.HashSet<java.lang.String> getSupportedLocales()`
   /// The returned object must be released after use, by calling the [release] method.
-  static jni$_.JHashSet<jni$_.JString?> get validLanguages {
+  static jni$_.JHashSet<jni$_.JString?> get supportedLocales {
     final _$$classRef = _class.reference;
-    return _get$validLanguages(
+    return _get$supportedLocales(
       _$$classRef.pointer,
-      _id_get$validLanguages.pointer,
+      _id_get$supportedLocales.pointer,
     ).object<jni$_.JHashSet<jni$_.JString?>>();
   }
 }
 
 extension GLMapLocaleSettings$$Methods on GLMapLocaleSettings {
-  static final _id_order = GLMapLocaleSettings._class.instanceFieldId(
-    r'order',
-    r'[Ljava/lang/String;',
-  );
-
-  /// from: `public final java.lang.String[] order`
-  /// The returned object must be released after use, by calling the [release] method.
-  jni$_.JArray<jni$_.JString?> get order =>
-      _id_order.get(this, jni$_.JArray.type<jni$_.JString?>(jni$_.JString.type))
-          as jni$_.JArray<jni$_.JString?>;
-
   static final _id_unitSystem = GLMapLocaleSettings._class.instanceFieldId(
     r'unitSystem',
     r'I',
@@ -7638,6 +7601,35 @@ extension GLMapLocaleSettings$$Methods on GLMapLocaleSettings {
   /// from: `public final int unitSystem`
   core$_.int get unitSystem =>
       _id_unitSystem.getNullable(this, jni$_.jint.type) as core$_.int;
+
+  static final _id_get$localesOrder = GLMapLocaleSettings._class
+      .instanceMethodId(r'getLocalesOrder', r'()[Ljava/lang/String;');
+
+  static final _get$localesOrder =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public java.lang.String[] getLocalesOrder()`
+  /// The returned object must be released after use, by calling the [release] method.
+  jni$_.JArray<jni$_.JString?> get localesOrder {
+    final _$$selfRef = reference;
+    return _get$localesOrder(
+      _$$selfRef.pointer,
+      _id_get$localesOrder.pointer,
+    ).object<jni$_.JArray<jni$_.JString?>>();
+  }
 }
 
 final class $GLMapLocaleSettings$Type$
@@ -9738,7 +9730,7 @@ extension type GLMapCoreNative._(jni$_.JObject _$this)
   /// from: `static public globus.glmap.GLMapTrackData trackData(double[] pairs, int[] colors, boolean geo)`
   /// The returned object must be released after use, by calling the [release] method.
   ///
-  /// Builds track data from packed pairs: x, y in internal map units, or latitude, longitude when geo is set.
+  /// Builds track data from packed pairs: x, y in internal map units, or latitude, longitude when geo is set. A pair that is not finite starts a new segment.
   static GLMapTrackData? trackData(
     jni$_.JDoubleArray? pairs,
     jni$_.JIntArray? colors,

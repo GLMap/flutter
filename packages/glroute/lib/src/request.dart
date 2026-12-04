@@ -84,7 +84,7 @@ class GLRouteRequest extends _RouteNative {
 
   /// Sets the travel mode with the default costing options of the routing engine.
   void setModeWithDefaultOptions(GLRouteMode mode) => _android
-      ? a.GLRouteNative.setModeWithDefaultOptions(_a, mode.index)
+      ? _a.modeWithDefaultOptions = mode.index
       : _i.setModeWithDefaultOptions(i.GLRouteMode.fromValue(mode.index));
 
   /// Sets the [GLRouteMode.auto] mode. Later changes of [options] do not reach the request.

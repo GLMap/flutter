@@ -11,6 +11,14 @@ class GLMapVectorLayer extends GLMapDrawable {
 
   a.GLMapVectorLayer get _a => _n as a.GLMapVectorLayer;
   i.GLMapVectorLayer get _i => _n as i.GLMapVectorLayer;
+  double _simplification = 1.5;
+
+  /// Tolerance, in points, of the geometry simplification done for the current zoom; 0 keeps every vertex.
+  double get simplification => _android ? _simplification : _i.simplification;
+  set simplification(double value) {
+    _simplification = value;
+    _android ? _a.simplification = value : _i.simplification = value;
+  }
 
   /// Replaces the content with [objects]. A newer call supersedes one that is still preparing.
   Future<GLMapDrawObjectUpdateResult> setVectorObjects(
@@ -72,8 +80,8 @@ class GLMapTrack extends GLMapDrawObject {
 
   a.GLMapTrack get _a => _n as a.GLMapTrack;
   i.GLMapTrack get _i => _n as i.GLMapTrack;
+  // Android reads the colour set before the last frame, so the last colour set is kept.
   Color _progressColor = const Color(0x00000000);
-  double _progressIndex = 0;
 
   /// Sets the points and the line style; null [data] clears the track.
   void setData(GLMapTrackData? data, GLMapVectorStyle style) {
@@ -103,12 +111,16 @@ class GLMapTrack extends GLMapDrawObject {
         : _i.progressColor = _iColor(value);
   }
 
-  /// Point index, with a fraction, where the passed part of the track ends.
-  double get progressIndex => _android ? _progressIndex : _i.progressIndex;
-  set progressIndex(double value) {
-    _progressIndex = value;
-    _android ? _a.progressIndex = value : _i.progressIndex = value;
-  }
+  /// Point index, with a fraction, where the passed part of the track ends; NaN, the default, leaves it unset.
+  double get progressIndex => _android ? _a.progressIndex : _i.progressIndex;
+  set progressIndex(double value) =>
+      _android ? _a.progressIndex = value : _i.progressIndex = value;
+
+  /// Point index, with a fraction, after which the track is drawn in [progressColor] again; NaN, the default, leaves it unset.
+  double get progressEndIndex =>
+      _android ? _a.progressEndIndex : _i.progressEndIndex;
+  set progressEndIndex(double value) =>
+      _android ? _a.progressEndIndex = value : _i.progressEndIndex = value;
 }
 
 /// Named marker images that a marker layer's style sheet refers to.

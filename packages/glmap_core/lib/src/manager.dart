@@ -56,17 +56,17 @@ abstract final class GLMapManager {
 
   /// Seconds after which a cached tile is downloaded again; negative keeps it forever.
   static int get tileRefreshTimeInterval => _onAndroid
-      ? a.GLMapManager.GetTileRefreshInterval()
+      ? a.GLMapManager.GetTileRefreshTimeInterval()
       : _i.tileRefreshTimeInterval;
   static set tileRefreshTimeInterval(int value) => _onAndroid
-      ? a.GLMapManager.SetTileRefreshInterval(value)
+      ? a.GLMapManager.SetTileRefreshTimeInterval(value)
       : _i.tileRefreshTimeInterval = value;
 
   // Map list.
 
   /// The top level of the map list stored on the device; empty until [updateMapList] has succeeded once.
   static List<GLMapInfo> get maps => _onAndroid
-      ? _infosA(a.GLMapManager.GetMaps())
+      ? _infosA(a.GLMapManager.GetCachedMapList())
       : _infosI(_i.cachedMapList());
 
   /// The map or sub map with [mapID], or null.
@@ -179,8 +179,8 @@ abstract final class GLMapManager {
   }
 
   /// Cancels every running map download.
-  static void stopDownloadingAll() => _onAndroid
-      ? a.GLMapManager.StopDownloadingAll(0)
+  static void cancelAllDownloads() => _onAndroid
+      ? a.GLMapManager.CancelAllDownloads()
       : _i.cancelAllDownloads();
 
   static final _states = _events<GLMapInfo>();

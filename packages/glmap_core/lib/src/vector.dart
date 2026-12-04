@@ -3,15 +3,21 @@ part of 'core.dart';
 /// A tag value of a vector object.
 @immutable
 class GLMapValue {
-  const GLMapValue(this.string, this.number);
-  final String? string;
-  final double number;
+  const GLMapValue(this._string, this._float);
+  final String? _string;
+  final double _float;
+
+  /// The value as text.
+  String? asString() => _string;
+
+  /// The value as a number, or NaN when it is not one.
+  double asFloat() => _float;
 
   static GLMapValue? _fromA(a.GLMapValue? value) {
     if (value == null) return null;
     final result = GLMapValue(
-      value.string?.toDartString(releaseOriginal: true),
-      value.number,
+      value.asString()?.toDartString(releaseOriginal: true),
+      value.asFloat(),
     );
     value
       ..dispose()
@@ -25,11 +31,11 @@ class GLMapValue {
 
   @override
   bool operator ==(Object other) =>
-      other is GLMapValue && other.string == string && other.number == number;
+      other is GLMapValue && other._string == _string && other._float == _float;
   @override
-  int get hashCode => Object.hash(string, number);
+  int get hashCode => Object.hash(_string, _float);
   @override
-  String toString() => string ?? '$number';
+  String toString() => _string ?? '$_float';
 }
 
 enum GLMapVectorObjectType {
@@ -195,6 +201,10 @@ class GLMapVectorObject extends _Native {
       : GLMapValue._fromI(
           _i.localizedName(localeSettings._n as i.GLMapLocaleSettings),
         );
+
+  /// Replaces the tags of this object with the tags [other] has now.
+  void copyProperties(GLMapVectorObject other) =>
+      _android ? _a.copyProperties(other._a) : _i.copyProperties(other._i);
 
   int get pointCount => _android ? _a.pointCount : _i.pointCount;
   int get lineCount => _android ? _a.lineCount : _i.lineCount;

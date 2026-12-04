@@ -17,8 +17,9 @@ Future<void> _settle() =>
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
-  final center = GLMapPoint.fromGeoPoint(podgorica);
-  final town = GLMapBBox.fromPoints([
+  // Android converts points in the native library, which the first test loads.
+  late final center = GLMapPoint.fromGeoPoint(podgorica);
+  late final town = GLMapBBox.fromPoints([
     GLMapPoint.fromGeoPoint(const GLMapGeoPoint(42.43, 19.25)),
     GLMapPoint.fromGeoPoint(const GLMapGeoPoint(42.44, 19.27)),
   ]);
@@ -136,7 +137,7 @@ void main() {
       greaterThanOrEqualTo(first.sizeOnServer(_map)),
     );
     expect(first.sizeOnDisk(GLMapInfoDataSet.all), greaterThanOrEqualTo(0));
-    expect(first.tempSizeOnDisk(GLMapInfoDataSet.all), greaterThanOrEqualTo(0));
+    expect(first.tempSize(GLMapInfoDataSet.all), greaterThanOrEqualTo(0));
 
     final collections = maps.where((map) => map.isCollection).toList();
     if (collections.isNotEmpty) {
@@ -212,7 +213,7 @@ void main() {
     for (final subscription in subscriptions) {
       await subscription.cancel();
     }
-    GLMapManager.stopDownloadingAll();
+    GLMapManager.cancelAllDownloads();
     GLMapManager.deleteDataSets(target, _map);
     final id = target.mapID;
     expect(GLMapManager.downloadTasks(id, _map), isEmpty);
@@ -247,7 +248,7 @@ void main() {
         await subscription.cancel();
       }
     }
-    GLMapManager.stopDownloadingAll();
+    GLMapManager.cancelAllDownloads();
   });
 
   testWidgets('an area download reports, can be cancelled and settles', (

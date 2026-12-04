@@ -32,8 +32,9 @@ GLMapBBox _box(GLMapGeoPoint southWest, GLMapGeoPoint northEast) =>
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
-  final center = GLMapPoint.fromGeoPoint(podgorica);
-  final kotorArea = _box(
+  // Android converts points in the native library, which the first test loads.
+  late final center = GLMapPoint.fromGeoPoint(podgorica);
+  late final kotorArea = _box(
     const GLMapGeoPoint(42.40, 18.74),
     const GLMapGeoPoint(42.45, 18.80),
   );
@@ -56,7 +57,7 @@ void main() {
   );
 
   String name(GLMapVectorObject object) =>
-      object.localizedName(english)?.string ?? '';
+      object.localizedName(english)?.asString() ?? '';
 
   /// Runs a search with [setup] and reads its results.
   Future<List<T>> run<T>(
@@ -105,12 +106,12 @@ void main() {
     expect(GLSearch.geometryKind(city), GLSearchGeometryKind.point);
     expect(city.point.toGeoPoint().distance(podgorica), lessThan(5000));
     // The tags of the map stay on a result; its name is the one the request chose.
-    expect(city.valueForKey('place')?.string, 'city');
-    expect(city.localizedName(russian)?.string, 'Podgorica');
+    expect(city.valueForKey('place')?.asString(), 'city');
+    expect(city.localizedName(russian)?.asString(), 'Podgorica');
     expect(city.valueForKey('no-such-tag'), isNull);
     final info = GLSearch.displayInfo(city, english);
-    expect(info.title?.string, 'Podgorica');
-    expect(info.secondaryText?.string, 'Montenegro');
+    expect(info.title?.asString(), 'Podgorica');
+    expect(info.secondaryText?.asString(), 'Montenegro');
     expect(info.types, contains('city'));
     expect(info.category?.identifier, 'city');
     expect(info.category?.iconName, isNotEmpty);
@@ -120,15 +121,19 @@ void main() {
       GLSearch.localizedAddressNames(
         city,
         english,
-      ).map((value) => value.string),
+      ).map((value) => value.asString()),
       contains('Montenegro'),
     );
     for (final style in GLSearchAddressStyle.values) {
       final address = GLSearch.address(city, style, english);
-      expect(address?.string, anyOf(isNull, isNotEmpty), reason: style.name);
+      expect(
+        address?.asString(),
+        anyOf(isNull, isNotEmpty),
+        reason: style.name,
+      );
     }
     expect(
-      GLSearch.address(city, GLSearchAddressStyle.all, english)?.string,
+      GLSearch.address(city, GLSearchAddressStyle.all, english)?.asString(),
       contains('Montenegro'),
     );
     info.category?.dispose();
@@ -150,9 +155,9 @@ void main() {
       locale: russian,
     ).startOffline().timeout(_wait);
     final first = local[0];
-    expect(first.localizedName(russian)?.string, 'Подгорица');
+    expect(first.localizedName(russian)?.asString(), 'Подгорица');
     expect(
-      GLSearch.displayInfo(first, russian).secondaryText?.string,
+      GLSearch.displayInfo(first, russian).secondaryText?.asString(),
       'Черногория',
     );
     first.dispose();
@@ -188,7 +193,7 @@ void main() {
       final category = GLSearch.searchCategory(object);
       final result = (
         category?.identifier,
-        object.valueForKey('amenity')?.string,
+        object.valueForKey('amenity')?.asString(),
         object.point.toGeoPoint().distance(podgorica),
       );
       category?.dispose();
@@ -297,7 +302,24 @@ void main() {
       GLMapVectorObjectType.relation,
     });
     search.center = center;
-    expect(search.center, center);
+    // The engine keeps whole internal map units.
+    expect(search.center.x, closeTo(center.x, 1));
+    expect(search.center.y, closeTo(center.y, 1));
+    // JSON keeps the settings and the filters.
+    search
+      ..needEnclosingAreas = true
+      ..limit = 7;
+    final copy = GLSearch.fromJSON(search.toJSON())!;
+    expect(copy.limit, 7);
+    expect(copy.center.x, closeTo(center.x, 1));
+    expect(copy.center.y, closeTo(center.y, 1));
+    expect(copy.needEnclosingAreas, isTrue);
+    expect(_read(copy.search(), name), _read(search.search(), name));
+    copy.dispose();
+    expect(GLSearch.fromJSON('not json'), isNull);
+    search
+      ..needEnclosingAreas = false
+      ..limit = 100;
     final all = await search.searchAsync().timeout(_wait);
     expect(all.length, inInclusiveRange(50, 100));
     // The blocking search finds the same.
@@ -345,7 +367,11 @@ void main() {
       search
         ..center = center
         ..bbox = kotorArea;
-      expect(search.bbox, kotorArea);
+      final box = search.bbox;
+      expect(box.origin.x, closeTo(kotorArea.origin.x, 1));
+      expect(box.origin.y, closeTo(kotorArea.origin.y, 1));
+      expect(box.size.x, closeTo(kotorArea.size.x, 1));
+      expect(box.size.y, closeTo(kotorArea.size.y, 1));
     });
     expect(inArea, hasLength(10));
     expect(
@@ -414,6 +440,7 @@ void main() {
           GLSearchTagSet.altName,
           GLSearchTagSet.address,
           GLSearchTagSet.region,
+          GLSearchTagSet.container,
         },
       ),
     );
@@ -464,7 +491,7 @@ void main() {
     for (final category in top) {
       expect(category.identifier, isNotEmpty);
       expect(category.iconName, isNotEmpty);
-      expect(category.localizedName(english)?.string, isNotEmpty);
+      expect(category.localizedName(english)?.asString(), isNotEmpty);
       expect(category.parent, isNull);
     }
     final food = top.firstWhere((category) => category.identifier == 'food');
@@ -474,8 +501,8 @@ void main() {
     expect(restaurant.parent, food);
     expect(restaurant.parent.hashCode, food.hashCode);
     expect(restaurant, isNot(food));
-    expect(restaurant.localizedName(english)?.string, 'restaurant');
-    final translated = restaurant.localizedName(russian)?.string;
+    expect(restaurant.localizedName(english)?.asString(), 'restaurant');
+    final translated = restaurant.localizedName(russian)?.asString();
     expect(translated, isNotEmpty);
 
     expect(categories.findByIdentifier('restaurant'), restaurant);
@@ -491,7 +518,8 @@ void main() {
     expect(started, contains(restaurant));
     expect(
       started.every(
-        (category) => category.localizedName(english)!.string!.contains('rest'),
+        (category) =>
+            category.localizedName(english)!.asString()!.contains('rest'),
       ),
       isTrue,
     );
@@ -499,12 +527,12 @@ void main() {
 
     // The reference object has the tags that define the category.
     final reference = restaurant.refObject;
-    expect(reference.valueForKey('amenity')?.string, 'restaurant');
+    expect(reference.valueForKey('amenity')?.asString(), 'restaurant');
     expect(GLSearch.searchCategory(reference), isNull);
     restaurant.fillObjectCategory(reference);
     expect(GLSearch.searchCategory(reference), restaurant);
     final matched = GLSearch.matchedCategoryTags(reference);
-    expect(matched.values.map((value) => value.string), ['restaurant']);
+    expect(matched.values.map((value) => value.asString()), ['restaurant']);
     // A tag hash of an object selects the tag of a filter.
     final byHash = GLSearchFilter('restaurant', tagSets: {})
       ..addTagHash(matched.keys.single)
@@ -514,7 +542,7 @@ void main() {
         ..addFilter(byHash)
         ..center = center
         ..limit = 5;
-    }, (object) => object.valueForKey('amenity')?.string);
+    }, (object) => object.valueForKey('amenity')?.asString());
     expect(found, List.filled(5, 'restaurant'));
     byHash.dispose();
 
@@ -582,7 +610,7 @@ void main() {
     final filter = GLSearchFilter.withCategory(restaurant);
     final place = GLSearch.nearest(podgorica, 2000, filters: [filter])!;
     expect(GLSearch.searchCategory(place), restaurant);
-    expect(place.valueForKey('amenity')?.string, 'restaurant');
+    expect(place.valueForKey('amenity')?.asString(), 'restaurant');
     expect(name(place), isNotEmpty);
     expect(
       GLSearch.nearest(_kotor, 2000, filters: [filter])!.point,
@@ -601,15 +629,18 @@ void main() {
       english,
     );
     final all = GLSearch.address(place, GLSearchAddressStyle.all, english);
-    expect(region?.string, contains('Montenegro'));
-    expect(all?.string, contains('Montenegro'));
-    expect(all!.string!.length, greaterThanOrEqualTo(region!.string!.length));
+    expect(region?.asString(), contains('Montenegro'));
+    expect(all?.asString(), contains('Montenegro'));
     expect(
-      GLSearch.address(place, GLSearchAddressStyle.region, russian)?.string,
+      all!.asString()!.length,
+      greaterThanOrEqualTo(region!.asString()!.length),
+    );
+    expect(
+      GLSearch.address(place, GLSearchAddressStyle.region, russian)?.asString(),
       contains('Черногория'),
     );
     final names = GLSearch.localizedAddressNames(place, english);
-    expect(names.map((value) => value.string), contains('Montenegro'));
+    expect(names.map((value) => value.asString()), contains('Montenegro'));
     // A search can load the enclosing areas for the addresses of its results.
     final addresses = await run((search) {
       search
@@ -621,7 +652,7 @@ void main() {
     }, (object) => GLSearch.address(object, GLSearchAddressStyle.all, english));
     expect(addresses, hasLength(5));
     expect(
-      addresses.every((address) => address!.string!.contains('Montenegro')),
+      addresses.every((address) => address!.asString()!.contains('Montenegro')),
       isTrue,
     );
     debugPrint('SEARCH_PLACE ${name(place)}: $region | $all, names=$names');
@@ -732,7 +763,7 @@ void main() {
     for (final relation in relations) {
       expect(relation.type, GLMapVectorObjectType.relation);
       expect(GLSearch.geometryKind(relation), GLSearchGeometryKind.relation);
-      expect(relation.valueForKey('type')?.string, isNotEmpty);
+      expect(relation.valueForKey('type')?.asString(), isNotEmpty);
       names.add(name(relation));
     }
     final buses = GLSearchFilter.withTag('bus', 'route');
@@ -745,7 +776,9 @@ void main() {
     );
     expect(byBus, isNotEmpty);
     expect(
-      byBus.every((relation) => relation.valueForKey('route')?.string == 'bus'),
+      byBus.every(
+        (relation) => relation.valueForKey('route')?.asString() == 'bus',
+      ),
       isTrue,
     );
     expect(
@@ -774,11 +807,11 @@ void main() {
     final stops = GLSearch.loadRelationStops(route);
     final roles = stops == null
         ? <String?>[]
-        : _read(stops, (stop) => stop.valueForKey('role')?.string);
+        : _read(stops, (stop) => stop.valueForKey('role')?.asString());
     expect(roles.toSet().difference({'stop', 'platform'}), isEmpty);
 
     // The osm_id tag of a relation is its OpenStreetMap id with a minus sign.
-    final id = -int.parse(route.valueForKey('osm_id')!.string!);
+    final id = -int.parse(route.valueForKey('osm_id')!.asString()!);
     expect(id, greaterThan(0));
     final start = GLMapPoint(forward.points(0, 1)[0], forward.points(0, 1)[1]);
     final again = GLSearch.findRelationNearPoint(start, id)!;

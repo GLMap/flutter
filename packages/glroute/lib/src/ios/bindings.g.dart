@@ -883,13 +883,6 @@ extension type GLRoute._(objc.ObjCObject object$)
 }
 
 extension GLRoute$Methods on GLRoute {
-  /// An array containing all the maneuvers in the route.
-  objc.NSArray get allManeuvers {
-    final _$$ref = object$.ref;
-    final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_allManeuvers);
-    return objc.NSArray.fromPointer($ret, retain: true, release: true);
-  }
-
   /// Alternative routes, if available.
   objc.NSArray? get alternates {
     final _$$ref = object$.ref;
@@ -1008,6 +1001,13 @@ extension GLRoute$Methods on GLRoute {
     return objc.useMsgSendVariants
         ? _objc_msgSend_fnhhylFpret(_$$ref.pointer, _sel_lengthOfLeg_, index)
         : _objc_msgSend_fnhhyl(_$$ref.pointer, _sel_lengthOfLeg_, index);
+  }
+
+  /// An array containing all the maneuvers in the route.
+  objc.NSArray get maneuvers {
+    final _$$ref = object$.ref;
+    final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_maneuvers);
+    return objc.NSArray.fromPointer($ret, retain: true, release: true);
   }
 
   /// Returns the total number of shape points across all legs of the route.
@@ -1549,7 +1549,7 @@ extension GLRouteManeuver$Methods on GLRouteManeuver {
     return _objc_msgSend_o7w8gf(_$$ref.pointer, _sel_endPoint);
   }
 
-  /// Maneuver index within `GLRoute.allManeuvers`.
+  /// Maneuver index within `GLRoute.maneuvers`.
   int get index {
     final _$$ref = object$.ref;
     return _objc_msgSend_xw2lbc(_$$ref.pointer, _sel_index);
@@ -4012,7 +4012,6 @@ late final _sel_addManeuver_points_heights_numberOfPoints_ = objc.registerName(
 );
 late final _sel_addPoint_ = objc.registerName("addPoint:");
 late final _sel_addTargetPoint_ = objc.registerName("addTargetPoint:");
-late final _sel_allManeuvers = objc.registerName("allManeuvers");
 late final _sel_alloc = objc.registerName("alloc");
 late final _sel_allocWithZone_ = objc.registerName("allocWithZone:");
 late final _sel_alternates = objc.registerName("alternates");
@@ -4068,6 +4067,7 @@ late final _sel_lineEndIndex = objc.registerName("lineEndIndex");
 late final _sel_lineStartIndex = objc.registerName("lineStartIndex");
 late final _sel_localeOfRequest_ = objc.registerName("localeOfRequest:");
 late final _sel_locationOnRoute = objc.registerName("locationOnRoute");
+late final _sel_maneuvers = objc.registerName("maneuvers");
 late final _sel_max = objc.registerName("max");
 late final _sel_min = objc.registerName("min");
 late final _sel_mode = objc.registerName("mode");

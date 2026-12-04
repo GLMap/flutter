@@ -27,7 +27,6 @@ abstract class GLMapDrawObject extends _MapNative {
 /// Base of the objects placed at one map point: image, label, balloon.
 abstract class GLMapDrawable extends GLMapDrawObject {
   GLMapDrawable._(super.native) : super._();
-  GLMapTransformMode _transformMode = GLMapTransformMode.off;
 
   a.GLMapDrawable get _ad => _n as a.GLMapDrawable;
   i.GLMapDrawable get _id => _n as i.GLMapDrawable;
@@ -105,15 +104,13 @@ abstract class GLMapDrawable extends GLMapDrawObject {
   set rotatesWithMap(bool value) =>
       _android ? _ad.rotatesWithMap = value : _id.rotatesWithMap = value;
 
-  GLMapTransformMode get transformMode => _android
-      ? _transformMode
-      : GLMapTransformMode.values[_id.transformMode.value];
-  set transformMode(GLMapTransformMode value) {
-    _transformMode = value;
-    _android
-        ? _ad.transformMode = value.index
-        : _id.transformMode = i.GLMapTransformMode.fromValue(value.index);
-  }
+  GLMapTransformMode get transformMode =>
+      GLMapTransformMode.values[_android
+          ? _ad.transformMode
+          : _id.transformMode.value];
+  set transformMode(GLMapTransformMode value) => _android
+      ? _ad.transformMode = value.index
+      : _id.transformMode = i.GLMapTransformMode.fromValue(value.index);
 
   /// Width in logical pixels; 0 until the content is prepared, which happens on a map and takes a few frames.
   double get width => _android ? _ad.width / _s : _id.size.width;
@@ -212,7 +209,33 @@ class GLMapBalloon extends GLMapDrawable {
   set referenceAngle(double value) =>
       _android ? _a.referenceAngle = value : _i.setReferenceAngle(value);
 
-  /// Whether the balloon is placed over its position instead of beside it.
+  /// Sets the places the balloon may take as x, y, dx, dy per place, the form [GLMapTrackData.sample] returns:
+  /// a position in internal map units and a direction. The first place that fits the view without covering
+  /// another balloon becomes its position; an empty list clears the places.
+  void setPossiblePositions(Float64List positions) {
+    final length = positions.length;
+    if (length % 4 != 0) {
+      throw const GLMapException(
+        GLMapErrorKind.invalidArgument,
+        'Possible positions need four values per place',
+      );
+    }
+    if (_android) {
+      final values = jni.JDoubleArray(length)..setRange(0, length, positions);
+      _a.possiblePositions = values;
+      values.release();
+      return;
+    }
+    final data = malloc<ffi.Double>(length);
+    try {
+      data.asTypedList(length).setAll(0, positions);
+      _i.setPossiblePositions(data.cast(), count: length ~/ 4);
+    } finally {
+      malloc.free(data);
+    }
+  }
+
+  /// Whether the possible position nearest to the center of the view is taken instead of the first one that fits.
   set placeToCenter(bool value) =>
       _android ? _a.placeToCenter = value : _i.setPlaceToCenter(value);
 }

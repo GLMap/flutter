@@ -57,22 +57,36 @@ class GLSearch extends _SearchNative {
   /// A search without filters; it names and ranks results in the languages of the system until [setLocaleSettings].
   GLSearch() : super(_create());
 
+  GLSearch._(super.native);
+
   static Object _create() {
     _check();
-    return _android
-        ? a.GLSearchNative.createSearch()!
-        : i.GLSearch.alloc().init();
+    return _android ? a.GLSearch() : i.GLSearch.alloc().init();
   }
+
+  /// A search with the settings and filters of [toJSON], or null for invalid JSON.
+  static GLSearch? fromJSON(String json) {
+    _check();
+    final Object? native;
+    if (_android) {
+      final text = json.toJString();
+      native = a.GLSearch.ParseFromJSON(text);
+      text.release();
+    } else {
+      native = i.GLSearch.alloc().initFromJSON(json.toNSString());
+    }
+    return native == null ? null : GLSearch._(native);
+  }
+
+  /// The settings and filters, for [fromJSON].
+  String toJSON() => _android
+      ? _a.toJSON().toDartString(releaseOriginal: true)
+      : _i.toJSON().toDartString();
 
   a.GLSearch get _a => _n as a.GLSearch;
   i.GLSearch get _i => _n as i.GLSearch;
 
   final _pending = <Completer<GLMapVectorObjectList>>{};
-  GLMapPoint _center = GLMapPoint.zero;
-  GLMapBBox _bbox = GLMapBBox.empty;
-  int _limit = 100;
-  bool _needEnclosingAreas = false;
-  Set<GLMapVectorObjectType> _objectTypes = _anyType;
 
   static const _anyType = {
     GLMapVectorObjectType.point,
@@ -108,56 +122,42 @@ class GLSearch extends _SearchNative {
       _android ? _a.addFilter(filter._a) : _i.addFilter(filter._i);
 
   /// Maximum number of results.
-  int get limit => _android ? _live(_limit) : _i.limit;
-  set limit(int value) {
-    _android ? _a.limit = value : _i.limit = value;
-    _limit = value;
-  }
+  int get limit => _android ? _a.limit : _i.limit;
+  set limit(int value) => _android ? _a.limit = value : _i.limit = value;
 
   /// Results nearer to this point rank higher: usually the location of the user or the center of the map.
-  ///
-  /// Reads the last value set, (0, 0) before that.
-  GLMapPoint get center => _live(_center);
+  GLMapPoint get center => _android ? _pointA(_a.center) : _pointI(_i.center);
   set center(GLMapPoint value) {
-    if (_android) {
-      a.GLSearchNative.setCenter(_a, value.x, value.y);
-    } else {
+    if (!_android) {
       _i.center = _iPoint(value);
+      return;
     }
-    _center = value;
+    final point = _aPoint(value);
+    _a.center = point;
+    point.release();
   }
 
   /// The area to search in.
-  ///
-  /// Reads the last value set, an empty box before that.
-  GLMapBBox get bbox => _live(_bbox);
+  GLMapBBox get bbox => _android ? _bboxA(_a.bBox) : _bboxI(_i.bbox);
   set bbox(GLMapBBox value) {
-    if (_android) {
-      a.GLSearchNative.setBBox(
-        _a,
-        value.origin.x,
-        value.origin.y,
-        value.size.x,
-        value.size.y,
-      );
-    } else {
-      i.GLSearchFlutterNative.setBBox(_iBBox(value), ofSearch: _i);
+    if (!_android) {
+      _i.bbox = _iBBox(value);
+      return;
     }
-    _bbox = value;
+    final box = _aBBox(value);
+    _a.bBox = box;
+    box.release();
   }
 
   /// Whether the search also loads the areas that hold a result, which makes [address] of the results faster.
   bool get needEnclosingAreas =>
-      _android ? _live(_needEnclosingAreas) : _i.needEnclosingAreas;
-  set needEnclosingAreas(bool value) {
-    _android ? _a.needEnclosingAreas = value : _i.needEnclosingAreas = value;
-    _needEnclosingAreas = value;
-  }
+      _android ? _a.needEnclosingAreas : _i.needEnclosingAreas;
+  set needEnclosingAreas(bool value) =>
+      _android ? _a.needEnclosingAreas = value : _i.needEnclosingAreas = value;
 
   /// The geometry types to search for; all of them by default.
   Set<GLMapVectorObjectType> get objectTypes {
-    if (_android) return _live(_objectTypes);
-    final mask = _i.objectTypes;
+    final mask = _android ? _a.objectTypes : _i.objectTypes;
     return {
       for (final type in _anyType)
         if (mask & type.value != 0) type,
@@ -167,7 +167,6 @@ class GLSearch extends _SearchNative {
   set objectTypes(Set<GLMapVectorObjectType> value) {
     final mask = value.fold(0, (mask, type) => mask | type.value);
     _android ? _a.objectTypes = mask : _i.objectTypes = mask;
-    _objectTypes = Set.unmodifiable(value.intersection(_anyType));
   }
 
   /// Searches on the calling thread, which keeps the user interface waiting; see [searchAsync]. The caller disposes the result.
@@ -441,7 +440,7 @@ class GLSearch extends _SearchNative {
         for (final type in _valuesI(
           i.GLSearchFlutterNative.searchTypesOf(native),
         ))
-          ?type.string,
+          ?type.asString(),
       ],
       category == null ? null : GLSearchCategory._(category),
     );

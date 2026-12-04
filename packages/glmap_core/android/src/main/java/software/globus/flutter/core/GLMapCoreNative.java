@@ -230,12 +230,14 @@ public final class GLMapCoreNative {
         builder.addLine(points);
     }
 
-    /** Builds track data from packed pairs: x, y in internal map units, or latitude, longitude when geo is set. */
+    /** Builds track data from packed pairs: x, y in internal map units, or latitude, longitude when geo is set. A pair that is not finite starts a new segment. */
     public static GLMapTrackData trackData(double[] pairs, int[] colors, boolean geo) {
         return new GLMapTrackData((index, nativePoint) -> {
+            double first = pairs[index * 2], second = pairs[index * 2 + 1];
             int color = colors[colors.length == 1 ? 0 : index];
-            if (geo) GLMapTrackData.setPointDataGeo(nativePoint, pairs[index * 2], pairs[index * 2 + 1], color);
-            else GLMapTrackData.setPointData(nativePoint, (int)pairs[index * 2], (int)pairs[index * 2 + 1], color);
+            if (!Double.isFinite(first) || !Double.isFinite(second)) GLMapTrackData.setPointData(nativePoint, -1, -1, color);
+            else if (geo) GLMapTrackData.setPointDataGeo(nativePoint, first, second, color);
+            else GLMapTrackData.setPointData(nativePoint, (int)first, (int)second, color);
         }, pairs.length / 2);
     }
 

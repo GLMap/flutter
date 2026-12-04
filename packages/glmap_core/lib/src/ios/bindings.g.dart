@@ -775,6 +775,12 @@ extension GLMapInfo$Methods on GLMapInfo {
     );
   }
 
+  /// YES if the map is split into `subMaps`.
+  bool get isCollection {
+    final _$$ref = object$.ref;
+    return _objc_msgSend_91o635(_$$ref.pointer, _sel_isCollection);
+  }
+
   /// ISO 3166-1 alpha-2 codes for countries. Could be empty for map regions.
   objc.NSString? get isoCode {
     final _$$ref = object$.ref;
@@ -871,11 +877,11 @@ extension GLMapInfo$Methods on GLMapInfo {
   /// Calculates the total size of temporary files associated with the data sets specified by a data set mask.
   /// @param dataSets A mask representing the data sets for which to calculate the total size of temporary files.
   /// @return The total size, in bytes, of the temporary files associated with the specified data sets.
-  int tempSizeOnDiskForDataSets(int dataSets) {
+  int tempSizeForDataSets(int dataSets) {
     final _$$ref = object$.ref;
     return _objc_msgSend_r2s25z(
       _$$ref.pointer,
-      _sel_tempSizeOnDiskForDataSets_,
+      _sel_tempSizeForDataSets_,
       dataSets,
     );
   }
@@ -8733,6 +8739,7 @@ late final _sel_insertObjects_atIndexes_ = objc.registerName(
 );
 late final _sel_isActivated = objc.registerName("isActivated");
 late final _sel_isCancelled = objc.registerName("isCancelled");
+late final _sel_isCollection = objc.registerName("isCollection");
 late final _sel_isEmpty = objc.registerName("isEmpty");
 late final _sel_isKindOfClass_ = objc.registerName("isKindOfClass:");
 late final _sel_isLocaleSupported_ = objc.registerName("isLocaleSupported:");
@@ -8839,8 +8846,8 @@ late final _sel_stateForDataSet_ = objc.registerName("stateForDataSet:");
 late final _sel_subMaps = objc.registerName("subMaps");
 late final _sel_supportedLocales = objc.registerName("supportedLocales");
 late final _sel_systemSettings = objc.registerName("systemSettings");
-late final _sel_tempSizeOnDiskForDataSets_ = objc.registerName(
-  "tempSizeOnDiskForDataSets:",
+late final _sel_tempSizeForDataSets_ = objc.registerName(
+  "tempSizeForDataSets:",
 );
 late final _sel_tileDownloadingAllowed = objc.registerName(
   "tileDownloadingAllowed",

@@ -41,7 +41,7 @@ void main() {
     ).startOffline().timeout(const Duration(seconds: 20));
     final names = [
       for (var n = 0; n < found.length; n++)
-        found[n].localizedName(locale)?.string ?? '',
+        found[n].localizedName(locale)?.asString() ?? '',
     ];
     expect(names, isNotEmpty);
     expect(
@@ -172,7 +172,7 @@ void main() {
       for (var i = 0; i < objects.length && hit == null; i++) {
         final object = objects[i];
         if (state.findNearestPointNearObject(tap, object, 12) != null) {
-          hit = object.valueForKey('name')!.string;
+          hit = object.valueForKey('name')!.asString();
         }
         object.dispose();
       }

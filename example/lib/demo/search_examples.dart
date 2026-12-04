@@ -14,8 +14,8 @@ class _Place {
     final info = GLSearch.displayInfo(object, locale);
     info.category?.dispose();
     return _Place._(
-      info.title?.string ?? 'Unnamed place',
-      info.secondaryText?.string ?? '',
+      info.title?.asString() ?? 'Unnamed place',
+      info.secondaryText?.asString() ?? '',
       object.point.toGeoPoint(),
     );
   }
@@ -291,9 +291,9 @@ class _POITapDemoState extends MapDemoState<POITapDemo> {
       message('No visible POI here');
       return;
     }
-    final name = object.localizedName(locale)?.string ?? 'Unnamed place';
+    final name = object.localizedName(locale)?.asString() ?? 'Unnamed place';
     final category = GLSearch.searchCategory(object);
-    final kind = category?.localizedName(locale)?.string ?? '';
+    final kind = category?.localizedName(locale)?.asString() ?? '';
     final current = balloon!
       ..setText(
         name,

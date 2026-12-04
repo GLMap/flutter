@@ -8,7 +8,7 @@ import globus.glmap.GLMapGesturesDetector;
 import globus.glmap.GLMapTextureView;
 import globus.glmap.GLMapViewRenderer;
 
-/** Map view of the GLMap widget: gesture switches and gesture events on top of GLMapTextureView. */
+/** Map view of the GLMap widget: gesture events on top of GLMapTextureView. The renderer's switches turn gestures off. */
 public class GLMapFlutterView extends GLMapTextureView {
     /** Gesture events of the map, delivered on the main thread. */
     public interface Listener {
@@ -19,11 +19,6 @@ public class GLMapFlutterView extends GLMapTextureView {
         /** A camera value changed by a gesture: 0 center, 1 zoom, 2 angle, 3 pitch. */
         void onChangedByGesture(int value, boolean isFinal);
     }
-
-    public boolean scrollEnabled = true;
-    public boolean zoomEnabled = true;
-    public boolean rotateEnabled = true;
-    public boolean pitchEnabled = true;
 
     private final GLMapGesturesDetector gestures;
     private Listener listener;
@@ -36,7 +31,7 @@ public class GLMapFlutterView extends GLMapTextureView {
             public void onTap(int numberOfTouches, int numberOfTaps, float x, float y) {
                 if (numberOfTouches == 1 && numberOfTaps == 1) {
                     if (listener != null) listener.onTap(x, y);
-                } else if (zoomEnabled) {
+                } else if (renderer.isZoomEnabled()) {
                     super.onTap(numberOfTouches, numberOfTaps, x, y);
                     report(1);
                 }
@@ -49,33 +44,24 @@ public class GLMapFlutterView extends GLMapTextureView {
 
             @Override
             public void onMove(float dx, float dy) {
-                if (!scrollEnabled) return;
                 super.onMove(dx, dy);
                 report(0);
             }
 
             @Override
-            public void onFling(float speedX, float speedY) {
-                if (scrollEnabled) super.onFling(speedX, speedY);
-            }
-
-            @Override
             public void onZoom(float k, float x, float y) {
-                if (!zoomEnabled) return;
                 super.onZoom(k, x, y);
                 report(1);
             }
 
             @Override
             public void onRotate(float delta, float x, float y) {
-                if (!rotateEnabled) return;
                 super.onRotate(delta, x, y);
                 report(2);
             }
 
             @Override
             public void onPitch(float distance) {
-                if (!pitchEnabled) return;
                 super.onPitch(distance);
                 report(3);
             }

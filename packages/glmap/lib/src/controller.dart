@@ -41,9 +41,6 @@ class GLMapController {
   GLMapLocaleSettings? _localeSettings;
   GLMapTileSource? _base;
   List<GLMapTileSource> _overlays = const [];
-  EdgeInsets _visibleMapInsets = EdgeInsets.zero;
-  GLMapPlacement _attributionPosition = GLMapPlacement.bottomLeft;
-  double _fontScale = 1;
 
   a.GLMapViewRenderer get _r => _disposed ? throw _disposedError : _renderer!;
   a.GLMapFlutterView get _av =>
@@ -113,10 +110,10 @@ class GLMapController {
       ? _r.setMapOrigin(value.dx, value.dy)
       : _v.mapOrigin = _iOffset(value);
 
-  /// The zoom the map does not go beyond.
-  double get maxZoom => _android ? _r.maxScale : _v.maxZoom;
-  set maxZoom(double value) =>
-      _android ? _r.maxScale = value : _v.maxZoom = value;
+  /// The largest [mapScale] the map goes to, 2 to the power of the zoom.
+  double get maxScale => _android ? _r.maxScale : _v.maxScale;
+  set maxScale(double value) =>
+      _android ? _r.maxScale = value : _v.maxScale = value;
 
   /// The visible part of the map.
   GLMapBBox get bbox => _android ? _bboxA(_r.bBox) : _bboxI(_v.bbox);
@@ -310,11 +307,9 @@ class GLMapController {
     _localeSettings = value;
   }
 
-  double get fontScale => _android ? _r.fontScale : _fontScale;
-  set fontScale(double value) {
-    _fontScale = value;
-    _android ? _r.fontScale = value : _v.setFontScale(value);
-  }
+  double get fontScale => _android ? _r.fontScale : _v.fontScale;
+  set fontScale(double value) =>
+      _android ? _r.fontScale = value : _v.fontScale = value;
 
   /// Reloads the tiles, for example after a style, locale or tile source change.
   void reloadTiles() => _android ? _r.reloadTiles() : _v.reloadTiles();
@@ -337,29 +332,44 @@ class GLMapController {
   set altitudeScale(double value) =>
       _android ? _r.altitudeScale = value : _v.altitudeScale = value;
 
-  /// The part of the view covered by other widgets, in logical pixels.
-  EdgeInsets get visibleMapInsets => _visibleMapInsets;
-  set visibleMapInsets(EdgeInsets value) {
-    _android
-        ? _r.setVisibleMapInsets(
-            (value.left * _s).round(),
-            (value.top * _s).round(),
-            (value.right * _s).round(),
-            (value.bottom * _s).round(),
-          )
-        : _v.visibleInsets = _iInsets(value);
-    _visibleMapInsets = value;
+  /// The part of the view covered by other widgets, in logical pixels; Android keeps whole pixels.
+  EdgeInsets get visibleMapInsets {
+    if (!_android) {
+      final insets = _v.visibleInsets;
+      return EdgeInsets.fromLTRB(
+        insets.left,
+        insets.top,
+        insets.right,
+        insets.bottom,
+      );
+    }
+    final insets = _r.visibleMapInsets;
+    final result = EdgeInsets.fromLTRB(
+      insets.left / _s,
+      insets.top / _s,
+      insets.right / _s,
+      insets.bottom / _s,
+    );
+    insets.release();
+    return result;
   }
 
-  GLMapPlacement get attributionPosition => _android
-      ? _attributionPosition
-      : GLMapPlacement.values[_v.attributionPosition.value];
-  set attributionPosition(GLMapPlacement value) {
-    _android
-        ? _r.attributionPosition = value.index
-        : _v.attributionPosition = i.GLMapPlacement.fromValue(value.index);
-    _attributionPosition = value;
-  }
+  set visibleMapInsets(EdgeInsets value) => _android
+      ? _r.setVisibleMapInsets(
+          (value.left * _s).round(),
+          (value.top * _s).round(),
+          (value.right * _s).round(),
+          (value.bottom * _s).round(),
+        )
+      : _v.visibleInsets = _iInsets(value);
+
+  GLMapPlacement get attributionPosition =>
+      GLMapPlacement.values[_android
+          ? _r.attributionPosition
+          : _v.attributionPosition.value];
+  set attributionPosition(GLMapPlacement value) => _android
+      ? _r.attributionPosition = value.index
+      : _v.attributionPosition = i.GLMapPlacement.fromValue(value.index);
 
   /// Draws the map only inside [bbox] and between the two zoom levels.
   void enableClipping(
@@ -419,21 +429,23 @@ class GLMapController {
 
   // Gestures.
 
-  bool get isScrollEnabled => _android ? _av.scrollEnabled : _v.isScrollEnabled;
+  bool get isScrollEnabled =>
+      _android ? _r.isScrollEnabled : _v.isScrollEnabled;
   set isScrollEnabled(bool value) =>
-      _android ? _av.scrollEnabled = value : _v.isScrollEnabled = value;
+      _android ? _r.scrollEnabled = value : _v.isScrollEnabled = value;
 
-  bool get isZoomEnabled => _android ? _av.zoomEnabled : _v.isZoomEnabled;
+  bool get isZoomEnabled => _android ? _r.isZoomEnabled : _v.isZoomEnabled;
   set isZoomEnabled(bool value) =>
-      _android ? _av.zoomEnabled = value : _v.isZoomEnabled = value;
+      _android ? _r.zoomEnabled = value : _v.isZoomEnabled = value;
 
-  bool get isRotateEnabled => _android ? _av.rotateEnabled : _v.isRotateEnabled;
+  bool get isRotateEnabled =>
+      _android ? _r.isRotateEnabled : _v.isRotateEnabled;
   set isRotateEnabled(bool value) =>
-      _android ? _av.rotateEnabled = value : _v.isRotateEnabled = value;
+      _android ? _r.rotateEnabled = value : _v.isRotateEnabled = value;
 
-  bool get isPitchEnabled => _android ? _av.pitchEnabled : _v.isPitchEnabled;
+  bool get isPitchEnabled => _android ? _r.isPitchEnabled : _v.isPitchEnabled;
   set isPitchEnabled(bool value) =>
-      _android ? _av.pitchEnabled = value : _v.isPitchEnabled = value;
+      _android ? _r.pitchEnabled = value : _v.isPitchEnabled = value;
 
   // Events.
 

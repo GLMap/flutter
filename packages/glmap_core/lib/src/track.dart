@@ -4,14 +4,16 @@ part of 'core.dart';
 class GLMapTrackData extends _Native {
   GLMapTrackData._(super.native, {super.owned});
 
-  /// A track from packed x, y pairs in internal map units, coloured by [colors] (ARGB per point) or [color].
+  /// A track from packed x, y pairs in internal map units, coloured by [colors] (ARGB per pair) or [color].
+  /// A NaN, NaN pair starts a new segment.
   factory GLMapTrackData.fromPoints(
     Float64List xy, {
     Uint32List? colors,
     ui.Color color = const ui.Color(0xFF000000),
   }) => GLMapTrackData._create(xy, colors, color, false);
 
-  /// A track from packed latitude, longitude pairs in degrees, coloured by [colors] (ARGB per point) or [color].
+  /// A track from packed latitude, longitude pairs in degrees, coloured by [colors] (ARGB per pair) or [color].
+  /// A NaN, NaN pair starts a new segment.
   factory GLMapTrackData.fromGeoPoints(
     Float64List latLon, {
     Uint32List? colors,
@@ -51,15 +53,14 @@ class GLMapTrackData extends _Native {
       final single = _abgr(color.toARGB32());
       for (var n = 0; n < count; n++) {
         final point = points + n;
-        if (geo) {
-          point.ref.pt = i.GLMapPointMakeFromGeoCoordinates(
-            pairs[n * 2],
-            pairs[n * 2 + 1],
-          );
+        final first = pairs[n * 2], second = pairs[n * 2 + 1];
+        // A point that is not finite starts a new segment.
+        if (geo && first.isFinite && second.isFinite) {
+          point.ref.pt = i.GLMapPointMakeFromGeoCoordinates(first, second);
         } else {
           point.ref.pt
-            ..x = pairs[n * 2]
-            ..y = pairs[n * 2 + 1];
+            ..x = first
+            ..y = second;
         }
         point.ref.color.color = colors == null ? single : _abgr(colors[n]);
       }
@@ -90,6 +91,30 @@ class GLMapTrackData extends _Native {
   GLMapPoint pointAtLineDistance(double distance) => _android
       ? _pointA(_a.pointAtLineDistance(distance))
       : _pointI(_i.pointAtLineDistance(distance));
+
+  /// Samples the track at [locations], ascending distances from its start in internal map units.
+  /// Returns x, y, dx, dy per sample: the position in internal map units and the direction as a unit vector.
+  /// A location at or past the end of the track gives no sample.
+  Float64List sample(Float64List locations) {
+    if (_android) {
+      final values = _aDoubles(locations);
+      final samples = _a.sample(values);
+      values.release();
+      final result = samples.getRange(0, samples.length);
+      samples.release();
+      return result;
+    }
+    final count = locations.length;
+    final data = malloc<ffi.Double>(count * 5);
+    try {
+      data.asTypedList(count).setAll(0, locations);
+      final result = data + count;
+      final written = _i.sample(data, count: count, result: result.cast());
+      return Float64List.fromList(result.asTypedList(written * 4));
+    } finally {
+      malloc.free(data);
+    }
+  }
 
   /// Returns a copy with one more point.
   GLMapTrackData copyAndAddPoint(

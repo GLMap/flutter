@@ -40,7 +40,7 @@ class GLSearchCategory extends _SearchNative {
   }
 
   List<GLSearchCategory> get children =>
-      _android ? _categoriesA(_a.childs) : _categoriesI(_i.children);
+      _android ? _categoriesA(_a.children) : _categoriesI(_i.children);
 
   /// A point object with the tags that define the category.
   GLMapVectorObject get refObject =>
@@ -96,7 +96,7 @@ class GLSearchCategories {
 
   /// The categories at the top of the tree.
   List<GLSearchCategory> get top =>
-      _android ? _categoriesA(_a.top) : _categoriesI(_i.topCategories());
+      _android ? _categoriesA(_a.top) : _categoriesI(_i.top);
 
   /// The categories with a name, in the languages of [localeSettings], whose words start with [words].
   List<GLSearchCategory> startedWith(
@@ -105,7 +105,7 @@ class GLSearchCategories {
   ) {
     if (!_android) {
       return _categoriesI(
-        _i.categoriesStartedWith(
+        _i.startedWith(
           words.toNSArray(),
           localeSettings: _iLocale(localeSettings),
         ),

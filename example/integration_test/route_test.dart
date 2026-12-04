@@ -172,12 +172,17 @@ Map<String, Object> _bicycle(
 Map<String, Object> _motorScooter(
   CostingOptionsMotorScooter options,
   double Function() v,
-) => {
-  'top_speed': options.topSpeed = v(),
-  'use_primary': options.usePrimary = v(),
-  'use_hills': options.useHills = v(),
-  'shortest': options.shortest = true,
-};
+) {
+  // The scooter's own top speed follows the road one and replaces it.
+  final road = _road(options.road, v);
+  return {
+    ...road,
+    'top_speed': options.topSpeed = v(),
+    'use_primary': options.usePrimary = v(),
+    'use_hills': options.useHills = v(),
+    'shortest': options.shortest = true,
+  };
+}
 
 Map<String, Object> _motorcycle(
   CostingOptionsMotorcycle options,

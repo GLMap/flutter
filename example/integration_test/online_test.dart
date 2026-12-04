@@ -36,7 +36,7 @@ void main() {
       );
       final names = [
         for (var n = 0; n < places.length; n++)
-          places[n].localizedName(locale)?.string ?? '',
+          places[n].localizedName(locale)?.asString() ?? '',
       ];
       expect(
         names.any((name) => name.toLowerCase().contains('podgorica')),

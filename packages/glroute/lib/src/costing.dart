@@ -310,6 +310,8 @@ class CostingOptionsBicycle {
 
 /// Options of the motor scooter mode.
 class CostingOptionsMotorScooter {
+  CostingOptionsRoad road = CostingOptionsRoad();
+
   /// The highest speed of the scooter, 20 to 120 km/h; faster roads are avoided. Default 45.
   double topSpeed = double.nan;
 
@@ -322,16 +324,19 @@ class CostingOptionsMotorScooter {
   /// Takes the shortest route by distance alone, which switches the other costs and penalties off.
   bool shortest = false;
 
-  a.CostingOptions$MotorScooter _toA() => a.CostingOptions$MotorScooter()
-    ..topSpeed = topSpeed
-    ..usePrimary = usePrimary
-    ..useHills = useHills
-    ..shortest = shortest;
+  a.CostingOptions$MotorScooter _toA() {
+    final to = a.CostingOptions$MotorScooter()
+      ..topSpeed = topSpeed
+      ..usePrimary = usePrimary
+      ..useHills = useHills
+      ..shortest = shortest;
+    road._toA(to.road!);
+    return to;
+  }
 
   i.CostingOptionsMotorScooter _toI() {
     final to = ffi.Struct.create<i.CostingOptionsMotorScooter>();
-    // The Android SDK keeps the road options of this mode to itself, so they stay at their defaults.
-    CostingOptionsRoad()._toI(to.road);
+    road._toI(to.road);
     return to
       ..topSpeed = topSpeed
       ..usePrimary = usePrimary

@@ -298,10 +298,9 @@ extension type GLMapAnimation._(objc.ObjCObject object$)
 }
 
 extension GLMapAnimation$Methods on GLMapAnimation {
-  /// Cancels the animation.
+  /// Cancels the animation: the values it moves, a flyTo it took over included, stop where they are. Other animations go on.
   /// This method must be called on the main thread.
-  /// Camera center/scale/angle interpolation is shared by the map and can continue after cancelling this handle.
-  /// Use `GLMapView.cancelMapAnimations` to stop the camera at its current position.
+  /// Use `GLMapView.cancelMapAnimations` to stop every animation of the map.
   /// @param setFinalValues If YES, the animated values will be set to their final values.
   void cancel(bool setFinalValues) {
     final _$$ref = object$.ref;
@@ -723,7 +722,7 @@ enum GLMapDrawObjectUpdateResult {
 /// @see `GLMapMarkerLayer`
 /// @see `GLMapImageGroup`
 ///
-/// Normal drawable:
+/// Placement of a drawable:
 /// ```
 /// 0, GLMapPointMax                   GLMapPointMax, GLMapPointMax
 /// ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
@@ -739,28 +738,15 @@ enum GLMapDrawObjectUpdateResult {
 /// ┗━→━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 /// 0,0                                GLMapPointMax,0
 /// ```
-/// P = position (GLMapPoint)
-/// O = position - offset * scale (pt)
-/// T = O + size * scale (pt)
+/// P = position
+/// O = position - offset * scale
+/// T = O + size * scale
 ///
-/// Drawable that uses transform:
-/// ```
-/// 0, GLMapPointMax                   GLMapPointMax, GLMapPointMax
-/// ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
-/// ┃                                              ┃
-/// ┃           ╭────────────────────T             ┃
-/// ┃           │                    │             ┃
-/// ┃           │                    │             ┃
-/// ┃           │                    │             ┃
-/// ┃           │                    │             ┃
-/// ┃           │                    │             ┃
-/// ┃           P────────────────────╯             ┃
-/// ↑                                              ┃
-/// ┗━━→━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-/// 0,0                                GLMapPointMax,0
-/// ```
-/// P = position (GLMapPoint)
-/// T = position + size * scale (GLMapPoint)
+/// `transformMode` sets the units: with `GLMapTransformMode_Off` the position is a map point and the content keeps its pixels times
+/// `scale`; with `GLMapTransformMode_Custom` the position is a map point and `scale` is in map units per pixel of the content (per
+/// unit of the points of a vector layer); with `GLMapTransformMode_Screen` the position is in screen points from the centre of the
+/// view. The content turns by `angle` around P. With `rotatesWithMap` it lies on the map plane, turns and tilts with the map, and
+/// its angle counts from the north; otherwise it faces the screen and its angle counts from the top of the screen.
 extension type GLMapDrawable._(objc.ObjCObject object$)
     implements objc.ObjCObject, GLMapDrawObject {
   /// Constructs a [GLMapDrawable] that points to the same underlying object as [other].
@@ -813,7 +799,7 @@ extension type GLMapDrawable._(objc.ObjCObject object$)
 }
 
 extension GLMapDrawable$Methods on GLMapDrawable {
-  /// A float variable that defines the image angle.
+  /// The angle of the object in degrees, counterclockwise around its position. An Off vector layer ignores it.
   /// Animatable.
   double get angle {
     final _$$ref = object$.ref;
@@ -853,7 +839,7 @@ extension GLMapDrawable$Methods on GLMapDrawable {
     return ffi.Struct.create<objc.CGRect>($finalizable);
   }
 
-  /// Image offset from the `position` point, measured in image pixels.
+  /// Image offset from the `position` point, measured in image points.
   /// Can be used for both image and text.
   /// When the offset is (0, 0), the bottom-left corner of the image is displayed at the position. When the offset is (image.size.width / 2, 0), it is ideal for a
   /// pin. Animatable.
@@ -862,21 +848,24 @@ extension GLMapDrawable$Methods on GLMapDrawable {
     return _objc_msgSend_1uwdhlk(_$$ref.pointer, _sel_offset);
   }
 
-  /// A position that sets the image position in map internal coordinates.
-  /// For vector objects, adds translation.
+  /// The anchor of the object: a point of the map, or screen points from the centre of the view for `GLMapTransformMode_Screen`.
+  /// A vector layer of local points puts their origin here. An Off vector layer reports the corner of the bbox of its objects.
   /// Animatable.
   GLMapPoint get position {
     final _$$ref = object$.ref;
     return _objc_msgSend_o7w8gf(_$$ref.pointer, _sel_position);
   }
 
-  /// When set to `YES`, the image rotates with the map. The default value is `NO`.
+  /// When set to `YES`, the object lies on the map plane: it turns and tilts with the map, and its `angle` counts from the north.
+  /// When `NO`, it faces the screen and its `angle` counts from the top of the screen. The default value is `NO`.
+  /// Screen drawables and the objects of an Off vector layer ignore it.
   bool get rotatesWithMap {
     final _$$ref = object$.ref;
     return _objc_msgSend_91o635(_$$ref.pointer, _sel_rotatesWithMap);
   }
 
-  /// Scale of the object. The default value is 1.0.
+  /// Scale of the object: a factor of its pixels, or map units per unit of its content for `GLMapTransformMode_Custom`.
+  /// An Off vector layer ignores it. The default value is 1.0.
   /// Animatable.
   double get scale {
     final _$$ref = object$.ref;
@@ -885,7 +874,7 @@ extension GLMapDrawable$Methods on GLMapDrawable {
         : _objc_msgSend_1ukqyt8(_$$ref.pointer, _sel_scale);
   }
 
-  /// A float variable that defines the image angle.
+  /// The angle of the object in degrees, counterclockwise around its position. An Off vector layer ignores it.
   /// Animatable.
   set angle(double value) {
     final _$$ref = object$.ref;
@@ -898,7 +887,7 @@ extension GLMapDrawable$Methods on GLMapDrawable {
     _objc_msgSend_ui0s58(_$$ref.pointer, _sel_setDrawTarget_, value);
   }
 
-  /// Image offset from the `position` point, measured in image pixels.
+  /// Image offset from the `position` point, measured in image points.
   /// Can be used for both image and text.
   /// When the offset is (0, 0), the bottom-left corner of the image is displayed at the position. When the offset is (image.size.width / 2, 0), it is ideal for a
   /// pin. Animatable.
@@ -907,21 +896,24 @@ extension GLMapDrawable$Methods on GLMapDrawable {
     _objc_msgSend_iy8iz6(_$$ref.pointer, _sel_setOffset_, value);
   }
 
-  /// A position that sets the image position in map internal coordinates.
-  /// For vector objects, adds translation.
+  /// The anchor of the object: a point of the map, or screen points from the centre of the view for `GLMapTransformMode_Screen`.
+  /// A vector layer of local points puts their origin here. An Off vector layer reports the corner of the bbox of its objects.
   /// Animatable.
   set position(GLMapPoint value) {
     final _$$ref = object$.ref;
     _objc_msgSend_146xc6v(_$$ref.pointer, _sel_setPosition_, value);
   }
 
-  /// When set to `YES`, the image rotates with the map. The default value is `NO`.
+  /// When set to `YES`, the object lies on the map plane: it turns and tilts with the map, and its `angle` counts from the north.
+  /// When `NO`, it faces the screen and its `angle` counts from the top of the screen. The default value is `NO`.
+  /// Screen drawables and the objects of an Off vector layer ignore it.
   set rotatesWithMap(bool value) {
     final _$$ref = object$.ref;
     _objc_msgSend_1s56lr9(_$$ref.pointer, _sel_setRotatesWithMap_, value);
   }
 
-  /// Scale of the object. The default value is 1.0.
+  /// Scale of the object: a factor of its pixels, or map units per unit of its content for `GLMapTransformMode_Custom`.
+  /// An Off vector layer ignores it. The default value is 1.0.
   /// Animatable.
   set scale(double value) {
     final _$$ref = object$.ref;
@@ -934,7 +926,7 @@ extension GLMapDrawable$Methods on GLMapDrawable {
     _objc_msgSend_i9jijj(_$$ref.pointer, _sel_setTransformMode_, value.value);
   }
 
-  /// The size of the image in pixels.
+  /// The size of the image in points.
   /// Can be used for image and text.
   objc.CGSize get size {
     final _$$ref = object$.ref;
@@ -3042,15 +3034,20 @@ extension GLMapTrackLayer$Methods on GLMapTrackLayer {
   }
 }
 
-/// Transform mode for GLMapDrawable
+/// Transform mode for GLMapDrawable: what its position is and what unit its scale takes. The content is a pixel of an image or a text,
+/// or a point of the objects of a vector layer; it goes around the position, moved by the offset, scaled and turned by the angle.
 enum GLMapTransformMode {
-  /// Position is in map coordinates. Vector objects optimize their geometry for zoom.
+  /// Position is a point of the map. The content keeps its pixels, multiplied by the scale. A vector layer draws its objects where they
+  /// lie on the map and optimizes their geometry for zoom; it ignores the offset, scale, angle and rotatesWithMap, and its position and
+  /// size are the bbox of its objects.
   GLMapTransformMode_Off(0),
 
-  /// Position is in map coordinates. Vector objects do not optimize geometry for zoom.
+  /// Position is a point of the map. The scale is in map units per unit of the content, so the content grows with the zoom. Vector
+  /// objects do not optimize geometry for zoom.
   GLMapTransformMode_Custom(1),
 
-  /// Position is in screen coordinates. Position == (0,0) is at map origin
+  /// Position is in screen points from the centre of the view, y up. The content keeps its pixels (screen points for a vector layer),
+  /// multiplied by the scale, and faces the screen: rotatesWithMap does nothing.
   GLMapTransformMode_Screen(2);
 
   final int value;
@@ -3841,7 +3838,7 @@ extension GLMapView$Methods on GLMapView {
     return ffi.Struct.create<GLMapBBox>($finalizable);
   }
 
-  /// Cancels all map position, zoom, and angle animations.
+  /// Cancels all active animations on the map.
   /// This method must be called on the main thread.
   void cancelMapAnimations() {
     final _$$ref = object$.ref;
@@ -3944,6 +3941,39 @@ extension GLMapView$Methods on GLMapView {
     );
   }
 
+  /// Map point displayed at `mapOrigin` now; differs from `mapCenter` while an animation runs.
+  GLMapPoint get currentMapCenter {
+    final _$$ref = object$.ref;
+    return _objc_msgSend_o7w8gf(_$$ref.pointer, _sel_currentMapCenter);
+  }
+
+  /// Map scale shown now; differs from `mapScale` while an animation runs.
+  double get currentMapScale {
+    final _$$ref = object$.ref;
+    return objc.useMsgSendVariants
+        ? _objc_msgSend_1ukqyt8Fpret(_$$ref.pointer, _sel_currentMapScale)
+        : _objc_msgSend_1ukqyt8(_$$ref.pointer, _sel_currentMapScale);
+  }
+
+  /// Map zoom level shown now; differs from `mapZoomLevel` while an animation runs.
+  double get currentMapZoomLevel {
+    final _$$ref = object$.ref;
+    return objc.useMsgSendVariants
+        ? _objc_msgSend_1ukqyt8Fpret(_$$ref.pointer, _sel_currentMapZoomLevel)
+        : _objc_msgSend_1ukqyt8(_$$ref.pointer, _sel_currentMapZoomLevel);
+  }
+
+  /// Scales the distance at which far tiles of a tilted map show coarser tiles in their place, terrain takes a coarser grid, and
+  /// elevation lines vanish. Clamped to the range 0.25 to 4, by default 1. Larger values keep the detail farther away at the cost of GPU
+  /// time and more tiles to load. Values below 1 load less data on slow devices, and coarser tiles may replace those of a flat map too:
+  /// below 0.5 map tiles of the previous level, below about 0.6 coarser elevation data, which blurs hillshades and terrain.
+  double get detailDistance {
+    final _$$ref = object$.ref;
+    return objc.useMsgSendVariants
+        ? _objc_msgSend_2cgrxlFpret(_$$ref.pointer, _sel_detailDistance)
+        : _objc_msgSend_2cgrxl(_$$ref.pointer, _sel_detailDistance);
+  }
+
   /// Disables clipping of the visible map area.
   void disableClipping() {
     final _$$ref = object$.ref;
@@ -3985,6 +4015,14 @@ extension GLMapView$Methods on GLMapView {
       minLevel,
       maxLevel,
     );
+  }
+
+  /// Scale of the font loaded from the styleBundle. The default is 1.0.
+  double get fontScale {
+    final _$$ref = object$.ref;
+    return objc.useMsgSendVariants
+        ? _objc_msgSend_2cgrxlFpret(_$$ref.pointer, _sel_fontScale)
+        : _objc_msgSend_2cgrxl(_$$ref.pointer, _sel_fontScale);
   }
 
   /// Rendering frame interval. By default, frameInterval is 1 (60 fps).
@@ -4283,6 +4321,7 @@ extension GLMapView$Methods on GLMapView {
   }
 
   /// Converts a geo point to the point on the screen.
+  /// A point behind a tilted camera converts to a point off the screen.
   /// @param geoPoint The geo point you want to convert.
   /// @return The corresponding point on the screen.
   objc.CGPoint makeDisplayPointFromGeoPoint(GLMapGeoPoint geoPoint) {
@@ -4295,6 +4334,7 @@ extension GLMapView$Methods on GLMapView {
   }
 
   /// Converts an internal map coordinate to the point on the screen.
+  /// A point behind a tilted camera converts to a point off the screen.
   /// @param mapPoint The map point you want to convert.
   /// @return The corresponding point on the screen.
   objc.CGPoint makeDisplayPointFromMapPoint(GLMapPoint mapPoint) {
@@ -4307,6 +4347,7 @@ extension GLMapView$Methods on GLMapView {
   }
 
   /// Converts a point on the screen to a geo point.
+  /// A point over the far edge of the map, which a tilted camera can show below the top of the screen, converts to that edge.
   /// @param displayPoint Point on the screen you want to convert.
   /// @return The corresponding geo point.
   GLMapGeoPoint makeGeoPointFromDisplayPoint(objc.CGPoint displayPoint) {
@@ -4368,7 +4409,7 @@ extension GLMapView$Methods on GLMapView {
 
   /// Converts a distance between two points on the screen to an internal map coordinate.
   /// @param displayDelta The delta you want to convert.
-  /// @param mapScale Zoom of map.
+  /// @param mapScale Map scale (2 raised to the zoom level).
   /// @param mapAngle Angle of map.
   /// @return The delta in internal map coordinates.
   GLMapPoint makeMapPointFromDisplayDelta$1(
@@ -4387,6 +4428,7 @@ extension GLMapView$Methods on GLMapView {
   }
 
   /// Converts a point on the screen to an internal map coordinate.
+  /// A point over the far edge of the map, which a tilted camera can show below the top of the screen, converts to that edge.
   /// @param displayPoint The point you want to convert.
   /// @return The internal map coordinate of the specified point.
   GLMapPoint makeMapPointFromDisplayPoint(objc.CGPoint displayPoint) {
@@ -4534,7 +4576,7 @@ extension GLMapView$Methods on GLMapView {
         : _objc_msgSend_1ukqyt8(_$$ref.pointer, _sel_mapScale);
   }
 
-  /// Calculates the map zoom to fit the bounding box into the current visible map area —
+  /// Calculates the map scale (2 raised to the zoom level) to fit the bounding box into the current visible map area —
   /// the view inset by `visibleMapInsets` — so the fitted box isn't hidden under safe-area / UI insets.
   /// To fit the full view regardless of insets, call `-mapScaleForBBox:viewSize:` with `bounds.size`.
   /// @warning If the bounding box size is 0, returns +inf.
@@ -4549,7 +4591,7 @@ extension GLMapView$Methods on GLMapView {
         : _objc_msgSend_1thbfbn(_$$ref.pointer, _sel_mapScaleForBBox_, bbox);
   }
 
-  /// Calculates the map zoom to fit the bounding box in the view with the given size.
+  /// Calculates the map scale (2 raised to the zoom level) to fit the bounding box in the view with the given size.
   /// @warning If the bounding box size is 0, returns +inf.
   double mapScaleForBBox$1(GLMapBBox bbox, {required objc.CGSize viewSize}) {
     final _$$ref = object$.ref;
@@ -4576,12 +4618,12 @@ extension GLMapView$Methods on GLMapView {
         : _objc_msgSend_1ukqyt8(_$$ref.pointer, _sel_mapZoomLevel);
   }
 
-  /// The maximum zoom level. The map won't zoom in beyond this level.
-  double get maxZoom {
+  /// The maximum map scale (2 raised to the zoom level). The map won't zoom in beyond it. The default is 2^20.
+  double get maxScale {
     final _$$ref = object$.ref;
     return objc.useMsgSendVariants
-        ? _objc_msgSend_1ukqyt8Fpret(_$$ref.pointer, _sel_maxZoom)
-        : _objc_msgSend_1ukqyt8(_$$ref.pointer, _sel_maxZoom);
+        ? _objc_msgSend_1ukqyt8Fpret(_$$ref.pointer, _sel_maxScale)
+        : _objc_msgSend_1ukqyt8(_$$ref.pointer, _sel_maxScale);
   }
 
   /// Allows rendering of offscreen frames.
@@ -4665,6 +4707,13 @@ extension GLMapView$Methods on GLMapView {
     _objc_msgSend_xtuoz7(_$$ref.pointer, _sel_remove_, _$$ref$1.pointer);
   }
 
+  /// Removes every `GLMapDrawObject` added to the map view.
+  /// This method must be called on the main thread.
+  void removeAllObjects() {
+    final _$$ref = object$.ref;
+    _objc_msgSend_1pl9qdv(_$$ref.pointer, _sel_removeAllObjects);
+  }
+
   /// Removes all tiles. Useful for reducing memory usage in background mode.
   void removeAllTiles() {
     final _$$ref = object$.ref;
@@ -4684,7 +4733,8 @@ extension GLMapView$Methods on GLMapView {
     return _objc_msgSend_91o635(_$$ref.pointer, _sel_resetsAnimationOnTouch);
   }
 
-  /// Rotate hillshade light when map rotates. The default is true.
+  /// Does nothing: the hillshade light stays fixed on the map, which the terrain needs. Always false.
+  @Deprecated('The hillshade light no longer turns with the map')
   bool get rotateHillshadesLight {
     final _$$ref = object$.ref;
     return _objc_msgSend_91o635(_$$ref.pointer, _sel_rotateHillshadesLight);
@@ -4745,6 +4795,15 @@ extension GLMapView$Methods on GLMapView {
     );
   }
 
+  /// Scales the distance at which far tiles of a tilted map show coarser tiles in their place, terrain takes a coarser grid, and
+  /// elevation lines vanish. Clamped to the range 0.25 to 4, by default 1. Larger values keep the detail farther away at the cost of GPU
+  /// time and more tiles to load. Values below 1 load less data on slow devices, and coarser tiles may replace those of a flat map too:
+  /// below 0.5 map tiles of the previous level, below about 0.6 coarser elevation data, which blurs hillshades and terrain.
+  set detailDistance(double value) {
+    final _$$ref = object$.ref;
+    _objc_msgSend_v5hmet(_$$ref.pointer, _sel_setDetailDistance_, value);
+  }
+
   /// Draws elevation lines. The default is false.
   set drawElevationLines(bool value) {
     final _$$ref = object$.ref;
@@ -4763,10 +4822,10 @@ extension GLMapView$Methods on GLMapView {
     _objc_msgSend_1s56lr9(_$$ref.pointer, _sel_setDrawSlopes_, value);
   }
 
-  /// Sets the scale of the font loaded from the styleBundle. By default, fontScale is 1.0.
-  void setFontScale(double fontScale) {
+  /// Scale of the font loaded from the styleBundle. The default is 1.0.
+  set fontScale(double value) {
     final _$$ref = object$.ref;
-    _objc_msgSend_v5hmet(_$$ref.pointer, _sel_setFontScale_, fontScale);
+    _objc_msgSend_v5hmet(_$$ref.pointer, _sel_setFontScale_, value);
   }
 
   /// Rendering frame interval. By default, frameInterval is 1 (60 fps).
@@ -4890,10 +4949,10 @@ extension GLMapView$Methods on GLMapView {
     _objc_msgSend_hwm8nu(_$$ref.pointer, _sel_setMapZoomLevel_, value);
   }
 
-  /// The maximum zoom level. The map won't zoom in beyond this level.
-  set maxZoom(double value) {
+  /// The maximum map scale (2 raised to the zoom level). The map won't zoom in beyond it. The default is 2^20.
+  set maxScale(double value) {
     final _$$ref = object$.ref;
-    _objc_msgSend_hwm8nu(_$$ref.pointer, _sel_setMaxZoom_, value);
+    _objc_msgSend_hwm8nu(_$$ref.pointer, _sel_setMaxScale_, value);
   }
 
   /// Allows rendering of offscreen frames.
@@ -4977,7 +5036,8 @@ extension GLMapView$Methods on GLMapView {
     );
   }
 
-  /// Rotate hillshade light when map rotates. The default is true.
+  /// Does nothing: the hillshade light stays fixed on the map, which the terrain needs. Always false.
+  @Deprecated('The hillshade light no longer turns with the map')
   set rotateHillshadesLight(bool value) {
     final _$$ref = object$.ref;
     _objc_msgSend_1s56lr9(
@@ -5061,6 +5121,7 @@ extension GLMapView$Methods on GLMapView {
   }
 
   /// Visible area of the map with applied safe area.
+  /// A tilted camera can show the far edge of the map below the top of the screen: the far corners then lie on that edge.
   GLMapRect get visibleMapRect {
     final _$$ref = object$.ref;
     final $ptr = pkg_ffi.calloc<GLMapRect>();
@@ -9543,7 +9604,11 @@ late final _sel_clearBlocks = objc.registerName("clearBlocks");
 late final _sel_copyMarkersFromLayer_ = objc.registerName(
   "copyMarkersFromLayer:",
 );
+late final _sel_currentMapCenter = objc.registerName("currentMapCenter");
+late final _sel_currentMapScale = objc.registerName("currentMapScale");
+late final _sel_currentMapZoomLevel = objc.registerName("currentMapZoomLevel");
 late final _sel_decelerate_ = objc.registerName("decelerate:");
+late final _sel_detailDistance = objc.registerName("detailDistance");
 late final _sel_disableClipping = objc.registerName("disableClipping");
 late final _sel_drawElevationLines = objc.registerName("drawElevationLines");
 late final _sel_drawHillshades = objc.registerName("drawHillshades");
@@ -9558,6 +9623,7 @@ late final _sel_enableClipping_minLevel_maxLevel_ = objc.registerName(
 );
 late final _sel_flyToMode = objc.registerName("flyToMode");
 late final _sel_focusPoint = objc.registerName("focusPoint");
+late final _sel_fontScale = objc.registerName("fontScale");
 late final _sel_frameInterval = objc.registerName("frameInterval");
 late final _sel_gestureRecognizerShouldBegin_ = objc.registerName(
   "gestureRecognizerShouldBegin:",
@@ -9677,7 +9743,7 @@ late final _sel_mapScaleForBBox_viewSize_ = objc.registerName(
 late final _sel_mapViewForId_ = objc.registerName("mapViewForId:");
 late final _sel_mapZoomLevel = objc.registerName("mapZoomLevel");
 late final _sel_markerIsGrouped_ = objc.registerName("markerIsGrouped:");
-late final _sel_maxZoom = objc.registerName("maxZoom");
+late final _sel_maxScale = objc.registerName("maxScale");
 late final _sel_new = objc.registerName("new");
 late final _sel_objectsAtMapView_nearPoint_distance_ = objc.registerName(
   "objectsAtMapView:nearPoint:distance:",
@@ -9708,6 +9774,7 @@ late final _sel_progressColor = objc.registerName("progressColor");
 late final _sel_progressEndIndex = objc.registerName("progressEndIndex");
 late final _sel_progressIndex = objc.registerName("progressIndex");
 late final _sel_reloadTiles = objc.registerName("reloadTiles");
+late final _sel_removeAllObjects = objc.registerName("removeAllObjects");
 late final _sel_removeAllTiles = objc.registerName("removeAllTiles");
 late final _sel_removeTextForbiddenArea_ = objc.registerName(
   "removeTextForbiddenArea:",
@@ -9751,6 +9818,7 @@ late final _sel_setCenterTileStateChangedBlock_ = objc.registerName(
 late final _sel_setData_style_completion_ = objc.registerName(
   "setData:style:completion:",
 );
+late final _sel_setDetailDistance_ = objc.registerName("setDetailDistance:");
 late final _sel_setDrawElevationLines_ = objc.registerName(
   "setDrawElevationLines:",
 );
@@ -9789,7 +9857,7 @@ late final _sel_setMapPitch_ = objc.registerName("setMapPitch:");
 late final _sel_setMapScale_ = objc.registerName("setMapScale:");
 late final _sel_setMapView_forId_ = objc.registerName("setMapView:forId:");
 late final _sel_setMapZoomLevel_ = objc.registerName("setMapZoomLevel:");
-late final _sel_setMaxZoom_ = objc.registerName("setMaxZoom:");
+late final _sel_setMaxScale_ = objc.registerName("setMaxScale:");
 late final _sel_setOffscreen_ = objc.registerName("setOffscreen:");
 late final _sel_setOffset_ = objc.registerName("setOffset:");
 late final _sel_setOffset_forDrawable_ = objc.registerName(

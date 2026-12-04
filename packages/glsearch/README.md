@@ -39,7 +39,7 @@ Future<List<String>> searchPodgorica() async {
   final places = await request.startOffline();
   final names = [
     for (var n = 0; n < places.length; n++)
-      places[n].localizedName(locale)?.string ?? '',
+      places[n].localizedName(locale)?.asString() ?? '',
   ];
   places.dispose();
   locale.dispose();

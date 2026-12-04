@@ -214,9 +214,9 @@ class GLMapLocaleSettings extends _Native {
   }
 
   /// Language codes the SDK has names for.
-  static Set<String> get validLanguages {
+  static Set<String> get supportedLocales {
     if (_android) {
-      final languages = a.GLMapLocaleSettings.validLanguages;
+      final languages = a.GLMapLocaleSettings.supportedLocales;
       final result = {
         for (final language in languages.asDart())
           language!.toDartString(releaseOriginal: true),

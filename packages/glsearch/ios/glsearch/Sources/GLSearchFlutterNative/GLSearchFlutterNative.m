@@ -1,16 +1,6 @@
 #import "GLSearchFlutterNative.h"
 
-/// The setter the SDK implements. The one its header declares only stores the value.
-@interface GLSearch (GLSearchFlutterNative)
-- (void)setBBox:(GLMapBBox)bbox;
-@end
-
 @implementation GLSearchFlutterNative
-
-+ (void)setBBox:(GLMapBBox)bbox ofSearch:(GLSearch *)search {
-    if ([search respondsToSelector:@selector(setBBox:)]) [search setBBox:bbox];
-    else search.bbox = bbox;
-}
 
 + (GLSearchFilter *)filterWithQuery:(NSString *)query tagSetMask:(NSInteger)tagSetMask {
     return tagSetMask < 0 ? [[GLSearchFilter alloc] initWithQuery:query] : [[GLSearchFilter alloc] initWithQuery:query tagSetMask:(GLSearchTagSetMask)tagSetMask];

@@ -6,7 +6,6 @@ import globus.glmap.GLMapVectorLine;
 import globus.glmap.GLMapVectorObject;
 import globus.glmap.MapGeoPoint;
 import globus.glmap.MapPoint;
-import globus.glroute.CostingOptions;
 import globus.glroute.GLRoute;
 import globus.glroute.GLRouteBuilder;
 import globus.glroute.GLRouteElevation;
@@ -44,44 +43,6 @@ public final class GLRouteNative {
         request.addExcludePolygon(points);
     }
 
-    /** Sets a travel mode, a GLRoute.Mode value, with the default costing options. */
-    public static void setModeWithDefaultOptions(GLRouteRequest request, int mode) {
-        switch (mode) {
-        case GLRoute.Mode.AUTO:
-            request.setAutoWithOptions(new CostingOptions.Auto());
-            break;
-        case GLRoute.Mode.BICYCLE:
-            request.setBicycleWithOptions(new CostingOptions.Bicycle());
-            break;
-        case GLRoute.Mode.PEDESTRIAN:
-            request.setPedestrianWithOptions(new CostingOptions.Pedestrian());
-            break;
-        case GLRoute.Mode.STRAIGHT:
-            request.setStraightWithOptions(new CostingOptions.Straight());
-            break;
-        case GLRoute.Mode.BUS:
-            request.setBusWithOptions(new CostingOptions.Auto());
-            break;
-        case GLRoute.Mode.BIKESHARE:
-            request.setBikeshareWithOptions(new CostingOptions.Bicycle());
-            break;
-        case GLRoute.Mode.TRUCK:
-            request.setTruckWithOptions(new CostingOptions.Truck());
-            break;
-        case GLRoute.Mode.TAXI:
-            request.setTaxiWithOptions(new CostingOptions.Auto());
-            break;
-        case GLRoute.Mode.MOTORSCOOTER:
-            request.setMotorScooterWithOptions(new CostingOptions.MotorScooter());
-            break;
-        case GLRoute.Mode.MOTORCYCLE:
-            request.setMotorcycleWithOptions(new CostingOptions.Motorcycle());
-            break;
-        default:
-            throw new IllegalArgumentException("Unknown route mode " + mode);
-        }
-    }
-
     /** Starts a request, online when config is null, and returns its id for GLRouteRequest.cancel; 0 means it has been answered without a task. */
     public static long start(GLRouteRequest request, String config, RouteCallback callback) {
         GLRouteRequest.ResultsCallback adapter = new GLRouteRequest.ResultsCallback() {
@@ -112,16 +73,6 @@ public final class GLRouteNative {
             result[count++] = raw[i];
             result[count++] = raw[i + 1];
         }
-        return result;
-    }
-
-    /** The box around the points of a route; empty for a route without points. */
-    public static GLMapBBox bbox(GLRoute route) {
-        GLMapBBox result = new GLMapBBox();
-        int[] raw = route.getTrackCoordinates();
-        if (raw == null) return result;
-        for (int i = 0; i < raw.length; i += 2)
-            if (raw[i] != -1 || raw[i + 1] != -1) result.addPoint(raw[i], raw[i + 1]);
         return result;
     }
 

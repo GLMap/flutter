@@ -509,9 +509,100 @@ extension type GLSearch._(jni$_.JObject _$this) implements GLNativeObject {
       _$string.pointer,
     ).object<jni$_.JArray<jni$_.JString?>>();
   }
+
+  static final _id_new$ = _class.constructorId(r'()V');
+
+  static final _new$ =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public void <init>()`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory GLSearch() {
+    final _$$classRef = _class.reference;
+    return _new$(_$$classRef.pointer, _id_new$.pointer).object<GLSearch>();
+  }
+
+  static final _id_ParseFromJSON = _class.staticMethodId(
+    r'ParseFromJSON',
+    r'(Ljava/lang/String;)Lglobus/glsearch/GLSearch;',
+  );
+
+  static final _ParseFromJSON =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public globus.glsearch.GLSearch ParseFromJSON(java.lang.String string)`
+  /// The returned object must be released after use, by calling the [release] method.
+  static GLSearch? ParseFromJSON(jni$_.JString string) {
+    final _$$classRef = _class.reference;
+    final _$string = string.reference;
+    return _ParseFromJSON(
+      _$$classRef.pointer,
+      _id_ParseFromJSON.pointer,
+      _$string.pointer,
+    ).object<GLSearch?>();
+  }
 }
 
 extension GLSearch$$Methods on GLSearch {
+  static final _id_toJSON = GLSearch._class.instanceMethodId(
+    r'toJSON',
+    r'()Ljava/lang/String;',
+  );
+
+  static final _toJSON =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public native java.lang.String toJSON()`
+  /// The returned object must be released after use, by calling the [release] method.
+  jni$_.JString toJSON() {
+    final _$$selfRef = reference;
+    return _toJSON(
+      _$$selfRef.pointer,
+      _id_toJSON.pointer,
+    ).object<jni$_.JString>();
+  }
+
   static final _id_set$tiles = GLSearch._class.instanceMethodId(
     r'setTiles',
     r'([J)V',
@@ -605,6 +696,163 @@ extension GLSearch$$Methods on GLSearch {
     _set$limit(_$$selfRef.pointer, _id_set$limit.pointer, i).check();
   }
 
+  static final _id_get$limit = GLSearch._class.instanceMethodId(
+    r'getLimit',
+    r'()I',
+  );
+
+  static final _get$limit =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public native int getLimit()`
+  core$_.int get limit {
+    final _$$selfRef = reference;
+    return _get$limit(_$$selfRef.pointer, _id_get$limit.pointer).integer;
+  }
+
+  static final _id_set$bBox = GLSearch._class.instanceMethodId(
+    r'setBBox',
+    r'(Lglobus/glmap/GLMapBBox;)V',
+  );
+
+  static final _set$bBox =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public native void setBBox(globus.glmap.GLMapBBox gLMapBBox)`
+  set bBox(GLMapBBox gLMapBBox) {
+    final _$$selfRef = reference;
+    final _$gLMapBBox = gLMapBBox.reference;
+    _set$bBox(
+      _$$selfRef.pointer,
+      _id_set$bBox.pointer,
+      _$gLMapBBox.pointer,
+    ).check();
+  }
+
+  static final _id_get$bBox = GLSearch._class.instanceMethodId(
+    r'getBBox',
+    r'()Lglobus/glmap/GLMapBBox;',
+  );
+
+  static final _get$bBox =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public native globus.glmap.GLMapBBox getBBox()`
+  /// The returned object must be released after use, by calling the [release] method.
+  GLMapBBox get bBox {
+    final _$$selfRef = reference;
+    return _get$bBox(
+      _$$selfRef.pointer,
+      _id_get$bBox.pointer,
+    ).object<GLMapBBox>();
+  }
+
+  static final _id_set$center = GLSearch._class.instanceMethodId(
+    r'setCenter',
+    r'(Lglobus/glmap/MapPoint;)V',
+  );
+
+  static final _set$center =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public native void setCenter(globus.glmap.MapPoint mapPoint)`
+  set center(MapPoint mapPoint) {
+    final _$$selfRef = reference;
+    final _$mapPoint = mapPoint.reference;
+    _set$center(
+      _$$selfRef.pointer,
+      _id_set$center.pointer,
+      _$mapPoint.pointer,
+    ).check();
+  }
+
+  static final _id_get$center = GLSearch._class.instanceMethodId(
+    r'getCenter',
+    r'()Lglobus/glmap/MapPoint;',
+  );
+
+  static final _get$center =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public native globus.glmap.MapPoint getCenter()`
+  /// The returned object must be released after use, by calling the [release] method.
+  MapPoint get center {
+    final _$$selfRef = reference;
+    return _get$center(
+      _$$selfRef.pointer,
+      _id_get$center.pointer,
+    ).object<MapPoint>();
+  }
+
   static final _id_addFilter = GLSearch._class.instanceMethodId(
     r'addFilter',
     r'(Lglobus/glsearch/GLSearchFilter;)V',
@@ -672,6 +920,36 @@ extension GLSearch$$Methods on GLSearch {
     ).check();
   }
 
+  static final _id_get$needEnclosingAreas = GLSearch._class.instanceMethodId(
+    r'getNeedEnclosingAreas',
+    r'()Z',
+  );
+
+  static final _get$needEnclosingAreas =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public native boolean getNeedEnclosingAreas()`
+  core$_.bool get needEnclosingAreas {
+    final _$$selfRef = reference;
+    return _get$needEnclosingAreas(
+      _$$selfRef.pointer,
+      _id_get$needEnclosingAreas.pointer,
+    ).boolean;
+  }
+
   static final _id_set$objectTypes = GLSearch._class.instanceMethodId(
     r'setObjectTypes',
     r'(I)V',
@@ -703,6 +981,36 @@ extension GLSearch$$Methods on GLSearch {
       _id_set$objectTypes.pointer,
       i,
     ).check();
+  }
+
+  static final _id_get$objectTypes = GLSearch._class.instanceMethodId(
+    r'getObjectTypes',
+    r'()I',
+  );
+
+  static final _get$objectTypes =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public native int getObjectTypes()`
+  core$_.int get objectTypes {
+    final _$$selfRef = reference;
+    return _get$objectTypes(
+      _$$selfRef.pointer,
+      _id_get$objectTypes.pointer,
+    ).integer;
   }
 
   static final _id_search = GLSearch._class.instanceMethodId(
@@ -988,6 +1296,36 @@ extension GLSearchFilter$$Methods on GLSearchFilter {
   set matchType(core$_.int i) {
     final _$$selfRef = reference;
     _set$matchType(_$$selfRef.pointer, _id_set$matchType.pointer, i).check();
+  }
+
+  static final _id_get$matchType = GLSearchFilter._class.instanceMethodId(
+    r'getMatchType',
+    r'()I',
+  );
+
+  static final _get$matchType =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public native int getMatchType()`
+  core$_.int get matchType {
+    final _$$selfRef = reference;
+    return _get$matchType(
+      _$$selfRef.pointer,
+      _id_get$matchType.pointer,
+    ).integer;
   }
 }
 
@@ -1374,12 +1712,12 @@ extension GLSearchCategory$$Methods on GLSearchCategory {
     ).object<GLSearchCategory?>();
   }
 
-  static final _id_get$childs = GLSearchCategory._class.instanceMethodId(
-    r'getChilds',
+  static final _id_get$children = GLSearchCategory._class.instanceMethodId(
+    r'getChildren',
     r'()[Lglobus/glsearch/GLSearchCategory;',
   );
 
-  static final _get$childs =
+  static final _get$children =
       jni$_.ProtectedJniExtensions.lookup<
             jni$_.NativeFunction<
               jni$_.JniResult Function(
@@ -1395,13 +1733,13 @@ extension GLSearchCategory$$Methods on GLSearchCategory {
             )
           >();
 
-  /// from: `public native globus.glsearch.GLSearchCategory[] getChilds()`
+  /// from: `public native globus.glsearch.GLSearchCategory[] getChildren()`
   /// The returned object must be released after use, by calling the [release] method.
-  jni$_.JArray<GLSearchCategory?>? get childs {
+  jni$_.JArray<GLSearchCategory?>? get children {
     final _$$selfRef = reference;
-    return _get$childs(
+    return _get$children(
       _$$selfRef.pointer,
-      _id_get$childs.pointer,
+      _id_get$children.pointer,
     ).object<jni$_.JArray<GLSearchCategory?>?>();
   }
 
@@ -1547,6 +1885,333 @@ final class $GLSearchDisplayInfo$Type$
   String get signature => r'Lglobus/glsearch/GLSearchDisplayInfo;';
 }
 
+/// from: `globus.glmap.MapPoint`
+extension type MapPoint._(jni$_.JObject _$this)
+    implements jni$_.JObject, Serializable {
+  static final _class = jni$_.JClass.forName(r'globus/glmap/MapPoint');
+
+  /// The type which includes information such as the signature of this class.
+  static const jni$_.JType<MapPoint> type = $MapPoint$Type$();
+  static final _id_new$ = _class.constructorId(r'()V');
+
+  static final _new$ =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public void <init>()`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory MapPoint() {
+    final _$$classRef = _class.reference;
+    return _new$(_$$classRef.pointer, _id_new$.pointer).object<MapPoint>();
+  }
+
+  static final _id_new$1 = _class.constructorId(r'(DD)V');
+
+  static final _new$1 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Double, jni$_.Double)>,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.double,
+              core$_.double,
+            )
+          >();
+
+  /// from: `public void <init>(double d, double d1)`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory MapPoint.new$1(core$_.double d, core$_.double d1) {
+    final _$$classRef = _class.reference;
+    return _new$1(
+      _$$classRef.pointer,
+      _id_new$1.pointer,
+      d,
+      d1,
+    ).object<MapPoint>();
+  }
+
+  static final _id_new$2 = _class.constructorId(
+    r'(Lglobus/glmap/MapGeoPoint;)V',
+  );
+
+  static final _new$2 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void <init>(globus.glmap.MapGeoPoint mapGeoPoint)`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory MapPoint.new$2(MapGeoPoint mapGeoPoint) {
+    final _$$classRef = _class.reference;
+    final _$mapGeoPoint = mapGeoPoint.reference;
+    return _new$2(
+      _$$classRef.pointer,
+      _id_new$2.pointer,
+      _$mapGeoPoint.pointer,
+    ).object<MapPoint>();
+  }
+
+  static final _id_new$3 = _class.constructorId(r'(Lglobus/glmap/MapPoint;)V');
+
+  static final _new$3 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void <init>(globus.glmap.MapPoint mapPoint)`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory MapPoint.new$3(MapPoint mapPoint) {
+    final _$$classRef = _class.reference;
+    final _$mapPoint = mapPoint.reference;
+    return _new$3(
+      _$$classRef.pointer,
+      _id_new$3.pointer,
+      _$mapPoint.pointer,
+    ).object<MapPoint>();
+  }
+}
+
+extension MapPoint$$Methods on MapPoint {
+  static final _id_x = MapPoint._class.instanceFieldId(r'x', r'D');
+
+  /// from: `public double x`
+  core$_.double get x =>
+      _id_x.getNullable(this, jni$_.jdouble.type) as core$_.double;
+
+  /// from: `public double x`
+  set x(core$_.double value) => _id_x.set(this, jni$_.jdouble.type, value);
+
+  static final _id_y = MapPoint._class.instanceFieldId(r'y', r'D');
+
+  /// from: `public double y`
+  core$_.double get y =>
+      _id_y.getNullable(this, jni$_.jdouble.type) as core$_.double;
+
+  /// from: `public double y`
+  set y(core$_.double value) => _id_y.set(this, jni$_.jdouble.type, value);
+}
+
+final class $MapPoint$Type$ extends jni$_.JType<MapPoint> {
+  @jni$_.internal
+  const $MapPoint$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Lglobus/glmap/MapPoint;';
+}
+
+/// from: `globus.glmap.GLMapBBox`
+extension type GLMapBBox._(jni$_.JObject _$this)
+    implements jni$_.JObject, Serializable {
+  static final _class = jni$_.JClass.forName(r'globus/glmap/GLMapBBox');
+
+  /// The type which includes information such as the signature of this class.
+  static const jni$_.JType<GLMapBBox> type = $GLMapBBox$Type$();
+  static final _id_new$ = _class.constructorId(r'()V');
+
+  static final _new$ =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public void <init>()`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory GLMapBBox() {
+    final _$$classRef = _class.reference;
+    return _new$(_$$classRef.pointer, _id_new$.pointer).object<GLMapBBox>();
+  }
+
+  static final _id_new$1 = _class.constructorId(r'(DDDD)V');
+
+  static final _new$1 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (jni$_.Double, jni$_.Double, jni$_.Double, jni$_.Double)
+                >,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.double,
+              core$_.double,
+              core$_.double,
+              core$_.double,
+            )
+          >();
+
+  /// from: `public void <init>(double d, double d1, double d2, double d3)`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory GLMapBBox.new$1(
+    core$_.double d,
+    core$_.double d1,
+    core$_.double d2,
+    core$_.double d3,
+  ) {
+    final _$$classRef = _class.reference;
+    return _new$1(
+      _$$classRef.pointer,
+      _id_new$1.pointer,
+      d,
+      d1,
+      d2,
+      d3,
+    ).object<GLMapBBox>();
+  }
+
+  static final _id_new$2 = _class.constructorId(r'(Lglobus/glmap/GLMapBBox;)V');
+
+  static final _new$2 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_NewObject')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public void <init>(globus.glmap.GLMapBBox gLMapBBox)`
+  /// The returned object must be released after use, by calling the [release] method.
+  factory GLMapBBox.new$2(GLMapBBox gLMapBBox) {
+    final _$$classRef = _class.reference;
+    final _$gLMapBBox = gLMapBBox.reference;
+    return _new$2(
+      _$$classRef.pointer,
+      _id_new$2.pointer,
+      _$gLMapBBox.pointer,
+    ).object<GLMapBBox>();
+  }
+}
+
+extension GLMapBBox$$Methods on GLMapBBox {
+  static final _id_origin_x = GLMapBBox._class.instanceFieldId(
+    r'origin_x',
+    r'D',
+  );
+
+  /// from: `public double origin_x`
+  core$_.double get origin_x =>
+      _id_origin_x.getNullable(this, jni$_.jdouble.type) as core$_.double;
+
+  /// from: `public double origin_x`
+  set origin_x(core$_.double value) =>
+      _id_origin_x.set(this, jni$_.jdouble.type, value);
+
+  static final _id_origin_y = GLMapBBox._class.instanceFieldId(
+    r'origin_y',
+    r'D',
+  );
+
+  /// from: `public double origin_y`
+  core$_.double get origin_y =>
+      _id_origin_y.getNullable(this, jni$_.jdouble.type) as core$_.double;
+
+  /// from: `public double origin_y`
+  set origin_y(core$_.double value) =>
+      _id_origin_y.set(this, jni$_.jdouble.type, value);
+
+  static final _id_size_x = GLMapBBox._class.instanceFieldId(r'size_x', r'D');
+
+  /// from: `public double size_x`
+  core$_.double get size_x =>
+      _id_size_x.getNullable(this, jni$_.jdouble.type) as core$_.double;
+
+  /// from: `public double size_x`
+  set size_x(core$_.double value) =>
+      _id_size_x.set(this, jni$_.jdouble.type, value);
+
+  static final _id_size_y = GLMapBBox._class.instanceFieldId(r'size_y', r'D');
+
+  /// from: `public double size_y`
+  core$_.double get size_y =>
+      _id_size_y.getNullable(this, jni$_.jdouble.type) as core$_.double;
+
+  /// from: `public double size_y`
+  set size_y(core$_.double value) =>
+      _id_size_y.set(this, jni$_.jdouble.type, value);
+}
+
+final class $GLMapBBox$Type$ extends jni$_.JType<GLMapBBox> {
+  @jni$_.internal
+  const $GLMapBBox$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Lglobus/glmap/GLMapBBox;';
+}
+
 /// from: `software.globus.flutter.glsearch.GLSearchNative`
 ///
 /// Helpers the Dart layer calls through JNI. Main thread only.
@@ -1557,135 +2222,6 @@ extension type GLSearchNative._(jni$_.JObject _$this) implements jni$_.JObject {
 
   /// The type which includes information such as the signature of this class.
   static const jni$_.JType<GLSearchNative> type = $GLSearchNative$Type$();
-  static final _id_createSearch = _class.staticMethodId(
-    r'createSearch',
-    r'()Lglobus/glsearch/GLSearch;',
-  );
-
-  static final _createSearch =
-      jni$_.ProtectedJniExtensions.lookup<
-            jni$_.NativeFunction<
-              jni$_.JniResult Function(
-                jni$_.Pointer<jni$_.Void>,
-                jni$_.JMethodIDPtr,
-              )
-            >
-          >('globalEnv_CallStaticObjectMethod')
-          .asFunction<
-            jni$_.JniResult Function(
-              jni$_.Pointer<jni$_.Void>,
-              jni$_.JMethodIDPtr,
-            )
-          >();
-
-  /// from: `static public globus.glsearch.GLSearch createSearch()`
-  /// The returned object must be released after use, by calling the [release] method.
-  ///
-  /// Creates a search with the locale settings of the system, as the iOS SDK does; the engine cannot rank without any.
-  static GLSearch? createSearch() {
-    final _$$classRef = _class.reference;
-    return _createSearch(
-      _$$classRef.pointer,
-      _id_createSearch.pointer,
-    ).object<GLSearch?>();
-  }
-
-  static final _id_setCenter = _class.staticMethodId(
-    r'setCenter',
-    r'(Lglobus/glsearch/GLSearch;DD)V',
-  );
-
-  static final _setCenter =
-      jni$_.ProtectedJniExtensions.lookup<
-            jni$_.NativeFunction<
-              jni$_.JThrowablePtr Function(
-                jni$_.Pointer<jni$_.Void>,
-                jni$_.JMethodIDPtr,
-                jni$_.VarArgs<
-                  (jni$_.Pointer<jni$_.Void>, jni$_.Double, jni$_.Double)
-                >,
-              )
-            >
-          >('globalEnv_CallStaticVoidMethod')
-          .asFunction<
-            jni$_.JThrowablePtr Function(
-              jni$_.Pointer<jni$_.Void>,
-              jni$_.JMethodIDPtr,
-              jni$_.Pointer<jni$_.Void>,
-              core$_.double,
-              core$_.double,
-            )
-          >();
-
-  /// from: `static public void setCenter(globus.glsearch.GLSearch search, double x, double y)`
-  static void setCenter(GLSearch? search, core$_.double x, core$_.double y) {
-    final _$$classRef = _class.reference;
-    final _$search = search?.reference ?? jni$_.jNullReference;
-    _setCenter(
-      _$$classRef.pointer,
-      _id_setCenter.pointer,
-      _$search.pointer,
-      x,
-      y,
-    ).check();
-  }
-
-  static final _id_setBBox = _class.staticMethodId(
-    r'setBBox',
-    r'(Lglobus/glsearch/GLSearch;DDDD)V',
-  );
-
-  static final _setBBox =
-      jni$_.ProtectedJniExtensions.lookup<
-            jni$_.NativeFunction<
-              jni$_.JThrowablePtr Function(
-                jni$_.Pointer<jni$_.Void>,
-                jni$_.JMethodIDPtr,
-                jni$_.VarArgs<
-                  (
-                    jni$_.Pointer<jni$_.Void>,
-                    jni$_.Double,
-                    jni$_.Double,
-                    jni$_.Double,
-                    jni$_.Double,
-                  )
-                >,
-              )
-            >
-          >('globalEnv_CallStaticVoidMethod')
-          .asFunction<
-            jni$_.JThrowablePtr Function(
-              jni$_.Pointer<jni$_.Void>,
-              jni$_.JMethodIDPtr,
-              jni$_.Pointer<jni$_.Void>,
-              core$_.double,
-              core$_.double,
-              core$_.double,
-              core$_.double,
-            )
-          >();
-
-  /// from: `static public void setBBox(globus.glsearch.GLSearch search, double x, double y, double width, double height)`
-  static void setBBox(
-    GLSearch? search,
-    core$_.double x,
-    core$_.double y,
-    core$_.double width,
-    core$_.double height,
-  ) {
-    final _$$classRef = _class.reference;
-    final _$search = search?.reference ?? jni$_.jNullReference;
-    _setBBox(
-      _$$classRef.pointer,
-      _id_setBBox.pointer,
-      _$search.pointer,
-      x,
-      y,
-      width,
-      height,
-    ).check();
-  }
-
   static final _id_searchAsync = _class.staticMethodId(
     r'searchAsync',
     r'(Lglobus/glsearch/GLSearch;Lsoftware/globus/flutter/glsearch/GLSearchNative$ResultsCallback;)V',
@@ -2480,4 +3016,40 @@ final class $AutoCloseable$Type$ extends jni$_.JType<AutoCloseable> {
   @jni$_.internal
   @core$_.override
   String get signature => r'Ljava/lang/AutoCloseable;';
+}
+
+/// from: `globus.glmap.MapGeoPoint`
+///
+/// WARNING: MapGeoPoint is a stub. To generate bindings for this class, include
+/// globus.glmap.MapGeoPoint in your config's classes list.
+///
+extension type MapGeoPoint._(jni$_.JObject _$this) implements jni$_.JObject {
+  static const jni$_.JType<MapGeoPoint> type = $MapGeoPoint$Type$();
+}
+
+final class $MapGeoPoint$Type$ extends jni$_.JType<MapGeoPoint> {
+  @jni$_.internal
+  const $MapGeoPoint$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Lglobus/glmap/MapGeoPoint;';
+}
+
+/// from: `java.io.Serializable`
+///
+/// WARNING: Serializable is a stub. To generate bindings for this class, include
+/// java.io.Serializable in your config's classes list.
+///
+extension type Serializable._(jni$_.JObject _$this) implements jni$_.JObject {
+  static const jni$_.JType<Serializable> type = $Serializable$Type$();
+}
+
+final class $Serializable$Type$ extends jni$_.JType<Serializable> {
+  @jni$_.internal
+  const $Serializable$Type$();
+
+  @jni$_.internal
+  @core$_.override
+  String get signature => r'Ljava/io/Serializable;';
 }

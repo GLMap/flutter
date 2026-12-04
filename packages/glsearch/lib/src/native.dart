@@ -11,9 +11,6 @@ abstract class _SearchNative implements GLNativeObject {
 
   Object get _n => _handle ?? (throw _disposed);
 
-  /// A value the wrapper keeps, unless the object has been disposed.
-  T _live<T>(T value) => _handle == null ? throw _disposed : value;
-
   GLMapException get _disposed =>
       GLMapException(GLMapErrorKind.disposed, '$runtimeType has been disposed');
 
@@ -38,13 +35,40 @@ a.GLMapLocaleSettings _aLocale(GLMapLocaleSettings settings) =>
 i.GLMapLocaleSettings _iLocale(GLMapLocaleSettings settings) =>
     GLMapCoreInterop.handle(settings) as i.GLMapLocaleSettings;
 
+a.MapPoint _aPoint(GLMapPoint point) => a.MapPoint.new$1(point.x, point.y);
+
+GLMapPoint _pointA(a.MapPoint point) {
+  final result = GLMapPoint(point.x, point.y);
+  point.release();
+  return result;
+}
+
+a.GLMapBBox _aBBox(GLMapBBox box) =>
+    a.GLMapBBox.new$1(box.origin.x, box.origin.y, box.size.x, box.size.y);
+
+GLMapBBox _bboxA(a.GLMapBBox box) {
+  final result = GLMapBBox(
+    GLMapPoint(box.origin_x, box.origin_y),
+    GLMapPoint(box.size_x, box.size_y),
+  );
+  box.release();
+  return result;
+}
+
 i.GLMapPoint _iPoint(GLMapPoint point) => ffi.Struct.create<i.GLMapPoint>()
   ..x = point.x
   ..y = point.y;
 
+GLMapPoint _pointI(i.GLMapPoint point) => GLMapPoint(point.x, point.y);
+
 i.GLMapBBox _iBBox(GLMapBBox box) => ffi.Struct.create<i.GLMapBBox>()
   ..origin = _iPoint(box.origin)
   ..size = _iPoint(box.size);
+
+GLMapBBox _bboxI(i.GLMapBBox box) => GLMapBBox(
+  GLMapPoint(box.origin.x, box.origin.y),
+  GLMapPoint(box.size.x, box.size.y),
+);
 
 GLMapVectorObject? _object(Object? native) =>
     native == null ? null : GLMapCoreInterop.vectorObject(native);

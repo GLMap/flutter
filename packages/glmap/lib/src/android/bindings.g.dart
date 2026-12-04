@@ -1344,6 +1344,275 @@ extension GLMapViewRenderer$$Methods on GLMapViewRenderer {
     ).check();
   }
 
+  static final _id_get$visibleMapInsets = GLMapViewRenderer._class
+      .instanceMethodId(r'getVisibleMapInsets', r'()Landroid/graphics/Rect;');
+
+  static final _get$visibleMapInsets =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public android.graphics.Rect getVisibleMapInsets()`
+  /// The returned object must be released after use, by calling the [release] method.
+  Rect get visibleMapInsets {
+    final _$$selfRef = reference;
+    return _get$visibleMapInsets(
+      _$$selfRef.pointer,
+      _id_get$visibleMapInsets.pointer,
+    ).object<Rect>();
+  }
+
+  static final _id_get$isScrollEnabled = GLMapViewRenderer._class
+      .instanceMethodId(r'isScrollEnabled', r'()Z');
+
+  static final _get$isScrollEnabled =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public boolean isScrollEnabled()`
+  core$_.bool get isScrollEnabled {
+    final _$$selfRef = reference;
+    return _get$isScrollEnabled(
+      _$$selfRef.pointer,
+      _id_get$isScrollEnabled.pointer,
+    ).boolean;
+  }
+
+  static final _id_set$scrollEnabled = GLMapViewRenderer._class
+      .instanceMethodId(r'setScrollEnabled', r'(Z)V');
+
+  static final _set$scrollEnabled =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public void setScrollEnabled(boolean z)`
+  set scrollEnabled(core$_.bool z) {
+    final _$$selfRef = reference;
+    _set$scrollEnabled(
+      _$$selfRef.pointer,
+      _id_set$scrollEnabled.pointer,
+      z ? 1 : 0,
+    ).check();
+  }
+
+  static final _id_get$isZoomEnabled = GLMapViewRenderer._class
+      .instanceMethodId(r'isZoomEnabled', r'()Z');
+
+  static final _get$isZoomEnabled =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public boolean isZoomEnabled()`
+  core$_.bool get isZoomEnabled {
+    final _$$selfRef = reference;
+    return _get$isZoomEnabled(
+      _$$selfRef.pointer,
+      _id_get$isZoomEnabled.pointer,
+    ).boolean;
+  }
+
+  static final _id_set$zoomEnabled = GLMapViewRenderer._class.instanceMethodId(
+    r'setZoomEnabled',
+    r'(Z)V',
+  );
+
+  static final _set$zoomEnabled =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public void setZoomEnabled(boolean z)`
+  set zoomEnabled(core$_.bool z) {
+    final _$$selfRef = reference;
+    _set$zoomEnabled(
+      _$$selfRef.pointer,
+      _id_set$zoomEnabled.pointer,
+      z ? 1 : 0,
+    ).check();
+  }
+
+  static final _id_get$isRotateEnabled = GLMapViewRenderer._class
+      .instanceMethodId(r'isRotateEnabled', r'()Z');
+
+  static final _get$isRotateEnabled =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public boolean isRotateEnabled()`
+  core$_.bool get isRotateEnabled {
+    final _$$selfRef = reference;
+    return _get$isRotateEnabled(
+      _$$selfRef.pointer,
+      _id_get$isRotateEnabled.pointer,
+    ).boolean;
+  }
+
+  static final _id_set$rotateEnabled = GLMapViewRenderer._class
+      .instanceMethodId(r'setRotateEnabled', r'(Z)V');
+
+  static final _set$rotateEnabled =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public void setRotateEnabled(boolean z)`
+  set rotateEnabled(core$_.bool z) {
+    final _$$selfRef = reference;
+    _set$rotateEnabled(
+      _$$selfRef.pointer,
+      _id_set$rotateEnabled.pointer,
+      z ? 1 : 0,
+    ).check();
+  }
+
+  static final _id_get$isPitchEnabled = GLMapViewRenderer._class
+      .instanceMethodId(r'isPitchEnabled', r'()Z');
+
+  static final _get$isPitchEnabled =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public boolean isPitchEnabled()`
+  core$_.bool get isPitchEnabled {
+    final _$$selfRef = reference;
+    return _get$isPitchEnabled(
+      _$$selfRef.pointer,
+      _id_get$isPitchEnabled.pointer,
+    ).boolean;
+  }
+
+  static final _id_set$pitchEnabled = GLMapViewRenderer._class.instanceMethodId(
+    r'setPitchEnabled',
+    r'(Z)V',
+  );
+
+  static final _set$pitchEnabled =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Int32,)>,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public void setPitchEnabled(boolean z)`
+  set pitchEnabled(core$_.bool z) {
+    final _$$selfRef = reference;
+    _set$pitchEnabled(
+      _$$selfRef.pointer,
+      _id_set$pitchEnabled.pointer,
+      z ? 1 : 0,
+    ).check();
+  }
+
   static final _id_set$centerTileStateChangedCallback = GLMapViewRenderer._class
       .instanceMethodId(
         r'setCenterTileStateChangedCallback',
@@ -1708,6 +1977,79 @@ extension GLMapViewRenderer$$Methods on GLMapViewRenderer {
     ).object<PointF>();
   }
 
+  static final _id_convertGeoToDisplay = GLMapViewRenderer._class
+      .instanceMethodId(
+        r'convertGeoToDisplay',
+        r'(Lglobus/glmap/MapGeoPoint;)Landroid/graphics/PointF;',
+      );
+
+  static final _convertGeoToDisplay =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public android.graphics.PointF convertGeoToDisplay(globus.glmap.MapGeoPoint mapGeoPoint)`
+  /// The returned object must be released after use, by calling the [release] method.
+  PointF convertGeoToDisplay(MapGeoPoint mapGeoPoint) {
+    final _$$selfRef = reference;
+    final _$mapGeoPoint = mapGeoPoint.reference;
+    return _convertGeoToDisplay(
+      _$$selfRef.pointer,
+      _id_convertGeoToDisplay.pointer,
+      _$mapGeoPoint.pointer,
+    ).object<PointF>();
+  }
+
+  static final _id_convertDisplayToGeo = GLMapViewRenderer._class
+      .instanceMethodId(
+        r'convertDisplayToGeo',
+        r'(DD)Lglobus/glmap/MapGeoPoint;',
+      );
+
+  static final _convertDisplayToGeo =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Double, jni$_.Double)>,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.double,
+              core$_.double,
+            )
+          >();
+
+  /// from: `public globus.glmap.MapGeoPoint convertDisplayToGeo(double d, double d1)`
+  /// The returned object must be released after use, by calling the [release] method.
+  MapGeoPoint convertDisplayToGeo(core$_.double d, core$_.double d1) {
+    final _$$selfRef = reference;
+    return _convertDisplayToGeo(
+      _$$selfRef.pointer,
+      _id_convertDisplayToGeo.pointer,
+      d,
+      d1,
+    ).object<MapGeoPoint>();
+  }
+
   static final _id_convertMetersToInternal = GLMapViewRenderer._class
       .instanceMethodId(r'convertMetersToInternal', r'(D)D');
 
@@ -1735,6 +2077,161 @@ extension GLMapViewRenderer$$Methods on GLMapViewRenderer {
     return _convertMetersToInternal(
       _$$selfRef.pointer,
       _id_convertMetersToInternal.pointer,
+      d,
+    ).doubleFloat;
+  }
+
+  static final _id_convertInternalToMeters = GLMapViewRenderer._class
+      .instanceMethodId(r'convertInternalToMeters', r'(D)D');
+
+  static final _convertInternalToMeters =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Double,)>,
+              )
+            >
+          >('globalEnv_CallDoubleMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.double,
+            )
+          >();
+
+  /// from: `public native double convertInternalToMeters(double d)`
+  core$_.double convertInternalToMeters(core$_.double d) {
+    final _$$selfRef = reference;
+    return _convertInternalToMeters(
+      _$$selfRef.pointer,
+      _id_convertInternalToMeters.pointer,
+      d,
+    ).doubleFloat;
+  }
+
+  static final _id_convertMetersToPixels = GLMapViewRenderer._class
+      .instanceMethodId(r'convertMetersToPixels', r'(D)D');
+
+  static final _convertMetersToPixels =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Double,)>,
+              )
+            >
+          >('globalEnv_CallDoubleMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.double,
+            )
+          >();
+
+  /// from: `public native double convertMetersToPixels(double d)`
+  core$_.double convertMetersToPixels(core$_.double d) {
+    final _$$selfRef = reference;
+    return _convertMetersToPixels(
+      _$$selfRef.pointer,
+      _id_convertMetersToPixels.pointer,
+      d,
+    ).doubleFloat;
+  }
+
+  static final _id_convertPixelsToMeters = GLMapViewRenderer._class
+      .instanceMethodId(r'convertPixelsToMeters', r'(D)D');
+
+  static final _convertPixelsToMeters =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Double,)>,
+              )
+            >
+          >('globalEnv_CallDoubleMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.double,
+            )
+          >();
+
+  /// from: `public native double convertPixelsToMeters(double d)`
+  core$_.double convertPixelsToMeters(core$_.double d) {
+    final _$$selfRef = reference;
+    return _convertPixelsToMeters(
+      _$$selfRef.pointer,
+      _id_convertPixelsToMeters.pointer,
+      d,
+    ).doubleFloat;
+  }
+
+  static final _id_convertPixelsToInternal = GLMapViewRenderer._class
+      .instanceMethodId(r'convertPixelsToInternal', r'(D)D');
+
+  static final _convertPixelsToInternal =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Double,)>,
+              )
+            >
+          >('globalEnv_CallDoubleMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.double,
+            )
+          >();
+
+  /// from: `public native double convertPixelsToInternal(double d)`
+  core$_.double convertPixelsToInternal(core$_.double d) {
+    final _$$selfRef = reference;
+    return _convertPixelsToInternal(
+      _$$selfRef.pointer,
+      _id_convertPixelsToInternal.pointer,
+      d,
+    ).doubleFloat;
+  }
+
+  static final _id_convertInternalToPixels = GLMapViewRenderer._class
+      .instanceMethodId(r'convertInternalToPixels', r'(D)D');
+
+  static final _convertInternalToPixels =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Double,)>,
+              )
+            >
+          >('globalEnv_CallDoubleMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.double,
+            )
+          >();
+
+  /// from: `public native double convertInternalToPixels(double d)`
+  core$_.double convertInternalToPixels(core$_.double d) {
+    final _$$selfRef = reference;
+    return _convertInternalToPixels(
+      _$$selfRef.pointer,
+      _id_convertInternalToPixels.pointer,
       d,
     ).doubleFloat;
   }
@@ -2143,6 +2640,7 @@ extension GLMapViewRenderer$$Methods on GLMapViewRenderer {
           >();
 
   /// from: `public void setRotateHillshadesLight(boolean z)`
+  @core$_.Deprecated('This Java method is deprecated.')
   set rotateHillshadesLight(core$_.bool z) {
     final _$$selfRef = reference;
     _set$rotateHillshadesLight(
@@ -2172,6 +2670,7 @@ extension GLMapViewRenderer$$Methods on GLMapViewRenderer {
           >();
 
   /// from: `public boolean getRotateHillshadesLight()`
+  @core$_.Deprecated('This Java method is deprecated.')
   core$_.bool get rotateHillshadesLight {
     final _$$selfRef = reference;
     return _get$rotateHillshadesLight(
@@ -2532,6 +3031,82 @@ extension GLMapViewRenderer$$Methods on GLMapViewRenderer {
     return _mapZoomForBBox$1(
       _$$selfRef.pointer,
       _id_mapZoomForBBox$1.pointer,
+      _$gLMapBBox.pointer,
+    ).doubleFloat;
+  }
+
+  static final _id_mapScaleForBBox = GLMapViewRenderer._class.instanceMethodId(
+    r'mapScaleForBBox',
+    r'(Lglobus/glmap/GLMapBBox;II)D',
+  );
+
+  static final _mapScaleForBBox =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<
+                  (jni$_.Pointer<jni$_.Void>, jni$_.Int32, jni$_.Int32)
+                >,
+              )
+            >
+          >('globalEnv_CallDoubleMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+              core$_.int,
+            )
+          >();
+
+  /// from: `public double mapScaleForBBox(globus.glmap.GLMapBBox gLMapBBox, int i, int i1)`
+  core$_.double mapScaleForBBox(
+    GLMapBBox gLMapBBox,
+    core$_.int i,
+    core$_.int i1,
+  ) {
+    final _$$selfRef = reference;
+    final _$gLMapBBox = gLMapBBox.reference;
+    return _mapScaleForBBox(
+      _$$selfRef.pointer,
+      _id_mapScaleForBBox.pointer,
+      _$gLMapBBox.pointer,
+      i,
+      i1,
+    ).doubleFloat;
+  }
+
+  static final _id_mapScaleForBBox$1 = GLMapViewRenderer._class
+      .instanceMethodId(r'mapScaleForBBox', r'(Lglobus/glmap/GLMapBBox;)D');
+
+  static final _mapScaleForBBox$1 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallDoubleMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `public double mapScaleForBBox(globus.glmap.GLMapBBox gLMapBBox)`
+  core$_.double mapScaleForBBox$1(GLMapBBox gLMapBBox) {
+    final _$$selfRef = reference;
+    final _$gLMapBBox = gLMapBBox.reference;
+    return _mapScaleForBBox$1(
+      _$$selfRef.pointer,
+      _id_mapScaleForBBox$1.pointer,
       _$gLMapBBox.pointer,
     ).doubleFloat;
   }
@@ -2976,7 +3551,7 @@ extension GLMapViewRenderer$$Methods on GLMapViewRenderer {
   static final _id_getBBoxWithInsets = GLMapViewRenderer._class
       .instanceMethodId(
         r'getBBoxWithInsets',
-        r'(IIII)Lglobus/glmap/GLMapBBox;',
+        r'(Landroid/graphics/Rect;)Lglobus/glmap/GLMapBBox;',
       );
 
   static final _getBBoxWithInsets =
@@ -2985,9 +3560,7 @@ extension GLMapViewRenderer$$Methods on GLMapViewRenderer {
               jni$_.JniResult Function(
                 jni$_.Pointer<jni$_.Void>,
                 jni$_.JMethodIDPtr,
-                jni$_.VarArgs<
-                  (jni$_.Int32, jni$_.Int32, jni$_.Int32, jni$_.Int32)
-                >,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
               )
             >
           >('globalEnv_CallObjectMethod')
@@ -2995,29 +3568,19 @@ extension GLMapViewRenderer$$Methods on GLMapViewRenderer {
             jni$_.JniResult Function(
               jni$_.Pointer<jni$_.Void>,
               jni$_.JMethodIDPtr,
-              core$_.int,
-              core$_.int,
-              core$_.int,
-              core$_.int,
+              jni$_.Pointer<jni$_.Void>,
             )
           >();
 
-  /// from: `public native globus.glmap.GLMapBBox getBBoxWithInsets(int i, int i1, int i2, int i3)`
+  /// from: `public globus.glmap.GLMapBBox getBBoxWithInsets(android.graphics.Rect rect)`
   /// The returned object must be released after use, by calling the [release] method.
-  GLMapBBox getBBoxWithInsets(
-    core$_.int i,
-    core$_.int i1,
-    core$_.int i2,
-    core$_.int i3,
-  ) {
+  GLMapBBox getBBoxWithInsets(Rect rect) {
     final _$$selfRef = reference;
+    final _$rect = rect.reference;
     return _getBBoxWithInsets(
       _$$selfRef.pointer,
       _id_getBBoxWithInsets.pointer,
-      i,
-      i1,
-      i2,
-      i3,
+      _$rect.pointer,
     ).object<GLMapBBox>();
   }
 
@@ -3170,6 +3733,65 @@ extension GLMapViewRenderer$$Methods on GLMapViewRenderer {
   core$_.double get fontScale {
     final _$$selfRef = reference;
     return _get$fontScale(_$$selfRef.pointer, _id_get$fontScale.pointer).float;
+  }
+
+  static final _id_set$detailDistance = GLMapViewRenderer._class
+      .instanceMethodId(r'setDetailDistance', r'(F)V');
+
+  static final _set$detailDistance =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JThrowablePtr Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Double,)>,
+              )
+            >
+          >('globalEnv_CallVoidMethod')
+          .asFunction<
+            jni$_.JThrowablePtr Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              core$_.double,
+            )
+          >();
+
+  /// from: `public native void setDetailDistance(float f)`
+  set detailDistance(core$_.double f) {
+    final _$$selfRef = reference;
+    _set$detailDistance(
+      _$$selfRef.pointer,
+      _id_set$detailDistance.pointer,
+      f,
+    ).check();
+  }
+
+  static final _id_get$detailDistance = GLMapViewRenderer._class
+      .instanceMethodId(r'getDetailDistance', r'()F');
+
+  static final _get$detailDistance =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallFloatMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public native float getDetailDistance()`
+  core$_.double get detailDistance {
+    final _$$selfRef = reference;
+    return _get$detailDistance(
+      _$$selfRef.pointer,
+      _id_get$detailDistance.pointer,
+    ).float;
   }
 
   static final _id_get$mapAngle = GLMapViewRenderer._class.instanceMethodId(
@@ -3546,6 +4168,34 @@ extension GLMapViewRenderer$$Methods on GLMapViewRenderer {
       _id_set$attributionPosition.pointer,
       i,
     ).check();
+  }
+
+  static final _id_get$attributionPosition = GLMapViewRenderer._class
+      .instanceMethodId(r'getAttributionPosition', r'()I');
+
+  static final _get$attributionPosition =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public native int getAttributionPosition()`
+  core$_.int get attributionPosition {
+    final _$$selfRef = reference;
+    return _get$attributionPosition(
+      _$$selfRef.pointer,
+      _id_get$attributionPosition.pointer,
+    ).integer;
   }
 
   static final _id_removeAllObjects = GLMapViewRenderer._class.instanceMethodId(
@@ -4545,6 +5195,36 @@ extension GLMapAnimation$$Methods on GLMapAnimation {
     _set$transition(_$$selfRef.pointer, _id_set$transition.pointer, i).check();
   }
 
+  static final _id_get$transition = GLMapAnimation._class.instanceMethodId(
+    r'getTransition',
+    r'()I',
+  );
+
+  static final _get$transition =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public native int getTransition()`
+  core$_.int get transition {
+    final _$$selfRef = reference;
+    return _get$transition(
+      _$$selfRef.pointer,
+      _id_get$transition.pointer,
+    ).integer;
+  }
+
   static final _id_set$duration = GLMapAnimation._class.instanceMethodId(
     r'setDuration',
     r'(D)V',
@@ -4572,6 +5252,36 @@ extension GLMapAnimation$$Methods on GLMapAnimation {
   set duration(core$_.double d) {
     final _$$selfRef = reference;
     _set$duration(_$$selfRef.pointer, _id_set$duration.pointer, d).check();
+  }
+
+  static final _id_get$duration = GLMapAnimation._class.instanceMethodId(
+    r'getDuration',
+    r'()D',
+  );
+
+  static final _get$duration =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallDoubleMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public native double getDuration()`
+  core$_.double get duration {
+    final _$$selfRef = reference;
+    return _get$duration(
+      _$$selfRef.pointer,
+      _id_get$duration.pointer,
+    ).doubleFloat;
   }
 
   static final _id_set$focusPoint = GLMapAnimation._class.instanceMethodId(
@@ -4606,6 +5316,37 @@ extension GLMapAnimation$$Methods on GLMapAnimation {
       _id_set$focusPoint.pointer,
       _$mapPoint.pointer,
     ).check();
+  }
+
+  static final _id_get$focusPoint = GLMapAnimation._class.instanceMethodId(
+    r'getFocusPoint',
+    r'()Lglobus/glmap/MapPoint;',
+  );
+
+  static final _get$focusPoint =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public native globus.glmap.MapPoint getFocusPoint()`
+  /// The returned object must be released after use, by calling the [release] method.
+  MapPoint get focusPoint {
+    final _$$selfRef = reference;
+    return _get$focusPoint(
+      _$$selfRef.pointer,
+      _id_get$focusPoint.pointer,
+    ).object<MapPoint>();
   }
 
   static final _id_set$flyToMode = GLMapAnimation._class.instanceMethodId(
@@ -5930,6 +6671,36 @@ extension GLMapDrawable$$Methods on GLMapDrawable {
     ).check();
   }
 
+  static final _id_get$transformMode = GLMapDrawable._class.instanceMethodId(
+    r'getTransformMode',
+    r'()I',
+  );
+
+  static final _get$transformMode =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public native int getTransformMode()`
+  core$_.int get transformMode {
+    final _$$selfRef = reference;
+    return _get$transformMode(
+      _$$selfRef.pointer,
+      _id_get$transformMode.pointer,
+    ).integer;
+  }
+
   static final _id_get$offset = GLMapDrawable._class.instanceMethodId(
     r'getOffset',
     r'()Lglobus/glmap/MapPoint;',
@@ -6230,6 +7001,78 @@ extension type GLMapLabel._(jni$_.JObject _$this) implements GLMapDrawable {
   factory GLMapLabel.new$1() {
     final _$$classRef = _class.reference;
     return _new$1(_$$classRef.pointer, _id_new$1.pointer).object<GLMapLabel>();
+  }
+
+  static final _id_breakLine = _class.staticMethodId(
+    r'breakLine',
+    r'(Ljava/lang/String;I)Ljava/lang/String;',
+  );
+
+  static final _breakLine =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>, jni$_.Int32)>,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+              core$_.int,
+            )
+          >();
+
+  /// from: `static public native java.lang.String breakLine(java.lang.String string, int i)`
+  /// The returned object must be released after use, by calling the [release] method.
+  static jni$_.JString breakLine(jni$_.JString string, core$_.int i) {
+    final _$$classRef = _class.reference;
+    final _$string = string.reference;
+    return _breakLine(
+      _$$classRef.pointer,
+      _id_breakLine.pointer,
+      _$string.pointer,
+      i,
+    ).object<jni$_.JString>();
+  }
+
+  static final _id_breakLine$1 = _class.staticMethodId(
+    r'breakLine',
+    r'(Ljava/lang/String;)Ljava/lang/String;',
+  );
+
+  static final _breakLine$1 =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+                jni$_.VarArgs<(jni$_.Pointer<jni$_.Void>,)>,
+              )
+            >
+          >('globalEnv_CallStaticObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+              jni$_.Pointer<jni$_.Void>,
+            )
+          >();
+
+  /// from: `static public java.lang.String breakLine(java.lang.String string)`
+  /// The returned object must be released after use, by calling the [release] method.
+  static jni$_.JString breakLine$1(jni$_.JString string) {
+    final _$$classRef = _class.reference;
+    final _$string = string.reference;
+    return _breakLine$1(
+      _$$classRef.pointer,
+      _id_breakLine$1.pointer,
+      _$string.pointer,
+    ).object<jni$_.JString>();
   }
 }
 
@@ -7298,6 +8141,36 @@ extension GLMapTrack$$Methods on GLMapTrack {
     ).check();
   }
 
+  static final _id_get$progressColor = GLMapTrack._class.instanceMethodId(
+    r'getProgressColor',
+    r'()I',
+  );
+
+  static final _get$progressColor =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public native int getProgressColor()`
+  core$_.int get progressColor {
+    final _$$selfRef = reference;
+    return _get$progressColor(
+      _$$selfRef.pointer,
+      _id_get$progressColor.pointer,
+    ).integer;
+  }
+
   static final _id_set$progressIndex = GLMapTrack._class.instanceMethodId(
     r'setProgressIndex',
     r'(D)V',
@@ -7331,6 +8204,36 @@ extension GLMapTrack$$Methods on GLMapTrack {
     ).check();
   }
 
+  static final _id_get$progressIndex = GLMapTrack._class.instanceMethodId(
+    r'getProgressIndex',
+    r'()D',
+  );
+
+  static final _get$progressIndex =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallDoubleMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public native double getProgressIndex()`
+  core$_.double get progressIndex {
+    final _$$selfRef = reference;
+    return _get$progressIndex(
+      _$$selfRef.pointer,
+      _id_get$progressIndex.pointer,
+    ).doubleFloat;
+  }
+
   static final _id_set$progressEndIndex = GLMapTrack._class.instanceMethodId(
     r'setProgressEndIndex',
     r'(D)V',
@@ -7362,6 +8265,36 @@ extension GLMapTrack$$Methods on GLMapTrack {
       _id_set$progressEndIndex.pointer,
       d,
     ).check();
+  }
+
+  static final _id_get$progressEndIndex = GLMapTrack._class.instanceMethodId(
+    r'getProgressEndIndex',
+    r'()D',
+  );
+
+  static final _get$progressEndIndex =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallDoubleMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public native double getProgressEndIndex()`
+  core$_.double get progressEndIndex {
+    final _$$selfRef = reference;
+    return _get$progressEndIndex(
+      _$$selfRef.pointer,
+      _id_get$progressEndIndex.pointer,
+    ).doubleFloat;
   }
 
   static final _id_setStyle = GLMapTrack._class.instanceMethodId(
@@ -8650,6 +9583,34 @@ extension GLMapRasterTileSource$$Methods on GLMapRasterTileSource {
     ).check();
   }
 
+  static final _id_get$tileRefreshTimeInterval = GLMapRasterTileSource._class
+      .instanceMethodId(r'getTileRefreshTimeInterval', r'()J');
+
+  static final _get$tileRefreshTimeInterval =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallLongMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public native long getTileRefreshTimeInterval()`
+  core$_.int get tileRefreshTimeInterval {
+    final _$$selfRef = reference;
+    return _get$tileRefreshTimeInterval(
+      _$$selfRef.pointer,
+      _id_get$tileRefreshTimeInterval.pointer,
+    ).long;
+  }
+
   static final _id_dropCache = GLMapRasterTileSource._class.instanceMethodId(
     r'dropCache',
     r'()V',
@@ -8733,6 +9694,34 @@ extension GLMapRasterTileSource$$Methods on GLMapRasterTileSource {
       _id_set$validZoomMask.pointer,
       i,
     ).check();
+  }
+
+  static final _id_get$validZoomMask = GLMapRasterTileSource._class
+      .instanceMethodId(r'getValidZoomMask', r'()I');
+
+  static final _get$validZoomMask =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallIntMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public native int getValidZoomMask()`
+  core$_.int get validZoomMask {
+    final _$$selfRef = reference;
+    return _get$validZoomMask(
+      _$$selfRef.pointer,
+      _id_get$validZoomMask.pointer,
+    ).integer;
   }
 
   static final _id_set$tileSize = GLMapRasterTileSource._class.instanceMethodId(
@@ -8823,6 +9812,35 @@ extension GLMapRasterTileSource$$Methods on GLMapRasterTileSource {
     ).check();
   }
 
+  static final _id_get$attributionText = GLMapRasterTileSource._class
+      .instanceMethodId(r'getAttributionText', r'()Ljava/lang/String;');
+
+  static final _get$attributionText =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public native java.lang.String getAttributionText()`
+  /// The returned object must be released after use, by calling the [release] method.
+  jni$_.JString get attributionText {
+    final _$$selfRef = reference;
+    return _get$attributionText(
+      _$$selfRef.pointer,
+      _id_get$attributionText.pointer,
+    ).object<jni$_.JString>();
+  }
+
   static final _id_set$overzoom = GLMapRasterTileSource._class.instanceMethodId(
     r'setOverzoom',
     r'(Z)V',
@@ -8854,6 +9872,33 @@ extension GLMapRasterTileSource$$Methods on GLMapRasterTileSource {
       _id_set$overzoom.pointer,
       z ? 1 : 0,
     ).check();
+  }
+
+  static final _id_get$overzoom = GLMapRasterTileSource._class.instanceMethodId(
+    r'getOverzoom',
+    r'()Z',
+  );
+
+  static final _get$overzoom =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public native boolean getOverzoom()`
+  core$_.bool get overzoom {
+    final _$$selfRef = reference;
+    return _get$overzoom(_$$selfRef.pointer, _id_get$overzoom.pointer).boolean;
   }
 
   static final _id_set$opacity = GLMapRasterTileSource._class.instanceMethodId(
@@ -9749,6 +10794,44 @@ extension type Rect._(jni$_.JObject _$this)
   }
 }
 
+extension Rect$$Methods on Rect {
+  static final _id_bottom = Rect._class.instanceFieldId(r'bottom', r'I');
+
+  /// from: `public int bottom`
+  core$_.int get bottom =>
+      _id_bottom.getNullable(this, jni$_.jint.type) as core$_.int;
+
+  /// from: `public int bottom`
+  set bottom(core$_.int value) => _id_bottom.set(this, jni$_.jint.type, value);
+
+  static final _id_left = Rect._class.instanceFieldId(r'left', r'I');
+
+  /// from: `public int left`
+  core$_.int get left =>
+      _id_left.getNullable(this, jni$_.jint.type) as core$_.int;
+
+  /// from: `public int left`
+  set left(core$_.int value) => _id_left.set(this, jni$_.jint.type, value);
+
+  static final _id_right = Rect._class.instanceFieldId(r'right', r'I');
+
+  /// from: `public int right`
+  core$_.int get right =>
+      _id_right.getNullable(this, jni$_.jint.type) as core$_.int;
+
+  /// from: `public int right`
+  set right(core$_.int value) => _id_right.set(this, jni$_.jint.type, value);
+
+  static final _id_top = Rect._class.instanceFieldId(r'top', r'I');
+
+  /// from: `public int top`
+  core$_.int get top =>
+      _id_top.getNullable(this, jni$_.jint.type) as core$_.int;
+
+  /// from: `public int top`
+  set top(core$_.int value) => _id_top.set(this, jni$_.jint.type, value);
+}
+
 final class $Rect$Type$ extends jni$_.JType<Rect> {
   @jni$_.internal
   const $Rect$Type$();
@@ -9886,7 +10969,7 @@ final class $Runnable$Type$ extends jni$_.JType<Runnable> {
 
 /// from: `software.globus.flutter.glmap.GLMapFlutterView`
 ///
-/// Map view of the GLMap widget: gesture switches and gesture events on top of GLMapTextureView.
+/// Map view of the GLMap widget: gesture events on top of GLMapTextureView. The renderer's switches turn gestures off.
 extension type GLMapFlutterView._(jni$_.JObject _$this)
     implements GLMapTextureView {
   static final _class = jni$_.JClass.forName(
@@ -9929,58 +11012,6 @@ extension type GLMapFlutterView._(jni$_.JObject _$this)
 }
 
 extension GLMapFlutterView$$Methods on GLMapFlutterView {
-  static final _id_scrollEnabled = GLMapFlutterView._class.instanceFieldId(
-    r'scrollEnabled',
-    r'Z',
-  );
-
-  /// from: `public boolean scrollEnabled`
-  core$_.bool get scrollEnabled =>
-      _id_scrollEnabled.getNullable(this, jni$_.jboolean.type) as core$_.bool;
-
-  /// from: `public boolean scrollEnabled`
-  set scrollEnabled(core$_.bool value) =>
-      _id_scrollEnabled.set(this, jni$_.jboolean.type, value);
-
-  static final _id_zoomEnabled = GLMapFlutterView._class.instanceFieldId(
-    r'zoomEnabled',
-    r'Z',
-  );
-
-  /// from: `public boolean zoomEnabled`
-  core$_.bool get zoomEnabled =>
-      _id_zoomEnabled.getNullable(this, jni$_.jboolean.type) as core$_.bool;
-
-  /// from: `public boolean zoomEnabled`
-  set zoomEnabled(core$_.bool value) =>
-      _id_zoomEnabled.set(this, jni$_.jboolean.type, value);
-
-  static final _id_rotateEnabled = GLMapFlutterView._class.instanceFieldId(
-    r'rotateEnabled',
-    r'Z',
-  );
-
-  /// from: `public boolean rotateEnabled`
-  core$_.bool get rotateEnabled =>
-      _id_rotateEnabled.getNullable(this, jni$_.jboolean.type) as core$_.bool;
-
-  /// from: `public boolean rotateEnabled`
-  set rotateEnabled(core$_.bool value) =>
-      _id_rotateEnabled.set(this, jni$_.jboolean.type, value);
-
-  static final _id_pitchEnabled = GLMapFlutterView._class.instanceFieldId(
-    r'pitchEnabled',
-    r'Z',
-  );
-
-  /// from: `public boolean pitchEnabled`
-  core$_.bool get pitchEnabled =>
-      _id_pitchEnabled.getNullable(this, jni$_.jboolean.type) as core$_.bool;
-
-  /// from: `public boolean pitchEnabled`
-  set pitchEnabled(core$_.bool value) =>
-      _id_pitchEnabled.set(this, jni$_.jboolean.type, value);
-
   static final _id_set$listener = GLMapFlutterView._class.instanceMethodId(
     r'setListener',
     r'(Lsoftware/globus/flutter/glmap/GLMapFlutterView$Listener;)V',

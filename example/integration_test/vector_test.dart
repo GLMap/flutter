@@ -92,14 +92,24 @@ void main() {
     final first = list[0];
     expect(first.type, GLMapVectorObjectType.point);
     expect(first.point.toGeoPoint().lat, closeTo(points[0].lat, 1e-6));
-    expect(first.valueForKey('name')!.string, 'Place 1');
+    expect(first.valueForKey('name')!.asString(), 'Place 1');
     expect(first.valueForKey('missing'), isNull);
-    expect(first.valuesForKey('kind').single.string, 'cafe');
+    expect(first.valuesForKey('kind').single.asString(), 'cafe');
     first.setValueForKey('level', '3');
-    expect(first.valueForKey('level')!.string, '3');
-    expect(first.valueForKey('level')!.number, 3);
+    expect(first.valueForKey('level')!.asString(), '3');
+    expect(first.valueForKey('level')!.asFloat(), 3);
     first.setValueForKey('level', null);
     expect(first.valueForKey('level'), isNull);
+    // The copy takes the tags as they are now.
+    final tagged = GLMapVectorObject.createGeoPoint(points[1])
+      ..setValueForKey('own', 'yes')
+      ..copyProperties(first);
+    expect(tagged.valueForKey('name')!.asString(), 'Place 1');
+    expect(tagged.valueForKey('kind')!.asString(), 'cafe');
+    expect(tagged.valueForKey('own'), isNull);
+    tagged.setValueForKey('name', 'Copy');
+    expect(first.valueForKey('name')!.asString(), 'Place 1');
+    expect(tagged.point.toGeoPoint().lat, closeTo(points[1].lat, 1e-6));
     expect(jsonDecode(first.asGeoJSON()), isA<Map<String, dynamic>>());
     expect(first.asGeoJSON(), contains('Place 1'));
     // Two wrappers of one native object are equal.
@@ -111,7 +121,7 @@ void main() {
     expect(() => list[3], throwsRangeError);
 
     list.setObjectTag(1, 'name', 'Renamed');
-    expect(list[1].valueForKey('name')!.string, 'Renamed');
+    expect(list[1].valueForKey('name')!.asString(), 'Renamed');
     list.addPoint(const GLMapGeoPoint(42.5, 19.3));
     expect(list.length, 4);
     expect(list[3].point.toGeoPoint().lat, closeTo(42.5, 1e-6));
@@ -184,7 +194,16 @@ void main() {
     builder.dispose();
     expect(builder.build, throwsDisposed);
 
-    for (final object in [first, again, extra, line, mapLine, polygon, built]) {
+    for (final object in [
+      first,
+      again,
+      tagged,
+      extra,
+      line,
+      mapLine,
+      polygon,
+      built,
+    ]) {
       object.dispose();
     }
     list.dispose();
@@ -239,9 +258,45 @@ void main() {
       () => GLMapTrackData.fromPoints(latLon, colors: Uint32List(1)),
       throwsInvalid,
     );
-    for (final data in [track, longer, mapTrack]) {
+
+    // A NaN pair starts a new segment; the gap between segments has no length.
+    // Coordinates are multiples of 1024, which every platform stores exactly.
+    final start = points[0].toMapPoint();
+    final x = (start.x / 1024).roundToDouble() * 1024;
+    final y = (start.y / 1024).roundToDouble() * 1024;
+    final split = GLMapTrackData.fromPoints(
+      Float64List.fromList([
+        ...[x, y, x + 1024, y],
+        ...[double.nan, double.nan],
+        ...[x + 1024, y + 1024, x + 1024, y + 3072],
+      ]),
+      colors: Uint32List(5)..fillRange(0, 5, 0xFF2764E1),
+    );
+    expect(split.length, closeTo(3072, 1e-6));
+    final geoSplit = GLMapTrackData.fromGeoPoints(
+      Float64List.fromList([
+        ...[points[0].lat, points[0].lon, points[1].lat, points[1].lon],
+        ...[double.nan, double.nan],
+        ...[points[2].lat, points[2].lon, points[0].lat, points[0].lon],
+      ]),
+    );
+    final parts = units(points[0], points[1]) + units(points[2], points[0]);
+    expect(geoSplit.length, closeTo(parts, parts * 0.01));
+
+    // One sample on each segment; the third location is past the end.
+    final samples = split.sample(Float64List.fromList([256, 2048, 3072]));
+    expect(samples, hasLength(8));
+    for (final (index, value) in [
+      ...[x + 256, y, 1.0, 0.0],
+      ...[x + 1024, y + 2048, 0.0, 1.0],
+    ].indexed) {
+      expect(samples[index], closeTo(value, 1e-6), reason: 'value $index');
+    }
+    expect(split.sample(Float64List(0)), isEmpty);
+    for (final data in [track, longer, mapTrack, split, geoSplit]) {
       data.dispose();
     }
+    expect(() => split.sample(Float64List(1)), throwsDisposed);
 
     final style = GLMapVectorStyle.createStyle('{width:4pt;color:red;}');
     expect(style.isDisposed, isFalse);
@@ -281,7 +336,7 @@ void main() {
     manual.dispose();
     expect(manual.parseFromResources, throwsDisposed);
 
-    final languages = GLMapLocaleSettings.validLanguages;
+    final languages = GLMapLocaleSettings.supportedLocales;
     debugPrint('valid languages: ${languages.toList()..sort()}');
     expect(languages, containsAll(['en', 'de']));
     final locale = GLMapLocaleSettings([
@@ -296,9 +351,9 @@ void main() {
       '"geometry":{"type":"Point","coordinates":[16.37,48.2]}}',
     );
     final object = named[0];
-    expect(object.localizedName(locale)!.string, 'Wien DE');
+    expect(object.localizedName(locale)!.asString(), 'Wien DE');
     final english = GLMapLocaleSettings(['en']);
-    expect(object.localizedName(english)!.string, 'Vienna');
+    expect(object.localizedName(english)!.asString(), 'Vienna');
     for (final native in [object, named, locale, english]) {
       native.dispose();
     }
@@ -423,6 +478,23 @@ void main() {
     expect(label.height, greaterThan(8));
     expect(balloon.width, greaterThan(20));
     expect(ruler.drawOrder, 9);
+
+    // The balloon moves to the first possible position that fits the view.
+    final east = (position.x / 1024).roundToDouble() * 1024;
+    final north = (position.y / 1024).roundToDouble() * 1024;
+    final route = GLMapTrackData.fromPoints(
+      Float64List.fromList([east, north, east + 122880, north]),
+    );
+    final places = route.sample(Float64List.fromList([40960]));
+    expect(places, [east + 40960, north, 1, 0]);
+    balloon.setPossiblePositions(places);
+    for (var n = 0; n < 40 && balloon.position == position; n++) {
+      await frames(tester, 100);
+    }
+    expect(balloon.position, GLMapPoint(east + 40960, north));
+    expect(() => balloon.setPossiblePositions(Float64List(6)), throwsInvalid);
+    balloon.setPossiblePositions(Float64List(0));
+    route.dispose();
     ruler.setBottomText(null);
 
     map.remove(label);
@@ -471,6 +543,9 @@ void main() {
     final objects = GLMapVectorObjectList()
       ..add(GLMapVectorObject.createGeoLine(points));
     final layer = GLMapVectorLayer(2);
+    expect(layer.simplification, 1.5);
+    layer.simplification = 0;
+    expect(layer.simplification, 0);
     map.add(layer);
     expect(
       await layer.setVectorObjects(objects, green),
@@ -549,11 +624,16 @@ void main() {
       color: const Color(0xFF2764E1),
     );
     final wide = GLMapVectorStyle.createStyle('{width:7pt;}');
-    final track = GLMapTrack(4)
-      ..setData(data, wide)
+    final track = GLMapTrack(4)..setData(data, wide);
+    // Both ends of the progress part are unset until they are given.
+    expect(track.progressIndex, isNaN);
+    expect(track.progressEndIndex, isNaN);
+    track
       ..progressColor = const Color(0xFF808080)
-      ..progressIndex = 1.5;
+      ..progressIndex = 1.5
+      ..progressEndIndex = 1.75;
     expect(track.progressIndex, 1.5);
+    expect(track.progressEndIndex, 1.75);
     expect(track.progressColor, const Color(0xFF808080));
     map.add(track);
     await frames(tester);
@@ -586,7 +666,7 @@ void main() {
     final found = layer.objectsNearPoint(map, points[0].toMapPoint(), 15);
     expect(found, hasLength(1));
     expect(found.single, first);
-    expect(found.single.valueForKey('name')!.string, 'Place 1');
+    expect(found.single.valueForKey('name')!.asString(), 'Place 1');
     expect(
       layer.objectsNearPoint(
         map,

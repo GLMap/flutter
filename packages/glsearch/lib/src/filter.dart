@@ -25,24 +25,23 @@ enum GLSearchTagSet {
 
   /// Administrative region.
   region,
+
+  /// Names of the malls, parks and campuses that hold an object; they match only next to another filter.
+  container,
 }
 
 /// One condition of a [GLSearch]: a text in some tags of an object, or a category.
 class GLSearchFilter extends _SearchNative {
   /// Objects with [query] in one of [tagSets]; the SDK's default tag sets when null.
   GLSearchFilter(String query, {Set<GLSearchTagSet>? tagSets})
-    : _matchType = GLSearchMatchType.wordStart,
-      super(_text(query, tagSets));
+    : super(_text(query, tagSets));
 
   /// Objects whose tag [tag] has the value [query].
-  GLSearchFilter.withTag(String query, String tag)
-    : _matchType = GLSearchMatchType.exact,
-      super(_value(query, tag));
+  GLSearchFilter.withTag(String query, String tag) : super(_value(query, tag));
 
   /// Objects of [category].
   GLSearchFilter.withCategory(GLSearchCategory category)
-    : _matchType = GLSearchMatchType.exact,
-      super(_category(category));
+    : super(_category(category));
 
   static Object _text(String query, Set<GLSearchTagSet>? tagSets) {
     _check();
@@ -70,9 +69,7 @@ class GLSearchFilter extends _SearchNative {
       );
     }
     final text = query.toJString(), name = tag.toJString();
-    // The Android SDK starts such a filter with a word start match, the iOS SDK with an exact one.
-    final filter = a.GLSearchFilter.createWithQueryAndTag(text, name)
-      ..matchType = GLSearchMatchType.exact.index;
+    final filter = a.GLSearchFilter.createWithQueryAndTag(text, name);
     text.release();
     name.release();
     return filter;
@@ -92,7 +89,6 @@ class GLSearchFilter extends _SearchNative {
 
   a.GLSearchFilter get _a => _n as a.GLSearchFilter;
   i.GLSearchFilter get _i => _n as i.GLSearchFilter;
-  GLSearchMatchType _matchType;
 
   /// Also looks into the tag [tag], such as `cuisine`.
   void addTag(String tag) {
@@ -111,13 +107,9 @@ class GLSearchFilter extends _SearchNative {
       : _i.addTagHash(tagHash.toUnsigned(32));
 
   /// How the text has to match. Word start for a text filter, exact for a tag and for a category.
-  GLSearchMatchType get matchType => _android
-      ? _live(_matchType)
-      : GLSearchMatchType.values[_i.matchType.value];
-  set matchType(GLSearchMatchType value) {
-    _android
-        ? _a.matchType = value.index
-        : _i.matchType = i.GLSearchMatchType.fromValue(value.index);
-    _matchType = value;
-  }
+  GLSearchMatchType get matchType =>
+      GLSearchMatchType.values[_android ? _a.matchType : _i.matchType.value];
+  set matchType(GLSearchMatchType value) => _android
+      ? _a.matchType = value.index
+      : _i.matchType = i.GLSearchMatchType.fromValue(value.index);
 }

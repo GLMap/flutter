@@ -60,10 +60,6 @@ class GLMapRasterTileSource extends GLMapTileSource {
 
   a.GLMapRasterTileSource get _a => _n as a.GLMapRasterTileSource;
   i.GLMapRasterTileSource get _i => _n as i.GLMapRasterTileSource;
-  int _validZoomMask = 0;
-  bool _overzoom = false;
-  String? _attributionText;
-  int _tileRefreshTimeInterval = 0;
 
   /// Tile size in pixels.
   int get tileSize => _android ? _a.tileSize : _i.tileSize;
@@ -71,26 +67,27 @@ class GLMapRasterTileSource extends GLMapTileSource {
       _android ? _a.tileSize = value : _i.tileSize = value;
 
   /// Bit n is set when the source has tiles of zoom n.
-  int get validZoomMask => _validZoomMask;
-  set validZoomMask(int value) {
-    _validZoomMask = value;
-    _android ? _a.validZoomMask = value : _i.validZoomMask = value;
-  }
+  int get validZoomMask => _android ? _a.validZoomMask : _i.validZoomMask;
+  set validZoomMask(int value) =>
+      _android ? _a.validZoomMask = value : _i.validZoomMask = value;
 
   /// Whether tiles of the last valid zoom are stretched for deeper zooms.
-  bool get overzoom => _overzoom;
-  set overzoom(bool value) {
-    _overzoom = value;
-    _android ? _a.overzoom = value : _i.overzoom = value;
-  }
+  bool get overzoom => _android ? _a.overzoom : _i.overzoom;
+  set overzoom(bool value) =>
+      _android ? _a.overzoom = value : _i.overzoom = value;
 
   double get opacity => _android ? _a.opacity : _i.opacity;
   set opacity(double value) =>
       _android ? _a.opacity = value : _i.opacity = value;
 
-  String? get attributionText => _attributionText;
+  String? get attributionText {
+    if (!_android) return _i.attributionText?.toDartString();
+    // Android stores no text as an empty one.
+    final text = _a.attributionText.toDartString(releaseOriginal: true);
+    return text.isEmpty ? null : text;
+  }
+
   set attributionText(String? value) {
-    _attributionText = value;
     if (_android) {
       final text = (value ?? '').toJString();
       _a.attributionText = text;
@@ -101,13 +98,11 @@ class GLMapRasterTileSource extends GLMapTileSource {
   }
 
   /// Seconds after which a cached tile is downloaded again; 0 keeps it forever.
-  int get tileRefreshTimeInterval => _tileRefreshTimeInterval;
-  set tileRefreshTimeInterval(int value) {
-    _tileRefreshTimeInterval = value;
-    _android
-        ? _a.tileRefreshTimeInterval = value
-        : _i.tileRefreshTimeInterval = value;
-  }
+  int get tileRefreshTimeInterval =>
+      _android ? _a.tileRefreshTimeInterval : _i.tileRefreshTimeInterval;
+  set tileRefreshTimeInterval(int value) => _android
+      ? _a.tileRefreshTimeInterval = value
+      : _i.tileRefreshTimeInterval = value;
 
   /// Size of the tile cache in bytes.
   int get cacheSize => _android ? _a.cacheSize() : _i.cacheSize;

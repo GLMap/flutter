@@ -22,9 +22,14 @@ class GLMapAnimation {
   Future<bool> get finished => _completion.future;
 
   /// Duration in seconds.
+  double get duration => _android ? _a.duration : _i.duration;
   set duration(double value) =>
       _android ? _a.duration = value : _i.duration = value;
 
+  GLMapTransitionFunction get transition =>
+      GLMapTransitionFunction.values[_android
+          ? _a.transition
+          : _i.transition.value];
   set transition(GLMapTransitionFunction value) => _android
       ? _a.transition = value.index
       : _i.transition = i.GLMapTransitionFunction.fromValue(value.index);

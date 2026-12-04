@@ -3,7 +3,6 @@ package software.globus.flutter.glsearch;
 import android.util.SparseArray;
 import globus.glmap.GLMapBBox;
 import globus.glmap.GLMapError;
-import globus.glmap.GLMapLocaleSettings;
 import globus.glmap.GLMapValue;
 import globus.glmap.GLMapVectorObject;
 import globus.glmap.GLMapVectorObjectList;
@@ -39,19 +38,6 @@ public final class GLSearchNative {
     }
 
     private GLSearchNative() {}
-
-    /** Creates a search with the locale settings of the system, as the iOS SDK does; the engine cannot rank without any. */
-    public static GLSearch createSearch() {
-        GLSearch search = new GLSearch();
-        GLMapLocaleSettings settings = new GLMapLocaleSettings();
-        search.setLocaleSettings(settings);
-        settings.dispose();
-        return search;
-    }
-
-    public static void setCenter(GLSearch search, double x, double y) { search.setCenter(new MapPoint(x, y)); }
-
-    public static void setBBox(GLSearch search, double x, double y, double width, double height) { search.setBBox(new GLMapBBox(x, y, width, height)); }
 
     public static void searchAsync(GLSearch search, ResultsCallback callback) { search.searchAsync(objects -> callback.call(objects, null)); }
 

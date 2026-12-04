@@ -5,8 +5,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 /// Helpers the Dart layer calls through the Objective-C runtime: the SDK offers most of them as categories of Core classes.
 @interface GLSearchFlutterNative : NSObject
-/// Limits a search to an area.
-+ (void)setBBox:(GLMapBBox)bbox ofSearch:(GLSearch *)search;
 /// Creates a text filter; a negative tagSetMask stands for the default tag sets.
 + (GLSearchFilter *)filterWithQuery:(NSString *)query tagSetMask:(NSInteger)tagSetMask;
 /// Creates a filter of the value of one tag.

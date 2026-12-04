@@ -520,10 +520,31 @@ extension GLSearch$Methods on GLSearch {
     _objc_msgSend_xtuoz7(_$$ref.pointer, _sel_addFilter_, _$$ref$1.pointer);
   }
 
+  /// Sets the bounding box where the search will be performed (internal map coordinates).
+  GLMapBBox get bbox {
+    final _$$ref = object$.ref;
+    final $ptr = pkg_ffi.calloc<GLMapBBox>();
+    objc.useMsgSendVariants
+        ? _objc_msgSend_15g5u2gStret($ptr, _$$ref.pointer, _sel_bbox)
+        : $ptr.ref = _objc_msgSend_15g5u2g(_$$ref.pointer, _sel_bbox);
+    final $finalizable = $ptr.cast<ffi.Uint8>().asTypedList(
+      ffi.sizeOf<GLMapBBox>(),
+      finalizer: pkg_ffi.calloc.nativeFree,
+    );
+    return ffi.Struct.create<GLMapBBox>($finalizable);
+  }
+
   /// Cancels the search operation.
   void cancel() {
     final _$$ref = object$.ref;
     _objc_msgSend_1pl9qdv(_$$ref.pointer, _sel_cancel);
+  }
+
+  /// Sets the center of the search (internal map coordinates).
+  /// The distance from this center affects result ranking. Usually this is the user's location or the map view center.
+  GLMapPoint get center {
+    final _$$ref = object$.ref;
+    return _objc_msgSend_o7w8gf(_$$ref.pointer, _sel_center);
   }
 
   /// init
@@ -539,6 +560,21 @@ extension GLSearch$Methods on GLSearch {
       _sel_init,
     );
     return GLSearch.fromPointer($ret, retain: false, release: true);
+  }
+
+  /// Initialize GLSearch from a JSON string.
+  /// @param json JSON string with parameters.
+  GLSearch? initFromJSON(objc.NSString json) {
+    final _$$ref = object$.ref;
+    final _$$ref$1 = json.ref;
+    final $ret = _objc_msgSend_1sotr3r(
+      _$$ref.retainAndReturnPointer(),
+      _sel_initFromJSON_,
+      _$$ref$1.pointer,
+    );
+    return $ret.address == 0
+        ? null
+        : GLSearch.fromPointer($ret, retain: false, release: true);
   }
 
   /// Sets the maximum number of results to fetch from the map.
@@ -586,6 +622,12 @@ extension GLSearch$Methods on GLSearch {
     );
   }
 
+  /// Sets the bounding box where the search will be performed (internal map coordinates).
+  set bbox(GLMapBBox value) {
+    final _$$ref = object$.ref;
+    _objc_msgSend_k6tbki(_$$ref.pointer, _sel_setBbox_, value);
+  }
+
   /// Sets the center of the search (internal map coordinates).
   /// The distance from this center affects result ranking. Usually this is the user's location or the map view center.
   set center(GLMapPoint value) {
@@ -630,6 +672,14 @@ extension GLSearch$Methods on GLSearch {
     final _$$ref = object$.ref;
     final _$$ref$1 = tiles.ref;
     _objc_msgSend_xtuoz7(_$$ref.pointer, _sel_setTiles_, _$$ref$1.pointer);
+  }
+
+  /// Serialize all settings as a JSON string.
+  /// @return Returns a JSON string with search settings.
+  objc.NSString toJSON() {
+    final _$$ref = object$.ref;
+    final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_toJSON);
+    return objc.NSString.fromPointer($ret, retain: true, release: true);
   }
 }
 
@@ -696,26 +746,6 @@ extension type GLSearchCategories._(objc.ObjCObject object$)
 }
 
 extension GLSearchCategories$Methods on GLSearchCategories {
-  /// Returns categories that start with the given words.
-  /// @param words Words array.
-  /// @param localeSettings Language priority settings.
-  /// @return Matched array of categories.
-  objc.NSArray categoriesStartedWith(
-    objc.NSArray words, {
-    required GLMapLocaleSettings localeSettings,
-  }) {
-    final _$$ref = object$.ref;
-    final _$$ref$1 = words.ref;
-    final _$$ref$2 = localeSettings.ref;
-    final $ret = _objc_msgSend_15qeuct(
-      _$$ref.pointer,
-      _sel_categoriesStartedWith_localeSettings_,
-      _$$ref$1.pointer,
-      _$$ref$2.pointer,
-    );
-    return objc.NSArray.fromPointer($ret, retain: true, release: true);
-  }
-
   /// Fills category information for all vector objects in the array using their tags.
   /// @param objects Vector objects to fill category.
   void fillCategories(GLMapVectorObjectArray objects) {
@@ -770,10 +800,30 @@ extension GLSearchCategories$Methods on GLSearchCategories {
         : GLSearchCategory.fromPointer($ret, retain: true, release: true);
   }
 
-  /// @return Returns top categories.
-  objc.NSArray topCategories() {
+  /// Returns categories that start with the given words.
+  /// @param words Words array.
+  /// @param localeSettings Language priority settings.
+  /// @return Matched array of categories.
+  objc.NSArray startedWith(
+    objc.NSArray words, {
+    required GLMapLocaleSettings localeSettings,
+  }) {
     final _$$ref = object$.ref;
-    final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_topCategories);
+    final _$$ref$1 = words.ref;
+    final _$$ref$2 = localeSettings.ref;
+    final $ret = _objc_msgSend_15qeuct(
+      _$$ref.pointer,
+      _sel_startedWith_localeSettings_,
+      _$$ref$1.pointer,
+      _$$ref$2.pointer,
+    );
+    return objc.NSArray.fromPointer($ret, retain: true, release: true);
+  }
+
+  /// Top categories.
+  objc.NSArray get top {
+    final _$$ref = object$.ref;
+    final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_top);
     return objc.NSArray.fromPointer($ret, retain: true, release: true);
   }
 }
@@ -1227,17 +1277,6 @@ extension type GLSearchFlutterNative._(objc.ObjCObject object$)
     return $ret.address == 0
         ? null
         : objc.NSArray.fromPointer($ret, retain: true, release: true);
-  }
-
-  /// Limits a search to an area.
-  static void setBBox(GLMapBBox bbox, {required GLSearch ofSearch}) {
-    final _$$ref = ofSearch.ref;
-    _objc_msgSend_m40fm8(
-      _class_GLSearchFlutterNative,
-      _sel_setBBox_ofSearch_,
-      bbox,
-      _$$ref.pointer,
-    );
   }
 
   /// visiblePolygonFragmentsOf:inState:
@@ -2129,6 +2168,38 @@ final _objc_msgSend_151sglz = objc.msgSendPointer
         ffi.Pointer<objc.ObjCSelector>,
       )
     >();
+final _objc_msgSend_15g5u2g = objc.msgSendPointer
+    .cast<
+      ffi.NativeFunction<
+        GLMapBBox Function(
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+        )
+      >
+    >()
+    .asFunction<
+      GLMapBBox Function(
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+      )
+    >();
+final _objc_msgSend_15g5u2gStret = objc.msgSendStretPointer
+    .cast<
+      ffi.NativeFunction<
+        ffi.Void Function(
+          ffi.Pointer<GLMapBBox>,
+          ffi.Pointer<objc.ObjCObjectImpl>,
+          ffi.Pointer<objc.ObjCSelector>,
+        )
+      >
+    >()
+    .asFunction<
+      void Function(
+        ffi.Pointer<GLMapBBox>,
+        ffi.Pointer<objc.ObjCObjectImpl>,
+        ffi.Pointer<objc.ObjCSelector>,
+      )
+    >();
 final _objc_msgSend_15qeuct = objc.msgSendPointer
     .cast<
       ffi.NativeFunction<
@@ -2561,23 +2632,19 @@ final _objc_msgSend_lknzmn = objc.msgSendPointer
         double,
       )
     >();
-final _objc_msgSend_m40fm8 = objc.msgSendPointer
+final _objc_msgSend_o7w8gf = objc.msgSendPointer
     .cast<
       ffi.NativeFunction<
-        ffi.Void Function(
+        GLMapPoint Function(
           ffi.Pointer<objc.ObjCObjectImpl>,
           ffi.Pointer<objc.ObjCSelector>,
-          GLMapBBox,
-          ffi.Pointer<objc.ObjCObjectImpl>,
         )
       >
     >()
     .asFunction<
-      void Function(
+      GLMapPoint Function(
         ffi.Pointer<objc.ObjCObjectImpl>,
         ffi.Pointer<objc.ObjCSelector>,
-        GLMapBBox,
-        ffi.Pointer<objc.ObjCObjectImpl>,
       )
     >();
 final _objc_msgSend_usggvf = objc.msgSendPointer
@@ -2639,11 +2706,10 @@ late final _sel_alloc = objc.registerName("alloc");
 late final _sel_allocWithZone_ = objc.registerName("allocWithZone:");
 late final _sel_arg0 = objc.registerName("arg0");
 late final _sel_arg1 = objc.registerName("arg1");
+late final _sel_bbox = objc.registerName("bbox");
 late final _sel_cancel = objc.registerName("cancel");
 late final _sel_cancel_ = objc.registerName("cancel:");
-late final _sel_categoriesStartedWith_localeSettings_ = objc.registerName(
-  "categoriesStartedWith:localeSettings:",
-);
+late final _sel_center = objc.registerName("center");
 late final _sel_children = objc.registerName("children");
 late final _sel_fillCategories_ = objc.registerName("fillCategories:");
 late final _sel_fillObjectCategory_ = objc.registerName("fillObjectCategory:");
@@ -2663,6 +2729,7 @@ late final _sel_geometryKindOf_ = objc.registerName("geometryKindOf:");
 late final _sel_iconName = objc.registerName("iconName");
 late final _sel_identifier = objc.registerName("identifier");
 late final _sel_init = objc.registerName("init");
+late final _sel_initFromJSON_ = objc.registerName("initFromJSON:");
 late final _sel_initWithCategory_ = objc.registerName("initWithCategory:");
 late final _sel_initWithType_text_ = objc.registerName("initWithType:text:");
 late final _sel_isKindOfClass_ = objc.registerName("isKindOfClass:");
@@ -2701,7 +2768,7 @@ late final _sel_searchSecondaryTextOf_ = objc.registerName(
   "searchSecondaryTextOf:",
 );
 late final _sel_searchTypesOf_ = objc.registerName("searchTypesOf:");
-late final _sel_setBBox_ofSearch_ = objc.registerName("setBBox:ofSearch:");
+late final _sel_setBbox_ = objc.registerName("setBbox:");
 late final _sel_setCategories_ = objc.registerName("setCategories:");
 late final _sel_setCenter_ = objc.registerName("setCenter:");
 late final _sel_setLimit_ = objc.registerName("setLimit:");
@@ -2722,7 +2789,11 @@ late final _sel_startOfflineWithCompletion_ = objc.registerName(
 late final _sel_startOnlineWithCompletion_ = objc.registerName(
   "startOnlineWithCompletion:",
 );
-late final _sel_topCategories = objc.registerName("topCategories");
+late final _sel_startedWith_localeSettings_ = objc.registerName(
+  "startedWith:localeSettings:",
+);
+late final _sel_toJSON = objc.registerName("toJSON");
+late final _sel_top = objc.registerName("top");
 late final _sel_visiblePolygonFragmentsOf_inState_ = objc.registerName(
   "visiblePolygonFragmentsOf:inState:",
 );
